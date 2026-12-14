@@ -569,7 +569,7 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
         </section>
       ) : null}
 
-      <div className="flex flex-wrap gap-2">
+      <div className="pmc-tab-scroll">
         {visibleTabs.map((tab) => {
           const Icon = tab.icon;
           const active = activeTab === tab.key;
@@ -795,7 +795,29 @@ function PipelineSection({
           Print ทั้งหมด
         </button>
       </div>
-      <div className="overflow-x-auto">
+      <ul className="divide-y divide-gray-100 md:hidden">
+        {vos.map((vo) => {
+          const status = asVoStatus(String(vo.status || ""));
+          const type = asVoType(String(vo.vo_type || ""));
+          return (
+            <li key={vo.vo_id}>
+              <button type="button" onClick={() => onSelect(vo.vo_id)} className={`block w-full px-4 py-3 text-left ${selectedVoId === vo.vo_id ? "bg-orange-50/60" : ""}`}>
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-gray-500">{VO_TYPE_LABELS[type]}</span>
+                  <StatusBadge status={status} />
+                  <span className="ml-auto text-sm font-bold text-gray-900">{formatMoney(vo.grand_total)} ฿</span>
+                </div>
+                <div className="mt-1 font-bold text-gray-900">{vo.title}</div>
+                <div className="text-xs text-gray-500">{vo.vo_id} · {formatThaiDate(String(vo.created_at || "").slice(0, 10))}</div>
+                <VoStatusSteps status={status} showLabels />
+              </button>
+            </li>
+          );
+        })}
+        {vos.length === 0 && !isLoading && <li className="px-4 py-10 text-center text-gray-500">ยังไม่มีรายการงานเพิ่ม-ลด</li>}
+        {isLoading && <li><DataSkeleton /></li>}
+      </ul>
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[900px] text-left text-sm">
           <thead className="bg-gray-50 text-xs font-bold text-gray-500">
             <tr>
@@ -824,7 +846,7 @@ function PipelineSection({
                     <div className="text-xs text-gray-500">{vo.client_name || "-"}</div>
                   </td>
                   <td className="px-4 py-3 text-right font-bold">{formatMoney(vo.grand_total)}</td>
-                  <td className="px-4 py-3"><StatusBadge status={status} /></td>
+                  <td className="px-4 py-3"><StatusBadge status={status} /><VoStatusSteps status={status} /></td>
                   <td className="px-4 py-3 text-right font-bold text-sky-700">{formatMoney(vo.extension_days)}</td>
                   <td className="px-4 py-3">{vo.task_plan_status === "planned" ? "เพิ่มเข้าแผนแล้ว" : status === "approved" ? "รอเพิ่มเข้าแผน" : "-"}</td>
                   <td className="px-4 py-3">{formatThaiDate(String(vo.created_at || "").slice(0, 10))}</td>
@@ -2315,6 +2337,49 @@ function Metric({ label, value, tone = "gray" }: { label: string; value: string;
   );
 }
 
+// Display-only progress for the normal VO path; statuses outside it (rejected/expired/cancelled) show no steps.
+const VO_STEP_LABELS = ["ร่าง", "รออนุมัติ", "อนุมัติ", "วางบิล", "ชำระครบ"];
+const VO_STEP_INDEX: Partial<Record<keyof typeof VO_STATUS_LABELS, number>> = {
+  draft: 0,
+  pending_approval: 1,
+  approved: 2,
+  work_unlocked: 2,
+  billed: 3,
+  partial_payment: 3,
+  overdue: 3,
+  paid: 4,
+};
+
+function VoStatusSteps({ status, showLabels = false }: { status: keyof typeof VO_STATUS_LABELS; showLabels?: boolean }) {
+  const current = VO_STEP_INDEX[status];
+  if (current === undefined) return null;
+  return (
+    <div aria-label={`ขั้นตอน: ${VO_STEP_LABELS[current]}`} className="mt-1.5">
+      <div className="flex items-center gap-1">
+        {VO_STEP_LABELS.map((label, index) => (
+          <span key={label} title={label} className={`h-1.5 flex-1 rounded-full ${index <= current ? "bg-orange-500" : "bg-gray-200"}`} />
+        ))}
+      </div>
+      {showLabels ? (
+        <div className="mt-1 flex justify-between text-xs text-gray-500">
+          {VO_STEP_LABELS.map((label, index) => <span key={label} className={index === current ? "font-bold text-gray-900" : ""}>{label}</span>)}
+        </div>
+      ) : null}
+    </div>
+  );
+}
+
+function formatHistoryValue(key: string, value: string | number | undefined) {
+  const text = String(value ?? "");
+  if ((key === "timestamp" || key.endsWith("_at")) && /^\d{4}-\d{2}-\d{2}T/.test(text)) {
+    const date = new Date(text);
+    if (!Number.isNaN(date.getTime())) {
+      return new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(date);
+    }
+  }
+  return text || "-";
+}
+
 function StatusBadge({ status }: { status: keyof typeof VO_STATUS_LABELS }) {
   return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-extrabold ${VO_STATUS_STYLES[status]}`}>{VO_STATUS_LABELS[status]}</span>;
 }
@@ -2371,7 +2436,7 @@ function HistoryTable({
               <tr key={`${title}-${index}`}>
                 {columns.map(([key]) => (
                   <td key={key} className="px-4 py-3 text-gray-700">
-                    {["amount_paid", "debit", "credit", "balance"].includes(key) ? formatMoney(row[key]) : String(row[key] || "-")}
+                    {["amount_paid", "debit", "credit", "balance"].includes(key) ? formatMoney(row[key]) : formatHistoryValue(key, row[key])}
                   </td>
                 ))}
               </tr>
