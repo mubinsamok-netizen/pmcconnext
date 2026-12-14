@@ -457,8 +457,8 @@ export function DailyReportsWorkspace({
                 <h3 className="font-bold text-gray-900">รายการรายงานย้อนหลัง</h3>
                 {failedCount > 0 && <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">{failedCount} รายการส่ง LINE ไม่สำเร็จ</span>}
               </div>
-              <div className="overflow-hidden rounded-xl border border-gray-200">
-                <table className="w-full text-left text-sm">
+              <div className="overflow-x-auto rounded-xl border border-gray-200">
+                <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="bg-gray-50 text-xs uppercase text-gray-500">
                     <tr>
                       <th className="px-4 py-3">วันที่</th>

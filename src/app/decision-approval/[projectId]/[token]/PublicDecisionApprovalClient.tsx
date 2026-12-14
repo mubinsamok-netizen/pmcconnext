@@ -110,8 +110,8 @@ export default function PublicDecisionApprovalClient({ projectId, token }: { pro
   const isApproved = decision?.decision_status === "ยืนยันแล้ว";
 
   return (
-    <main className="min-h-screen bg-slate-100 px-4 py-6 sm:py-10">
-      <div className="mx-auto max-w-4xl overflow-hidden rounded-3xl bg-white shadow-xl shadow-slate-200/70">
+    <main className="min-h-screen bg-slate-100 px-2 py-3 sm:px-4 sm:py-10">
+      <div className="mx-auto max-w-4xl overflow-hidden rounded-2xl bg-white shadow-xl shadow-slate-200/70 sm:rounded-3xl">
         <header className="border-t-8 border-slate-950 bg-white px-5 py-5 sm:px-8">
           <div className="flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <div className="flex items-center gap-3">

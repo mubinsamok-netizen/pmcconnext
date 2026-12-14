@@ -161,8 +161,8 @@ export function WeeklyReportsPanel({ project }: { project: MasterProject }) {
 
       <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
         <div className="mb-4 font-bold text-gray-900">ประวัติรายงานประจำสัปดาห์</div>
-        <div className="overflow-hidden rounded-xl border border-gray-200">
-          <table className="w-full text-left text-sm">
+        <div className="overflow-x-auto rounded-xl border border-gray-200">
+          <table className="w-full min-w-[640px] text-left text-sm">
             <thead className="bg-gray-50 text-xs text-gray-500">
               <tr>
                 <th className="px-4 py-3">ช่วงสัปดาห์</th>
@@ -224,8 +224,8 @@ function PreviewTable({ title, rows, columns }: { title: string; rows: Row[]; co
   return (
     <div className="mb-5">
       <div className="mb-2 text-sm font-bold text-gray-900">{title}</div>
-      <div className="overflow-hidden rounded-xl border border-gray-200">
-        <table className="w-full text-left text-xs">
+      <div className="overflow-x-auto rounded-xl border border-gray-200">
+        <table className="w-full min-w-[640px] text-left text-xs">
           <thead className="bg-gray-50 text-gray-500">
             <tr>{columns.map((column) => <th key={column} className="px-3 py-2">{column}</th>)}</tr>
           </thead>

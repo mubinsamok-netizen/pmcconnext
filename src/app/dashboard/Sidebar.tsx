@@ -134,7 +134,7 @@ export default function Sidebar({
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
         {(!collapsed || isMobile) && !isSiteMode && (
           <div className="px-3 pb-2 pt-1">
-            <div className="text-[11px] font-bold uppercase tracking-wide text-gray-400">
+            <div className="text-xs font-bold uppercase tracking-wide text-gray-400">
               Master Workspace
             </div>
           </div>

@@ -350,7 +350,7 @@ function CalendarStat({
     <div className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${toneClass}`}>
       <Icon size={17} className="shrink-0 opacity-70" />
       <div className="min-w-0">
-        <p className="truncate text-[11px] font-extrabold opacity-60">{label}</p>
+        <p className="truncate text-xs font-extrabold opacity-60">{label}</p>
         <p className="truncate text-sm font-extrabold">{value}</p>
       </div>
     </div>
@@ -402,12 +402,12 @@ function MonthGrid({
               </span>
               <div className="mt-2 space-y-1">
                 {list.slice(0, 3).map((event) => (
-                  <span key={event.id} className={`block truncate rounded-md border px-2 py-1 text-[11px] font-extrabold ${toneClasses[event.tone]}`}>
+                  <span key={event.id} className={`block truncate rounded-md border px-2 py-1 text-xs font-extrabold ${toneClasses[event.tone]}`}>
                     {event.title}
                   </span>
                 ))}
                 {list.length > 3 ? (
-                  <span className="block rounded-md bg-gray-100 px-2 py-1 text-[11px] font-extrabold text-gray-500">+{list.length - 3} เพิ่มเติม</span>
+                  <span className="block rounded-md bg-gray-100 px-2 py-1 text-xs font-extrabold text-gray-500">+{list.length - 3} เพิ่มเติม</span>
                 ) : null}
               </div>
             </button>
@@ -500,8 +500,8 @@ function EventLink({ event, compact = false }: { event: SiteCalendarEvent; compa
       <span className={`mt-1 h-2.5 w-2.5 shrink-0 rounded-full ${dotClasses[event.tone]}`} />
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-1.5">
-          <span className={`rounded-full px-2 py-0.5 text-[10px] font-extrabold ${sourceClass[event.source]}`}>{event.source}</span>
-          {event.time ? <span className="text-[11px] font-bold text-gray-400">{event.time}</span> : null}
+          <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${sourceClass[event.source]}`}>{event.source}</span>
+          {event.time ? <span className="text-xs font-bold text-gray-400">{event.time}</span> : null}
         </span>
         <span className={`mt-1 block font-extrabold text-gray-950 ${compact ? "truncate text-sm" : "text-sm leading-snug"}`}>{event.title}</span>
         <span className="mt-0.5 block truncate text-xs font-semibold text-gray-500">{event.detail}</span>

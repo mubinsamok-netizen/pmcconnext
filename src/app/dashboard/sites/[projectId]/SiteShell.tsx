@@ -26,16 +26,16 @@ export function SiteShell({
   children?: ReactNode;
 }) {
   return (
-    <div className={`${wide ? "max-w-[1680px]" : "max-w-6xl"} mx-auto min-w-0 space-y-6`}>
+    <div className={`${wide ? "max-w-[1680px]" : "max-w-6xl"} mx-auto min-w-0 space-y-4 sm:space-y-6`}>
       {!hideHeader && (
-        <div className="schedule-screen-only flex flex-col gap-1">
+        // The top bar already shows site › module, so the page header stays short: icon, title, one line of help.
+        <div className="schedule-screen-only flex items-start gap-3" data-eyebrow={eyebrow}>
+          <span className="mt-0.5 hidden h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600 sm:grid">
+            <Icon size={20} />
+          </span>
           <div className="min-w-0">
-            <div className="inline-flex items-center gap-2 text-sm font-semibold text-orange-600">
-              <Icon size={16} />
-              {eyebrow}
-            </div>
-            <h2 className="text-2xl font-bold text-gray-900 mt-1">{title}</h2>
-            <p className="text-gray-500">{description}</p>
+            <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{title}</h2>
+            <p className="hidden text-sm text-gray-500 sm:block">{description}</p>
           </div>
         </div>
       )}

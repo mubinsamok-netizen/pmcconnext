@@ -642,7 +642,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="pmc-stat-scroll grid gap-3 md:grid-cols-4">
         <StatCard label="Memo ทั้งหมด" value={memos.length} detail="เอกสารบันทึกข้อความของไซต์" tone="text-slate-900" />
         <StatCard label="รอรับทราบ" value={stats.waitingAck} detail="ต้องตามหลักฐานจากลูกค้า" tone="text-amber-700" />
         <StatCard label="รับทราบแล้ว" value={stats.acknowledged} detail="รวมรายการที่ปิดแล้ว" tone="text-emerald-700" />
@@ -651,7 +651,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
 
       <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex flex-wrap gap-2">
+          <div className="pmc-tab-scroll">
             {tabs.map((tab) => (
               <TabButton key={tab.key} tab={tab} active={activeTab === tab.key} onClick={() => setActiveTab(tab.key)} />
             ))}

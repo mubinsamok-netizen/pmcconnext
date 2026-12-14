@@ -437,7 +437,7 @@ export function SiteNotesWorkspace({ projectId }: { projectId: string }) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="pmc-stat-scroll grid gap-3 md:grid-cols-4">
         <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
           <div className="text-xs font-bold uppercase text-gray-500">บันทึกใช้งาน</div>
           <div className="mt-2 text-2xl font-bold text-gray-900">{activeCount}</div>

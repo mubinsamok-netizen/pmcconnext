@@ -3758,3 +3758,17 @@ textarea.form-input {
     margin-top: 18px !important;
   }
 }
+
+/* --- Dark mode coverage for the redesigned shell and banners --- */
+.dark .dashboard-shell .bg-orange-50\/60,
+.dark .dashboard-shell .bg-red-50\/60,
+.dark .dashboard-shell .bg-orange-50\/40 {
+  background-color: var(--dashboard-surface-muted) !important;
+}
+
+.dark .dashboard-shell .border-orange-200,
+.dark .dashboard-shell .border-emerald-200,
+.dark .dashboard-shell .border-amber-200,
+.dark .dashboard-shell .border-red-200 {
+  border-color: color-mix(in srgb, var(--dashboard-border) 70%, #f97316 30%) !important;
+}

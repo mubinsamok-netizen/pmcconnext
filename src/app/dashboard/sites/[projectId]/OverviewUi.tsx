@@ -15,7 +15,7 @@ export function InfoCard({
   const toneClass = tone === "red" ? "border-red-100 bg-red-50 text-red-700" : "border-gray-100 bg-gray-50 text-gray-950";
   return (
     <div className={`min-w-0 rounded-2xl border p-2.5 ${toneClass}`}>
-      <p className="truncate text-[11px] font-extrabold uppercase tracking-wide opacity-60">{label}</p>
+      <p className="truncate text-xs font-extrabold uppercase tracking-wide opacity-60">{label}</p>
       <p className="mt-1 truncate text-sm font-extrabold sm:text-base">{value}</p>
     </div>
   );

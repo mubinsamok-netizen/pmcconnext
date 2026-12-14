@@ -215,7 +215,7 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
                             <span className="h-3 w-3 shrink-0 rounded-full ring-2 ring-white" style={{ backgroundColor: engineer.color }} />
                             <span className="truncate text-xs font-black text-slate-800">{engineer.name}</span>
                           </span>
-                          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-[10px] font-black text-slate-500">
+                          <span className="shrink-0 rounded-full bg-white px-2 py-1 text-xs font-black text-slate-500">
                             {engineer.withCoordinates}/{engineer.count}
                           </span>
                         </button>
@@ -364,7 +364,7 @@ function SummaryCard({ label, value, tone = "slate" }: { label: string; value: s
 
   return (
     <div className={`rounded-2xl border p-3 ${toneClass}`}>
-      <div className="text-[10px] font-black uppercase tracking-wide opacity-70">{label}</div>
+      <div className="text-xs font-black uppercase tracking-wide opacity-70">{label}</div>
       <div className="mt-1 text-xl font-black">{value}</div>
     </div>
   );
@@ -411,7 +411,7 @@ function ProjectListItem({
             <span className="truncate">{project.project_id} · {engineerName}</span>
           </div>
         </div>
-        <span className={`shrink-0 rounded-full border px-2 py-1 text-[10px] font-black ${getRiskClass(risk)}`}>{getRiskLabel(risk)}</span>
+        <span className={`shrink-0 rounded-full border px-2 py-1 text-xs font-black ${getRiskClass(risk)}`}>{getRiskLabel(risk)}</span>
       </div>
       <div className="mt-2 line-clamp-1 text-xs font-medium text-slate-500">{projectLocation(project)}</div>
       {!hasCoordinates && <div className="mt-2 text-xs font-bold text-amber-600">{coordinatesPending ? "กำลังค้นหาพิกัด" : "ยังไม่มีพิกัดในลิงก์ Maps"}</div>}
