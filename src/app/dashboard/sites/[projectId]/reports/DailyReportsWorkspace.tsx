@@ -7,6 +7,7 @@ import { BarChart3, CalendarDays, CheckCircle2, CloudSun, ExternalLink, FileText
 import useSWR from "swr";
 import type { MasterProject } from "@/lib/masterProjects";
 import DailyReportsSkeleton from "./DailyReportsSkeleton";
+import { useSlowFlag } from "@/lib/useSlowFlag";
 
 const WeeklyReportsPanel = dynamic(() => import("./WeeklyReportsPanel").then((module) => module.WeeklyReportsPanel), { loading: () => <DailyReportsSkeleton panel /> });
 const MonthlyReportsPanel = dynamic(() => import("./MonthlyReportsPanel").then((module) => module.MonthlyReportsPanel), { loading: () => <DailyReportsSkeleton panel /> });
@@ -79,7 +80,8 @@ const materialColumns: RowConfig[] = [
 ];
 
 function todayValue() {
-  return new Date().toISOString().slice(0, 10);
+  // Site dates are Bangkok dates; toISOString() would give yesterday before 07:00.
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
 }
 
 function formatDate(value?: string | number) {
@@ -138,14 +140,19 @@ function reportPhotosUrl(report?: ReportRecord) {
   return driveFolderUrl(report?.photos_month_folder_id || report?.photos_folder_id);
 }
 
+type ReportsTab = "dashboard" | "form" | "weekly" | "monthly";
+
+
 export function DailyReportsWorkspace({
   project,
   allowAdvancedReports = true,
+  initialTab = "dashboard",
 }: {
   project: MasterProject;
   allowAdvancedReports?: boolean;
+  initialTab?: ReportsTab;
 }) {
-  const [activeTab, setActiveTab] = useState<"dashboard" | "form" | "weekly" | "monthly">("dashboard");
+  const [activeTab, setActiveTab] = useState<ReportsTab>(initialTab === "weekly" || initialTab === "monthly" ? (allowAdvancedReports ? initialTab : "dashboard") : initialTab);
   const [personnel, setPersonnel] = useState<Row[]>([createEmptyRow(personnelColumns)]);
   const [machinery, setMachinery] = useState<Row[]>([createEmptyRow(machineryColumns)]);
   const [materials, setMaterials] = useState<Row[]>([createEmptyRow(materialColumns)]);
@@ -185,6 +192,8 @@ export function DailyReportsWorkspace({
   const photoCount = reports.filter((report) => report.photos_month_folder_id || report.photos_folder_id).length;
   const totalWorkers = latestReport?.workers || sumRows(personnel, "qty");
   const latestPhotosUrl = reportPhotosUrl(latestReport);
+  const todayReport = reports.find((report) => String(report.date || "") === todayValue());
+  const slowLoading = useSlowFlag(activeTab === "dashboard" && isLoading);
 
   const startAiRewrite = async (field: NarrativeField) => {
     const textarea = document.querySelector<HTMLTextAreaElement>(`textarea[name="${field}"]`);
@@ -334,7 +343,7 @@ export function DailyReportsWorkspace({
   return (
     <div className="space-y-6">
       <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-2 shadow-sm">
-        <div className="flex gap-2">
+        <div className="pmc-tab-scroll min-w-0">
           <TabButton active={activeTab === "dashboard"} icon={BarChart3} label="Dashboard" onClick={() => setActiveTab("dashboard")} />
           <TabButton active={activeTab === "form"} icon={FileText} label="กรอก Daily Report" onClick={() => setActiveTab("form")} />
           {allowAdvancedReports && (
@@ -344,8 +353,8 @@ export function DailyReportsWorkspace({
             </>
           )}
         </div>
-        <div className="px-3 text-sm text-gray-500">
-          LINE: {project.line_group_name || project.line_group_id || "ใช้ค่าเริ่มต้นของระบบ"}
+        <div className="hidden px-3 text-sm text-gray-500 sm:block">
+          LINE: {project.line_group_name || (project.line_group_id ? "เชื่อมต่อกลุ่มไซต์แล้ว" : "ใช้ค่าเริ่มต้นของระบบ")}
         </div>
       </div>
 
@@ -362,10 +371,37 @@ export function DailyReportsWorkspace({
           <button type="button" onClick={() => void mutate().catch(() => undefined)} className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">ลองโหลดรายงานอีกครั้ง</button>
         </div>
       ) : activeTab === "dashboard" && isLoading ? (
-        <DailyReportsSkeleton />
+        <div className="space-y-3">
+          {slowLoading && (
+            <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800">
+              <span>ระบบตอบช้ากว่าปกติ ข้อมูลที่บันทึกไว้ไม่หาย กำลังโหลดต่อ…</span>
+              <button type="button" onClick={() => void mutate().catch(() => undefined)} className="font-bold underline">โหลดใหม่</button>
+            </div>
+          )}
+          <DailyReportsSkeleton />
+        </div>
       ) : activeTab === "dashboard" ? (
         <div className="space-y-6">
-          <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
+          <div className={`flex flex-col gap-3 rounded-2xl border p-4 sm:flex-row sm:items-center ${todayReport ? "border-emerald-200 bg-emerald-50" : "border-orange-200 bg-orange-50"}`}>
+            <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-white ${todayReport ? "text-emerald-600" : "text-orange-600"}`}>
+              {todayReport ? <CheckCircle2 size={22} /> : <CalendarDays size={22} />}
+            </span>
+            <div className="min-w-0 flex-1">
+              <p className="font-bold text-gray-950">{todayReport ? "ส่งรายงานวันนี้แล้ว" : "ยังไม่ได้ส่งรายงานวันนี้"}</p>
+              <p className="text-sm text-gray-600">
+                {todayReport
+                  ? `${todayReport.document_no || todayReport.report_id || ""} · ${todayReport.line_status === "sent" ? "ส่ง LINE สำเร็จ" : "ยังไม่ได้ส่ง LINE"}`
+                  : latestReport ? `ฉบับล่าสุด ${formatDate(latestReport.date)}` : "ยังไม่มีรายงานในไซต์นี้"}
+              </p>
+            </div>
+            {!todayReport && (
+              <button type="button" onClick={() => setActiveTab("form")} className="inline-flex items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-700">
+                <Plus size={17} />
+                กรอกรายงานวันนี้
+              </button>
+            )}
+          </div>
+          <div className="pmc-stat-scroll grid grid-cols-1 gap-4 md:grid-cols-4">
             <Metric icon={FileText} label="รายงานทั้งหมด" value={`${reports.length}`} />
             <Metric icon={Send} label="ส่ง LINE สำเร็จ" value={`${sentCount}`} />
             <Metric icon={ImageIcon} label="ลิงก์รูปพร้อมใช้" value={`${photoCount}`} />

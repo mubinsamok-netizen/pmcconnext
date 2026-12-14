@@ -559,7 +559,7 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
     <div className="space-y-5">
       {activeTab !== "create" ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <div className="grid gap-3 md:grid-cols-2 xl:grid-cols-5">
+          <div className="pmc-stat-scroll grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             <Metric label="ยอดเงินงานเพิ่มรวม" value={`${formatMoney(stats.addAmount)} บาท`} tone="green" />
             <Metric label="ยอดเงินงานลดรวม" value={`${formatMoney(stats.deductAmount)} บาท`} tone="red" />
             <Metric label="ยอดเงินสุทธิ" value={`${formatMoney(stats.netAmount)} บาท`} tone={stats.netAmount >= 0 ? "orange" : "red"} />

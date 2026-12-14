@@ -755,7 +755,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 md:grid-cols-5">
+      <div className="pmc-stat-scroll grid gap-3 md:grid-cols-5">
         <StatCard label="เอกสารอัปโหลด" value={totalDocuments} tone="text-blue-700" />
         <StatCard label="ไฟล์ใน Drive" value={totalDriveFiles} tone="text-slate-700" />
         <StatCard label="PDF Defect" value={totalDefectPdfs} tone="text-red-600" />
@@ -764,7 +764,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
       </div>
 
       <div className="grid gap-4 xl:grid-cols-[360px_1fr]">
-        <aside className="min-w-0 space-y-4">
+        <aside className="order-2 min-w-0 space-y-4 xl:order-none">
           <form
             ref={formRef}
             className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"

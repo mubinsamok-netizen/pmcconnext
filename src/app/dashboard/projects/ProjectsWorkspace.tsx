@@ -1,6 +1,6 @@
 "use client";
 
-import { AlertTriangle, Building2, Calendar, Filter, MapPin, Pencil, Plus, Trash2 } from "lucide-react";
+import { AlertTriangle, Building2, Calendar, ChevronRight, Filter, MapPin, Pencil, Plus, Search, Trash2 } from "lucide-react";
 import Link from "next/link";
 import { useSession } from "next-auth/react";
 import { useMemo, useState } from "react";
@@ -15,6 +15,7 @@ import { parseProjectIds } from "@/lib/projectIds";
 import { getAppRole } from "@/lib/roles";
 import { isForemanRole } from "@/lib/siteAccess";
 import { usePagination } from "@/lib/usePagination";
+import StatusPill, { type StatusTone } from "@/components/ui/StatusPill";
 
 type Project = {
   project_id: string;
@@ -173,20 +174,6 @@ function toIsoDate(date?: string | number) {
   return Number.isNaN(parsed.getTime()) ? "" : parsed.toISOString().slice(0, 10);
 }
 
-function getStartDate(startDate?: string) {
-  const normalizedDate = toIsoDate(startDate);
-  if (normalizedDate) return normalizedDate;
-  if (!startDate || !/^\d{4}-\d{2}-\d{2}$/.test(startDate)) return "ยังไม่กำหนดวันเริ่ม";
-  return startDate;
-}
-
-function getEndDate(endDate?: string) {
-  const normalizedDate = toIsoDate(endDate);
-  if (normalizedDate) return normalizedDate;
-  if (!endDate || !/^\d{4}-\d{2}-\d{2}$/.test(endDate)) return "ยังไม่กำหนดวันสิ้นสุด";
-  return endDate;
-}
-
 function getProgress(percentDone?: string) {
   return `${getProgressValue(percentDone)}%`;
 }
@@ -244,12 +231,6 @@ function getLifecycleAlertDetail(alert: ProjectLifecycleAlert) {
   return `${alert.title} จะถึงกำหนดใน ${alert.days_remaining} วัน (${dueDate})`;
 }
 
-function getLifecycleAlertTone(alerts: ProjectLifecycleAlert[]) {
-  return alerts.some((alert) => alert.kind === "overdue")
-    ? "border-red-200 bg-red-50 text-red-800"
-    : "border-amber-200 bg-amber-50 text-amber-800";
-}
-
 function getUnassignedLabel(filter: ResponsibilityFilter) {
   if (filter === FILTER_TEAM_ACCESS) return "ยังไม่มีสิทธิ์ไซต์";
   return filter === FILTER_ARCHITECT ? "ยังไม่ระบุ Architect" : "ยังไม่ระบุ Site Engineer";
@@ -265,125 +246,69 @@ function getFilterTitle(filter: ResponsibilityFilter) {
   return filter === FILTER_ARCHITECT ? "กรองไซต์งานตาม Architect" : "กรองไซต์งานตาม Site Engineer";
 }
 
-function getCoverSrc(project: Project) {
-  return getProjectCoverSources(project)[0] || "";
+const STATUS_TONES: Record<string, StatusTone> = {
+  Planning: "gray",
+  "In Progress": "info",
+  "On Hold": "warn",
+  Completed: "ok",
+  Cancelled: "danger",
+};
+
+function formatShortThaiDate(isoDate: string) {
+  if (!/^\d{4}-\d{2}-\d{2}$/.test(isoDate)) return "";
+  const date = new Date(`${isoDate}T00:00:00+07:00`);
+  if (Number.isNaN(date.getTime())) return "";
+  return new Intl.DateTimeFormat("th-TH", { day: "2-digit", month: "short", year: "2-digit", timeZone: "Asia/Bangkok" }).format(date);
 }
 
-function ProjectCover({
-  src: initialSrc,
-  fallbackSources = [],
-  alt,
-  name,
-  projectId,
-  status,
-  progress,
-  loading,
-}: {
-  src: string;
-  fallbackSources?: string[];
-  alt: string;
-  name: string;
-  projectId: string;
-  status: string;
-  progress: number;
-  loading: "eager" | "lazy";
-}) {
-  const [sourceIndex, setSourceIndex] = useState(0);
-  const sources = [initialSrc, ...fallbackSources];
-  const src = sources[sourceIndex] || "";
-  const style = getStatusStyle(status);
+function bangkokTodayIso() {
+  return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
+}
 
+/** Schedule problems readable from the site record alone (no health request needed). */
+function getScheduleAlerts(project: Project, status: string) {
+  const start = toIsoDate(project.start_date);
+  const end = toIsoDate(project.end_date);
+  const alerts: { key: string; label: string; tone: StatusTone }[] = [];
+  if (start && end && end < start) {
+    alerts.push({ key: "dates", label: "วันสิ้นสุดก่อนวันเริ่ม", tone: "warn" });
+  } else if (end && status !== "Completed" && status !== "Cancelled") {
+    const overdueDays = Math.round((Date.parse(bangkokTodayIso()) - Date.parse(end)) / 86400000);
+    if (overdueDays > 0) alerts.push({ key: "overdue", label: `เลยกำหนด ${overdueDays} วัน`, tone: "danger" });
+  }
+  return alerts;
+}
+
+function matchesQuery(project: Project, query: string) {
+  if (!query) return true;
+  return [project.name, project.project_id, project.address, project.province, project.client, project.se_name]
+    .some((value) => String(value || "").toLowerCase().includes(query));
+}
+
+function ProjectThumb({ sources, name, loading }: { sources: string[]; name: string; loading: "eager" | "lazy" }) {
+  const [index, setIndex] = useState(0);
+  const src = sources[index] || "";
   if (!src) {
     return (
-      <div className={`absolute inset-0 overflow-hidden bg-gradient-to-br ${style.visual}`}>
-        <div className="absolute inset-0 opacity-60 [background-image:linear-gradient(rgba(15,23,42,0.06)_1px,transparent_1px),linear-gradient(90deg,rgba(15,23,42,0.06)_1px,transparent_1px)] [background-size:28px_28px]" />
-        <div className={`absolute -right-10 -top-12 h-36 w-36 rounded-full blur-2xl ${style.orb}`} />
-        <div className={`absolute -bottom-14 left-8 h-36 w-36 rounded-full blur-2xl ${style.orb}`} />
-        <div className="absolute bottom-5 left-5 right-5 flex items-end justify-between gap-5">
-          <div className="min-w-0 space-y-2">
-            <h3 className="line-clamp-2 text-[23px] font-extrabold leading-tight text-slate-950 transition group-hover:text-orange-600">
-              {name}
-            </h3>
-            <span className={`inline-flex max-w-full rounded-full px-3 py-1 text-xs font-extrabold shadow-sm ${style.label}`}>
-              <span className="truncate">{projectId}</span>
-            </span>
-            <div className="h-1.5 w-24 rounded-full bg-white/80 shadow-sm">
-              <div className={`h-full rounded-full ${style.progress}`} style={{ width: `${progress}%` }} />
-            </div>
-          </div>
-          <div className={`grid h-20 w-20 shrink-0 place-items-center rounded-3xl shadow-sm ring-1 ${style.icon}`}>
-            <Building2 size={44} strokeWidth={1.9} />
-          </div>
-        </div>
-      </div>
+      <span className="grid h-14 w-14 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-400 sm:h-16 sm:w-16">
+        <Building2 size={26} />
+      </span>
     );
   }
-
   return (
-    <>
-      {/* eslint-disable-next-line @next/next/no-img-element -- Project covers may come from Drive proxy or legacy external URLs. */}
-      <img
-        src={src}
-        alt={alt}
-        loading={loading}
-        onError={() => setSourceIndex((current) => sources[current] === src ? current + 1 : current)}
-        className="absolute inset-0 h-full w-full object-cover transition duration-500 group-hover:scale-105"
-      />
-      <div className="absolute inset-x-0 bottom-0 h-28 bg-gradient-to-t from-gray-950/70 via-gray-950/25 to-transparent" />
-      <div className="absolute bottom-5 left-5 right-5 min-w-0 space-y-2">
-        <h3 className="line-clamp-2 text-[23px] font-extrabold leading-tight text-white drop-shadow-sm">
-          {name}
-        </h3>
-        <span className="inline-flex max-w-full rounded-full bg-white/92 px-3 py-1 text-xs font-extrabold text-slate-700 shadow-sm backdrop-blur">
-          <span className="truncate">{projectId}</span>
-        </span>
-      </div>
-    </>
+    // eslint-disable-next-line @next/next/no-img-element -- Project covers may come from Drive proxy or legacy external URLs.
+    <img
+      src={src}
+      alt={name}
+      loading={loading}
+      onError={() => setIndex((current) => (sources[current] === src ? current + 1 : current))}
+      className="h-14 w-14 shrink-0 rounded-xl object-cover sm:h-16 sm:w-16"
+    />
   );
 }
 
-function DatePill({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="min-w-0 rounded-2xl bg-slate-50 px-3.5 py-3 ring-1 ring-slate-100">
-      <div className="flex items-center gap-1.5 text-xs font-bold text-slate-400">
-        <Calendar size={14} />
-        {label}
-      </div>
-      <div className="mt-1 truncate text-[15px] font-extrabold text-slate-800">
-        {value}
-      </div>
-
-    </div>
-  );
-}
-
-function HealthPill({
-  label,
-  value,
-  tone = "slate",
-}: {
-  label: string;
-  value: string;
-  tone?: "slate" | "green" | "red";
-}) {
-  const toneClass = {
-    slate: "bg-slate-50 ring-slate-100 text-slate-800",
-    green: "bg-emerald-50 ring-emerald-100 text-emerald-700",
-    red: "bg-red-50 ring-red-100 text-red-700",
-  }[tone];
-
-  const labelClass = {
-    slate: "text-slate-400",
-    green: "text-emerald-500",
-    red: "text-red-400",
-  }[tone];
-
-  return (
-    <div className={`rounded-2xl px-3.5 py-3 ring-1 ${toneClass}`}>
-      <div className={`text-xs font-bold ${labelClass}`}>{label}</div>
-      <div className="mt-1 text-[15px] font-extrabold">{value}</div>
-    </div>
-  );
+function getCoverSrc(project: Project) {
+  return getProjectCoverSources(project)[0] || "";
 }
 
 export default function ProjectsWorkspace({ initialData, snapshot }: { initialData?: ProjectsResponse; snapshot?: string } = {}) {
@@ -399,6 +324,8 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
   const [pendingDeleteProject, setPendingDeleteProject] = useState<Project | null>(null);
   const [responsibilityFilter, setResponsibilityFilter] = useState<ResponsibilityFilter>(FILTER_SITE_ENGINEER);
   const [engineerFilter, setEngineerFilter] = useState(ALL_ENGINEERS);
+  const [query, setQuery] = useState("");
+  const normalizedQuery = query.trim().toLowerCase();
   const { data: teamData, isLoading: teamLoading } = useSWR<TeamResponse>(
     isAdmin && responsibilityFilter === FILTER_TEAM_ACCESS ? "/api/team" : null,
     fetcher
@@ -444,19 +371,20 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
       });
   }, [projects, responsibilityFilter, team]);
   const filteredProjects = useMemo(() => {
-    if (engineerFilter === ALL_ENGINEERS) return projects;
+    const searched = projects.filter((project) => matchesQuery(project, normalizedQuery));
+    if (engineerFilter === ALL_ENGINEERS) return searched;
     if (responsibilityFilter === FILTER_TEAM_ACCESS) {
       const selectedMember = team.find((member) => member.member_id === engineerFilter);
       const projectIds = new Set(parseProjectIds(selectedMember?.project_ids));
-      return projects.filter((project) => projectIds.has(project.project_id));
+      return searched.filter((project) => projectIds.has(project.project_id));
     }
 
-    return projects.filter((project) => {
+    return searched.filter((project) => {
       const engineer = getResponsibleName(project, responsibilityFilter) || UNASSIGNED_ENGINEER;
       return engineer === engineerFilter;
     });
-  }, [engineerFilter, projects, responsibilityFilter, team]);
-  const pagination = usePagination(filteredProjects, 10, JSON.stringify([responsibilityFilter, engineerFilter]));
+  }, [engineerFilter, normalizedQuery, projects, responsibilityFilter, team]);
+  const pagination = usePagination(filteredProjects, 10, JSON.stringify([responsibilityFilter, engineerFilter, normalizedQuery]));
   const loadError = error || data?.error;
   const activeEngineerLabel = engineerFilter === ALL_ENGINEERS
     ? getAllLabel(responsibilityFilter)
@@ -485,18 +413,20 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
 
   return (
     <div className="space-y-4">
-      <div className="flex items-center justify-between gap-4">
-        <div>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
           <h2 className="text-2xl font-bold text-gray-900">ไซต์งาน</h2>
-          <p className="text-gray-500">เลือกไซต์เพื่อดูภาพรวม แผนงาน รายงานประจำวัน และไฟล์ของโครงการ</p>
+          <p className="hidden text-gray-500 sm:block">เลือกไซต์เพื่อดูภาพรวม แผนงาน รายงานประจำวัน และไฟล์ของโครงการ</p>
         </div>
         {!isForeman && (
           <Link
             href="/dashboard/projects/new"
-            className="flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 font-medium text-white transition hover:bg-orange-700"
+            aria-label="สร้างไซต์งาน"
+            className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-orange-600 px-3 font-medium text-white transition hover:bg-orange-700 sm:px-4"
           >
             <Plus size={20} />
-            สร้างไซต์งาน
+            <span className="hidden sm:inline">สร้างไซต์งาน</span>
+            <span className="sm:hidden">สร้าง</span>
           </Link>
         )}
       </div>
@@ -508,26 +438,26 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
       )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
-        <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-          <div className="flex min-w-0 items-center gap-3">
-            <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600">
-              <Filter size={18} />
-            </span>
-            <div className="min-w-0">
-              <div className="text-sm font-extrabold text-slate-900">{getFilterTitle(responsibilityFilter)}</div>
-              <div className="mt-0.5 text-xs font-medium text-slate-500">
-                แสดง {filteredProjects.length} จาก {projects.length} ไซต์ · {activeEngineerLabel}
-              </div>
-            </div>
-          </div>
-          <div className="flex flex-col gap-2 sm:flex-row sm:items-center">
+        <div className="flex flex-col gap-2 lg:flex-row lg:items-center">
+          <label className="flex h-10 min-w-0 flex-1 items-center gap-2 rounded-xl border border-slate-200 bg-white px-3 text-sm focus-within:border-orange-300 focus-within:ring-2 focus-within:ring-orange-100">
+            <Search size={17} className="shrink-0 text-slate-400" />
+            <span className="sr-only">ค้นหาไซต์งาน</span>
+            <input
+              type="search"
+              value={query}
+              onChange={(event) => setQuery(event.target.value)}
+              placeholder="ค้นหาชื่อไซต์ รหัส ที่อยู่ หรือ SE"
+              className="h-full min-w-0 flex-1 bg-transparent text-slate-800 outline-none placeholder:text-slate-400"
+            />
+          </label>
+          <div className="grid grid-cols-2 gap-2 sm:flex sm:items-center">
             <select
               value={responsibilityFilter}
               onChange={(event) => {
                 setResponsibilityFilter(event.target.value as ResponsibilityFilter);
                 setEngineerFilter(ALL_ENGINEERS);
               }}
-              className="h-10 min-w-[190px] rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-100"
+              className="h-10 w-full min-w-0 rounded-xl sm:w-auto sm:min-w-[170px] border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-100"
               aria-label="เลือกประเภทผู้รับผิดชอบ"
             >
               <option value={FILTER_SITE_ENGINEER}>Site Engineer</option>
@@ -539,7 +469,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
               disabled={responsibilityFilter === FILTER_TEAM_ACCESS && teamLoading}
               aria-busy={responsibilityFilter === FILTER_TEAM_ACCESS && teamLoading}
               onChange={(event) => setEngineerFilter(event.target.value)}
-              className="h-10 min-w-[260px] rounded-xl border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-100"
+              className="h-10 w-full min-w-0 rounded-xl sm:w-auto sm:min-w-[220px] border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 outline-none transition focus:border-orange-300 focus:ring-2 focus:ring-orange-100"
               aria-label={getFilterTitle(responsibilityFilter)}
             >
               <option value={ALL_ENGINEERS}>{getAllLabel(responsibilityFilter)} ({projects.length})</option>
@@ -553,12 +483,16 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
               <button
                 type="button"
                 onClick={() => setEngineerFilter(ALL_ENGINEERS)}
-                className="h-10 rounded-xl border border-slate-200 px-3 text-sm font-bold text-slate-600 transition hover:bg-slate-50 hover:text-orange-600"
+                className="col-span-2 h-10 rounded-xl border border-slate-200 px-3 text-sm font-bold text-slate-600 sm:col-span-1 transition hover:bg-slate-50 hover:text-orange-600"
               >
                 ล้างฟิลเตอร์
               </button>
             )}
           </div>
+        </div>
+        <div className="mt-2 flex items-center gap-2 px-1 text-xs text-slate-500">
+          <Filter size={14} className="shrink-0" />
+          <span className="truncate">{getFilterTitle(responsibilityFilter)} · แสดง {filteredProjects.length} จาก {projects.length} ไซต์ · {activeEngineerLabel}</span>
         </div>
       </div>
 
@@ -570,7 +504,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
         label="แบ่งหน้าไซต์งาน"
       />
 
-      <div className="grid grid-cols-1 gap-3">
+      <div className="grid grid-cols-1 gap-2.5">
         {pagination.items.map((basicProject, index) => (
           <ProjectHealthLoader key={basicProject.project_id} projectId={basicProject.project_id}>
           {({ data: projectHealth, failed: healthError, retry }) => {
@@ -587,129 +521,116 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
           const dailyReportWarning = getDailyReportWarning(project);
           const lifecycleAlerts = parseLifecycleAlerts(project);
           const lifecycleAlertCount = getCount(project.lifecycle_alerts_count);
-          const lifecycleAlertTone = getLifecycleAlertTone(lifecycleAlerts);
+          const scheduleAlerts = getScheduleAlerts(project, status);
+          const startIso = toIsoDate(project.start_date);
+          const endIso = toIsoDate(project.end_date);
+          const dateRange = startIso || endIso
+            ? `${formatShortThaiDate(startIso) || "ยังไม่กำหนด"} – ${formatShortThaiDate(endIso) || "ยังไม่กำหนด"}`
+            : "ยังไม่กำหนดวันเริ่ม–สิ้นสุด";
 
           return (
             <div
               key={project.project_id}
-              className="group relative overflow-hidden rounded-[22px] border border-slate-200 bg-white shadow-[0_10px_26px_rgba(15,23,42,0.06)] transition duration-200 hover:-translate-y-0.5 hover:border-orange-200 hover:shadow-[0_18px_40px_rgba(15,23,42,0.1)]"
+              className="group relative rounded-2xl border border-slate-200 bg-white shadow-sm transition duration-200 hover:border-orange-200 hover:shadow-md"
             >
-              <Link href={`/dashboard/sites/${project.project_id}`} className="grid min-h-[210px] grid-cols-1 xl:grid-cols-[380px_minmax(420px,1fr)_310px]">
-                <div className="relative min-h-[190px] overflow-hidden bg-slate-50 sm:min-h-[230px] xl:min-h-full">
-                  <ProjectCover
+              <Link
+                href={`/dashboard/sites/${project.project_id}`}
+                className="flex flex-col gap-3 p-3 sm:p-4 lg:grid lg:grid-cols-[minmax(0,1.5fr)_minmax(0,1.1fr)_190px_minmax(0,1.1fr)_20px] lg:items-center lg:gap-5"
+              >
+                <div className={`flex min-w-0 items-center gap-3 ${isForeman ? "" : "pr-20 lg:pr-0"}`}>
+                  <ProjectThumb
                     key={JSON.stringify(getProjectCoverSources(project))}
-                    fallbackSources={getProjectCoverSources(project).slice(1)}
-                    src={coverSrc}
-                    alt={project.name || project.project_id}
+                    sources={[coverSrc, ...getProjectCoverSources(project).slice(1)].filter(Boolean)}
                     name={project.name || project.project_id}
-                    projectId={project.project_id}
-                    status={status}
-                    progress={progress}
-                    loading={index === 0 ? "eager" : "lazy"}
+                    loading={index < 4 ? "eager" : "lazy"}
                   />
-                  <div className={`absolute left-4 top-4 rounded-full border px-3.5 py-1.5 text-sm font-extrabold shadow-sm backdrop-blur ${statusStyle.badge}`}>
-                    {status}
+                  <div className="min-w-0">
+                    <h3 className="line-clamp-2 text-base font-bold leading-snug text-slate-950 group-hover:text-orange-700">{project.name || project.project_id}</h3>
+                    <div className="mt-1 flex flex-wrap items-center gap-1.5">
+                      <span className="text-xs text-slate-500">{project.project_id}</span>
+                      <StatusPill tone={STATUS_TONES[status] || "gray"}>{status}</StatusPill>
+                    </div>
                   </div>
                 </div>
 
-                <div className="flex min-w-0 flex-col justify-between gap-4 p-5 xl:p-6">
-                  <p className="flex items-start gap-2.5 text-[15px] leading-7 text-slate-600">
-                    <span className="mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-full bg-slate-100 text-slate-500">
-                      <MapPin size={16} />
-                    </span>
-                    <span className="line-clamp-2">{location}</span>
+                <div className="min-w-0 space-y-1 text-sm text-slate-600">
+                  <p className="truncate">SE: <span className="font-medium text-slate-800">{project.se_name || "-"}</span></p>
+                  <p className="flex items-center gap-1.5">
+                    <Calendar size={14} className="shrink-0 text-slate-400" />
+                    <span className="truncate">{dateRange}</span>
                   </p>
-
-                  <div className="grid grid-cols-2 gap-3 xl:max-w-[560px]">
-                    <DatePill label="เริ่ม" value={getStartDate(project.start_date)} />
-                    <DatePill label="สิ้นสุด" value={getEndDate(project.end_date)} />
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-x-6 gap-y-2 text-[15px] font-medium text-slate-600">
-                    <span>Site Engineer: {project.se_name || "-"}</span>
-                    <span>Architect: {project.architect_name || "-"}</span>
-                  </div>
-
-                  {dailyReportWarning && (
-                    <div className="flex items-start gap-2 rounded-2xl border border-amber-200 bg-amber-50 px-3.5 py-3 text-sm font-bold text-amber-800">
-                      <AlertTriangle size={17} className="mt-0.5 shrink-0" />
-                      <span className="leading-6">{dailyReportWarning}</span>
-                    </div>
-                  )}
-
-                  {lifecycleAlerts.length > 0 && (
-                    <div className={`flex items-start gap-2 rounded-2xl border px-3.5 py-3 text-sm font-bold ${lifecycleAlertTone}`}>
-                      <AlertTriangle size={17} className="mt-0.5 shrink-0" />
-                      <div className="min-w-0 space-y-1 leading-6">
-                        <div>
-                          แจ้งเตือนรายละเอียดงาน/เอกสาร/ประกัน {lifecycleAlertCount || lifecycleAlerts.length} รายการ
-                        </div>
-                        {lifecycleAlerts.slice(0, 2).map((alert) => (
-                          <div key={alert.key} className="line-clamp-1 text-xs font-extrabold opacity-90">
-                            {getLifecycleAlertDetail(alert)}
-                          </div>
-                        ))}
-                      </div>
-                    </div>
-                  )}
+                  <p className="hidden items-center gap-1.5 text-xs text-slate-500 sm:flex">
+                    <MapPin size={13} className="shrink-0" />
+                    <span className="truncate">{location}</span>
+                  </p>
                 </div>
 
-                <div className="flex min-w-0 flex-col justify-between gap-4 border-t border-slate-100 bg-slate-50/60 p-5 xl:border-l xl:border-t-0 xl:p-6">
+                <div className="min-w-0">
                   {!projectHealth ? (
                     healthError
                       ? <p className="text-sm text-slate-500">ยังไม่สามารถแสดงความคืบหน้าได้</p>
                       : <ProjectHealthSkeleton />
                   ) : (
-                  <>
-                  <div className="space-y-2.5">
-                    <div className="flex items-center justify-between gap-3 text-[15px] font-bold text-slate-700">
-                      <span className="truncate">ความก้าวหน้าโครงการ</span>
-                      <div className="shrink-0 text-lg font-extrabold text-slate-950">{getProgress(project.percent_done)}</div>
+                    <div className="space-y-1.5">
+                      <div className="flex items-baseline justify-between gap-2 text-sm">
+                        <span className="font-bold text-slate-950">{getProgress(project.percent_done)}</span>
+                        <span className="text-xs text-slate-500">{tasksCount > 0 ? `${completedTasks}/${tasksCount} งาน` : "ยังไม่มีแผนงาน"}</span>
+                      </div>
+                      <div className="h-2 overflow-hidden rounded-full bg-slate-100">
+                        <div className={`h-full rounded-full transition-all duration-500 ${statusStyle.progress}`} style={{ width: `${progress}%` }} />
+                      </div>
                     </div>
-                    <div className="h-2.5 overflow-hidden rounded-full bg-slate-100">
-                      <div className={`h-full rounded-full transition-all duration-500 ${statusStyle.progress}`} style={{ width: `${progress}%` }} />
-                    </div>
-                  </div>
-
-                  <div className="grid grid-cols-2 gap-3">
-                    <HealthPill label="งานเสร็จ" value={`${completedTasks}/${tasksCount}`} />
-                    <HealthPill
-                      label="งานล่าช้า"
-                      value={overdueTasks > 0 ? `${overdueTasks} งาน / ${delayDays} วัน` : "ไม่มี"}
-                      tone={overdueTasks > 0 ? "red" : "green"}
-                    />
-                  </div>
-                  </>
                   )}
                 </div>
+
+                <div className="flex min-w-0 flex-wrap gap-1.5">
+                  {scheduleAlerts.map((alert) => (
+                    <StatusPill key={alert.key} tone={alert.tone} icon={<AlertTriangle size={13} className="shrink-0" />}>{alert.label}</StatusPill>
+                  ))}
+                  {overdueTasks > 0 && (
+                    <StatusPill tone="danger" icon={<AlertTriangle size={13} className="shrink-0" />}>งานล่าช้า {overdueTasks} งาน / {delayDays} วัน</StatusPill>
+                  )}
+                  {dailyReportWarning && (
+                    <StatusPill tone="warn" icon={<AlertTriangle size={13} className="shrink-0" />}>{dailyReportWarning}</StatusPill>
+                  )}
+                  {lifecycleAlerts.length > 0 && (
+                    <span title={lifecycleAlerts.map(getLifecycleAlertDetail).join("\n")} className="max-w-full">
+                      <StatusPill tone={lifecycleAlerts.some((alert) => alert.kind === "overdue") ? "danger" : "warn"} icon={<AlertTriangle size={13} className="shrink-0" />}>
+                        {getLifecycleAlertDetail(lifecycleAlerts[0])}{(lifecycleAlertCount || lifecycleAlerts.length) > 1 ? ` +${(lifecycleAlertCount || lifecycleAlerts.length) - 1}` : ""}
+                      </StatusPill>
+                    </span>
+                  )}
+                </div>
+
+                <ChevronRight size={18} className="hidden text-slate-300 group-hover:text-orange-500 lg:block" />
               </Link>
 
               {healthError && (
-                <div role="alert" className="flex flex-wrap items-center gap-3 border-t border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
+                <div role="alert" className="flex flex-wrap items-center gap-3 rounded-b-2xl border-t border-amber-200 bg-amber-50 p-3 text-sm text-amber-800">
                   <span>ไม่สามารถโหลดความคืบหน้าของไซต์นี้ได้</span>
                   <button type="button" onClick={retry} className="font-bold underline">ลองโหลดความคืบหน้าอีกครั้ง</button>
                 </div>
               )}
 
               {!isForeman && (
-              <div className="absolute right-4 top-4 z-10 flex items-center gap-2 xl:left-[276px] xl:right-auto">
+              <div className="absolute right-3 top-3 z-10 flex items-center gap-1.5 lg:static lg:hidden">
                 <Link
                   href={`/dashboard/projects/${project.project_id}/edit`}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-slate-600 shadow-sm ring-1 ring-slate-200 transition hover:text-orange-600 hover:ring-orange-200"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white text-slate-600 ring-1 ring-slate-200 transition hover:text-orange-600 hover:ring-orange-200"
                   aria-label={`แก้ไข ${project.name || project.project_id}`}
                   title="แก้ไขไซต์งาน"
                 >
-                  <Pencil size={17} />
+                  <Pencil size={16} />
                 </Link>
                 <button
                   type="button"
                   onClick={() => setPendingDeleteProject(project)}
                   disabled={deletingId === project.project_id}
-                  className="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-white/95 text-red-600 shadow-sm ring-1 ring-red-200 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-white text-red-600 ring-1 ring-red-200 transition hover:bg-red-50 hover:text-red-700 disabled:cursor-not-allowed disabled:opacity-60"
                   aria-label={`ลบ ${project.name || project.project_id}`}
                   title="ลบไซต์งาน"
                 >
-                  <Trash2 size={17} />
+                  <Trash2 size={16} />
                 </button>
               </div>
               )}

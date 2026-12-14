@@ -4,6 +4,7 @@ import { getMasterProject } from "@/lib/masterProjects";
 import { isForemanRole } from "@/lib/siteAccess";
 import OverviewHeader from "./OverviewHeader";
 import OverviewPrimary from "./OverviewPrimary";
+import OverviewQuickActions from "./OverviewQuickActions";
 import OverviewSecondary from "./OverviewSecondary";
 import OverviewSkeleton from "./OverviewSkeleton";
 import { createOverviewStreams } from "./overviewLoading";
@@ -16,8 +17,9 @@ export default async function SiteDashboardPage({ params }: { params: Promise<{ 
   const isForeman = isForemanRole(session?.user?.role);
   const streams = createOverviewStreams(project);
   return (
-    <div className="mx-auto w-full max-w-[1680px] space-y-4">
+    <div className="mx-auto flex w-full max-w-[1680px] flex-col gap-4">
       <OverviewHeader project={project} isForeman={isForeman} taskRows={streams.tasks} />
+      <OverviewQuickActions projectId={project.project_id} isForeman={isForeman} />
       <Suspense fallback={<OverviewSkeleton label="กำลังเตรียมข้อมูลภาพรวม" cards />}>
         <OverviewPrimary project={project} data={streams.primary} isForeman={isForeman} />
       </Suspense>

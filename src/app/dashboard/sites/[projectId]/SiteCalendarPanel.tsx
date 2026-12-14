@@ -169,12 +169,16 @@ export default function SiteCalendarPanel({
   events,
   projectId,
   initialDate,
+  initialMode = "month",
+  className = "",
 }: {
   events: SiteCalendarEvent[];
   projectId: string;
   initialDate: string;
+  initialMode?: CalendarMode;
+  className?: string;
 }) {
-  const [mode, setMode] = useState<CalendarMode>("month");
+  const [mode, setMode] = useState<CalendarMode>(initialMode);
   const [cursorDay, setCursorDay] = useState(initialDate);
   const groupedEvents = useMemo(() => groupEvents(events), [events]);
   const selectedDate = parseDay(cursorDay);
@@ -189,7 +193,7 @@ export default function SiteCalendarPanel({
   };
 
   return (
-    <section className="overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm">
+    <section className={`overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm ${className}`}>
       <div className="border-b border-gray-100 bg-gradient-to-r from-white via-white to-emerald-50/70 p-4 lg:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">

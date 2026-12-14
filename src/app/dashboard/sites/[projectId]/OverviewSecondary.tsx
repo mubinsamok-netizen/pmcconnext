@@ -12,9 +12,9 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
   const driveFolderUrl = buildDriveFolderUrl(project.drive_folder_id);
   const actionItems = visibleActions.length ? visibleActions : [{ title: "ไม่มีรายการเร่งด่วน", detail: "ตรวจแผนงาน รายงาน และบันทึกหน้างานได้จากทางลัดด้านล่าง", href: `/dashboard/sites/${project.project_id}/schedule`, icon: CheckCircle2, tone: "green" as const }];
   return <>
-      <SiteCalendarPanel events={visibleCalendarEvents} projectId={project.project_id} initialDate={toDateInputValue(new Date().toISOString())} />
+      <SiteCalendarPanel events={visibleCalendarEvents} projectId={project.project_id} initialDate={toDateInputValue(new Date().toISOString())} initialMode="week" className="order-2" />
 
-      <div className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
+      <div className="order-1 grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
         <Panel title="สิ่งที่ควรทำตอนนี้" icon={Sparkles} href={`/dashboard/sites/${project.project_id}/schedule`} actionLabel="เปิดแผนงาน">
           <div className="space-y-3">
             {actionItems.map((action) => (
@@ -36,7 +36,7 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
         </Panel>
       </div>
 
-      <div className={`grid gap-4 ${isForeman ? "xl:grid-cols-2" : "xl:grid-cols-3"}`}>
+      <div className={`order-3 grid gap-4 ${isForeman ? "xl:grid-cols-2" : "xl:grid-cols-3"}`}>
         <Panel title="แผนงานและ Milestone" icon={BarChart3} href={`/dashboard/sites/${project.project_id}/schedule?tab=gantt`} actionLabel="Gantt">
           <div className="grid grid-cols-2 gap-3">
             <SmallMetric label="งานทั้งหมด" value={String(dashboard.planning.workTaskCount)} />
@@ -75,7 +75,7 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
         )}
       </div>
 
-      <div className="grid gap-4 xl:grid-cols-3">
+      <div className="order-3 grid gap-4 xl:grid-cols-3">
         <Panel title="บันทึกข้อความ / Memo" icon={FileSignature} href={`/dashboard/sites/${project.project_id}/memos`} actionLabel="เปิด Memo">
           <div className="grid grid-cols-2 gap-3">
             <SmallMetric label="Memo ทั้งหมด" value={String(dashboard.memos.totalCount)} />
@@ -111,7 +111,7 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
         </Panel>
       </div>
 
-      <section className="rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+      <section className="order-3 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
             <h3 className="text-lg font-extrabold text-gray-950">ทางลัดและแหล่งข้อมูลไซต์</h3>
