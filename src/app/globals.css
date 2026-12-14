@@ -5,8 +5,16 @@
 @theme inline {
   --color-background: var(--background);
   --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
+  --font-sans: var(--font-kanit), ui-sans-serif, system-ui, sans-serif;
+
+  /* PMC CONNEXT design tokens (UI redesign). New UI uses these names; legacy orange-* classes stay valid. */
+  --color-brand-50: #fff4ec;
+  --color-brand-100: #ffe2cc;
+  --color-brand-500: #f97316;
+  --color-brand-600: #e8590c;
+  --color-brand-700: #c2410c;
+  --radius-control: 0.625rem;
+  --radius-card: 1rem;
 }
 
 :root {
@@ -38,8 +46,37 @@
 body {
   background: var(--background);
   color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+  font-family: var(--font-kanit), ui-sans-serif, system-ui, sans-serif;
 }
+
+/* Stat rows: swipe horizontally on phones, the element's own grid classes apply from md up. */
+@media (max-width: 767px) {
+  .pmc-stat-scroll {
+    display: flex !important;
+    gap: 0.5rem;
+    overflow-x: auto;
+    scroll-snap-type: x proximity;
+    scrollbar-width: none;
+    margin-inline: -0.75rem;
+    padding: 0 0.75rem 0.25rem;
+  }
+  .pmc-stat-scroll::-webkit-scrollbar { display: none; }
+  .pmc-stat-scroll > * {
+    flex: 0 0 auto;
+    min-width: 9.5rem;
+    max-width: 14rem;
+    min-height: 0 !important;
+    padding: 0.75rem !important;
+    scroll-snap-align: start;
+  }
+  .pmc-stat-scroll .text-2xl,
+  .pmc-stat-scroll .text-3xl { font-size: 1.25rem; line-height: 1.75rem; }
+}
+
+/* Tab rows never wrap labels; they scroll sideways on small screens. */
+.pmc-tab-scroll { display: flex; gap: 0.5rem; overflow-x: auto; scrollbar-width: none; }
+.pmc-tab-scroll::-webkit-scrollbar { display: none; }
+.pmc-tab-scroll > * { flex: 0 0 auto; white-space: nowrap; }
 
 /* --- PMC CONNEXT Theme Toggle --- */
 

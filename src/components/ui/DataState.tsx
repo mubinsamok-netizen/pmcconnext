@@ -1,0 +1,58 @@
+import Link from "next/link";
+import { AlertTriangle, Inbox, Loader2, RefreshCw } from "lucide-react";
+import type { ReactNode } from "react";
+
+type DataStateAction = { label: string; href?: string; onClick?: () => void };
+
+type DataStateProps = {
+  state: "loading" | "empty" | "error";
+  title?: string;
+  description?: ReactNode;
+  action?: DataStateAction;
+  icon?: ReactNode;
+  compact?: boolean;
+};
+
+const DEFAULT_TITLES = {
+  loading: "กำลังโหลดข้อมูล",
+  empty: "ยังไม่มีข้อมูล",
+  error: "โหลดข้อมูลไม่สำเร็จ",
+};
+
+/** One shared loading / empty / error block so pages never sit on an unexplained skeleton. */
+export default function DataState({ state, title, description, action, icon, compact = false }: DataStateProps) {
+  const tone = state === "error"
+    ? "border-red-200 bg-red-50/60 text-red-700"
+    : "border-gray-200 bg-white text-gray-500";
+  const iconTone = state === "error" ? "bg-red-100 text-red-600" : "bg-gray-100 text-gray-500";
+  const defaultIcon = state === "loading"
+    ? <Loader2 size={22} className="motion-safe:animate-spin" />
+    : state === "error"
+      ? <AlertTriangle size={22} />
+      : <Inbox size={22} />;
+  const actionClass = state === "error"
+    ? "inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-50"
+    : "inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 text-sm font-bold text-white hover:bg-orange-700";
+
+  return (
+    <div
+      role={state === "loading" ? "status" : undefined}
+      aria-live="polite"
+      className={`flex flex-col items-center justify-center gap-2 rounded-2xl border text-center ${compact ? "p-4" : "p-8"} ${tone}`}
+    >
+      <span className={`grid h-12 w-12 place-items-center rounded-2xl ${iconTone}`}>{icon || defaultIcon}</span>
+      <p className="text-base font-bold text-gray-900">{title || DEFAULT_TITLES[state]}</p>
+      {description ? <p className="max-w-md text-sm text-gray-500">{description}</p> : null}
+      {action ? (
+        action.href ? (
+          <Link href={action.href} className={`mt-1 ${actionClass}`}>{action.label}</Link>
+        ) : (
+          <button type="button" onClick={action.onClick} className={`mt-1 ${actionClass}`}>
+            {state === "error" ? <RefreshCw size={15} /> : null}
+            {action.label}
+          </button>
+        )
+      ) : null}
+    </div>
+  );
+}
