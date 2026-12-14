@@ -5,24 +5,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Bug,
-  Banknote,
+  ArrowLeft,
   Building2,
-  CalendarClock,
   X,
   ChevronLeft,
   ChevronRight,
-  FileSignature,
-  FileText,
+  ChevronsUpDown,
   FolderKanban,
-  Images,
-  Info,
-  LayoutDashboard,
-  ListChecks,
   MapPinned,
   Presentation,
-  ShieldCheck,
-  StickyNote,
   Users,
   Wrench,
 } from "lucide-react";
@@ -30,6 +21,8 @@ import type { ComponentType } from "react";
 import { getAppRole } from "@/lib/roles";
 import { canAccessSiteSegment } from "@/lib/siteAccess";
 import UatBadge from "@/components/UatBadge";
+import { SITE_NAV_GROUPS, siteHref } from "@/lib/siteNavigation";
+import { useSiteName } from "@/lib/useSiteName";
 
 type SidebarUser = {
   name?: string | null;
@@ -46,20 +39,6 @@ const workspaceNavItems = [
   { name: "Sales CRM", href: "/dashboard/sales-crm", icon: Presentation },
 ];
 
-const siteNavItems = [
-  { name: "ภาพรวมโครงการ", segment: "", icon: LayoutDashboard, exact: true },
-  { name: "รายละเอียดโครงการ", segment: "details", icon: Info },
-  { name: "รายละเอียดงาน/ประกัน", segment: "lifecycle", icon: CalendarClock },
-  { name: "รายงานประจำวัน", segment: "reports", icon: FileText },
-  { name: "บันทึกหน้างาน", segment: "notes", icon: StickyNote },
-  { name: "บันทึกข้อความ / Memo", segment: "memos", icon: FileSignature },
-  { name: "แผนงาน", segment: "schedule", icon: ListChecks },
-  { name: "QC Checklist", segment: "qc-checklists", icon: ShieldCheck },
-  { name: "งานเพิ่ม-ลด", segment: "variation-orders", icon: FileText },
-  { name: "ระบบเบิกเงิน", segment: "payment-requests", icon: Banknote },
-  { name: "Defect", segment: "defects", icon: Bug },
-  { name: "รูปภาพและไฟล์ทั้งหมด", segment: "files", icon: Images },
-];
 
 export default function Sidebar({
   user,
@@ -110,7 +89,10 @@ export default function Sidebar({
     if (item.href === "/dashboard/sales-crm") return isAdmin;
     return true;
   });
-  const visibleSiteNavItems = siteNavItems.filter((item) => canAccessSiteSegment(user?.role, item.segment));
+  const siteName = useSiteName(siteId);
+  const visibleSiteNavGroups = SITE_NAV_GROUPS
+    .map((group) => ({ ...group, items: group.items.filter((item) => canAccessSiteSegment(user?.role, item.segment)) }))
+    .filter((group) => group.items.length > 0);
 
   const toggleCollapse = () => {
     const nextValue = !collapsed;
@@ -160,13 +142,45 @@ export default function Sidebar({
 
         {isSiteMode ? (
           <>
-            {visibleSiteNavItems.map((item) => {
-              const Icon = item.icon;
-              const href = item.segment ? `/dashboard/sites/${siteId}/${item.segment}` : `/dashboard/sites/${siteId}`;
-              const isActive = item.exact ? pathname === href : pathname === href || pathname.startsWith(`${href}/`);
-
-              return <SidebarLink key={item.name} href={href} name={item.name} Icon={Icon} active={isActive} collapsed={collapsed && !isMobile} onNavigate={isMobile ? onMobileClose : undefined} />;
-            })}
+            {collapsed && !isMobile ? (
+              <Link href="/dashboard/projects" title="ไซต์งานทั้งหมด" className="mx-auto mb-2 grid h-10 w-10 place-items-center rounded-xl bg-orange-600 text-white shadow-sm">
+                <Building2 size={18} />
+              </Link>
+            ) : (
+              <div className="mb-2 space-y-1">
+                <Link
+                  href="/dashboard/projects"
+                  onClick={isMobile ? onMobileClose : undefined}
+                  className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-2.5 shadow-sm transition hover:border-orange-200"
+                  title="เปลี่ยนไซต์งาน"
+                >
+                  <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-600 text-white">
+                    <Building2 size={17} />
+                  </span>
+                  <span className="min-w-0 flex-1">
+                    <span className="block truncate text-sm font-bold text-gray-900">{siteName || siteId}</span>
+                    <span className="block truncate text-xs text-gray-500">{siteId}</span>
+                  </span>
+                  <ChevronsUpDown size={16} className="shrink-0 text-gray-400" />
+                </Link>
+                <Link href="/dashboard/projects" onClick={isMobile ? onMobileClose : undefined} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-50 hover:text-orange-600">
+                  <ArrowLeft size={16} />
+                  ไซต์งานทั้งหมด
+                </Link>
+              </div>
+            )}
+            {visibleSiteNavGroups.map((group) => (
+              <div key={group.label} className="pb-1">
+                {(!collapsed || isMobile) && (
+                  <div className="px-3 pb-1 pt-3 text-xs font-bold text-gray-400">{group.label}</div>
+                )}
+                {group.items.map((item) => {
+                  const href = siteHref(siteId, item.segment);
+                  const isActive = item.segment ? pathname === href || pathname.startsWith(`${href}/`) : pathname === href;
+                  return <SidebarLink key={item.segment || "overview"} href={href} name={item.name} Icon={item.icon} active={isActive} collapsed={collapsed && !isMobile} onNavigate={isMobile ? onMobileClose : undefined} />;
+                })}
+              </div>
+            ))}
           </>
         ) : (
           <>
@@ -181,35 +195,6 @@ export default function Sidebar({
         )}
       </nav>
 
-      {isSiteMode && (
-        <div className="border-t border-gray-100 bg-white p-3">
-          {collapsed && !isMobile ? (
-            <Link
-              href={`/dashboard/sites/${siteId}`}
-              className="mx-auto grid h-10 w-10 place-items-center rounded-xl bg-orange-600 text-white shadow-sm"
-              title={siteId}
-            >
-              <Building2 size={18} />
-            </Link>
-          ) : (
-            <div className="rounded-2xl border border-gray-200 bg-gray-50 p-2.5">
-              <Link href={`/dashboard/sites/${siteId}`} onClick={isMobile ? onMobileClose : undefined} className="flex items-center gap-3 rounded-xl bg-white px-3 py-2.5 shadow-sm transition hover:shadow">
-                <span className="grid h-9 w-9 shrink-0 place-items-center rounded-lg bg-orange-600 text-white">
-                  <Building2 size={17} />
-                </span>
-                <div className="min-w-0">
-                  <div className="text-[10px] font-extrabold uppercase tracking-wide text-gray-400">Current Site</div>
-                  <div className="truncate text-sm font-extrabold text-gray-900">{siteId}</div>
-                </div>
-              </Link>
-              <Link href="/dashboard/projects" onClick={isMobile ? onMobileClose : undefined} className="mt-2 flex items-center justify-center gap-1.5 rounded-xl px-3 py-2 text-xs font-bold text-gray-500 transition hover:bg-white hover:text-orange-600">
-                <ChevronLeft size={14} />
-                กลับไปไซต์งานทั้งหมด
-              </Link>
-            </div>
-          )}
-        </div>
-      )}
     </>
   );
 
@@ -264,7 +249,7 @@ function SidebarLink({
       href={href}
       title={collapsed ? name : undefined}
       onClick={onNavigate}
-      className={`group relative flex items-center gap-3 px-3 py-2.5 rounded-xl font-medium transition-all duration-200 ${
+      className={`group relative flex items-center gap-3 px-3 py-2 rounded-xl text-[15px] font-medium transition-all duration-200 ${
         active ? "bg-orange-50 text-orange-600 shadow-sm" : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
       } ${collapsed ? "justify-center" : ""}`}
     >
