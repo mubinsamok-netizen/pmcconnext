@@ -9,6 +9,7 @@ import useSWR from "swr";
 import { fetcher } from "@/lib/fetcher";
 import { parseProjectIds } from "@/lib/projectIds";
 import { getAppRole } from "@/lib/roles";
+import { confirmAction } from "@/lib/uiDialogs";
 
 type Project = {
   project_id: string;
@@ -83,7 +84,7 @@ export default function TeamPage() {
       return;
     }
 
-    const confirmed = window.confirm(`ลบพนักงาน "${member.name}" ออกจากระบบใช่ไหม?\n\nระบบจะปิดบัญชีและสิทธิ์เข้าไซต์ของพนักงานคนนี้`);
+    const confirmed = await confirmAction({ title: "ลบพนักงาน?", message: `ลบพนักงาน "${member.name}" ออกจากระบบใช่ไหม?\n\nระบบจะปิดบัญชีและสิทธิ์เข้าไซต์ของพนักงานคนนี้`, confirmLabel: "ลบ" });
     if (!confirmed) return;
 
     setDeletingId(member.member_id);

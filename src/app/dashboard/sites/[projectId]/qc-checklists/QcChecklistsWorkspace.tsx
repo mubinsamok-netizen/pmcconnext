@@ -24,6 +24,7 @@ import {
   type QcChecklistItem,
 } from "@/lib/qcChecklists";
 import { fetcher } from "@/lib/fetcher";
+import { confirmAction } from "@/lib/uiDialogs";
 
 type QcChecklist = Record<string, string | number | undefined> & {
   qc_id: string;
@@ -343,7 +344,7 @@ export default function QcChecklistsWorkspace({
       setMessage("ลบไม่ได้ เพราะรายการนี้ถูกส่งให้ลูกค้าหรืออนุมัติแล้ว");
       return;
     }
-    const confirmed = window.confirm(`ลบ QC Checklist "${selected.title || selected.qc_id}" ใช่ไหม?`);
+    const confirmed = await confirmAction({ title: "ลบ QC Checklist?", message: `ลบ QC Checklist "${selected.title || selected.qc_id}" ใช่ไหม?`, confirmLabel: "ลบ" });
     if (!confirmed) return;
     const json = await request({
       action: "delete",
@@ -552,7 +553,7 @@ export default function QcChecklistsWorkspace({
                   </div>
                 </div>
 
-                <div className="grid gap-3 border-y border-gray-100 bg-gray-50 p-5 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 border-y border-gray-100 bg-gray-50 p-3 sm:p-5 md:grid-cols-4">
                   <Metric label="ทั้งหมด" value={stats.total} />
                   <Metric label="ผ่าน/จะส่ง" value={stats.approvalItemCount} tone="text-emerald-700" />
                   <Metric label="ต้องแก้ไข/ไม่ผ่าน" value={stats.issue} tone={stats.issue ? "text-red-700" : "text-gray-900"} />

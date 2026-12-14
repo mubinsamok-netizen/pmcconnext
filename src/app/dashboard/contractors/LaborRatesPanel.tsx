@@ -21,6 +21,7 @@ import {
   X,
 } from "lucide-react";
 import { fetcher } from "@/lib/fetcher";
+import { confirmAction } from "@/lib/uiDialogs";
 
 type LaborRate = {
   _rowIndex?: number;
@@ -191,7 +192,7 @@ export default function LaborRatesPanel() {
   };
 
   const handleDelete = async (rate: LaborRate) => {
-    if (!window.confirm(`ลบรายการค่าแรง “${rate.work_name}” ใช่ไหม?`)) return;
+    if (!(await confirmAction({ title: "ลบรายการค่าแรง?", message: `ลบรายการค่าแรง “${rate.work_name}” ใช่ไหม?`, confirmLabel: "ลบ" }))) return;
     setDeletingId(rate.rate_id);
     setMessage(null);
     try {
@@ -244,7 +245,7 @@ export default function LaborRatesPanel() {
 
         <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[980px] text-left">
-            <thead className="border-b border-gray-100 bg-slate-50/80 text-[11px] font-extrabold tracking-wide text-gray-500"><tr><th className="px-5 py-3.5">รายการงาน</th><th className="px-4 py-3.5">หมวดงาน</th><th className="px-4 py-3.5">หน่วย</th><th className="px-4 py-3.5">ช่วงราคา</th><th className="px-4 py-3.5">ราคากลาง</th><th className="px-4 py-3.5">พื้นที่</th><th className="px-4 py-3.5">เริ่มใช้</th><th className="w-32 px-4 py-3.5 text-center">จัดการ</th></tr></thead>
+            <thead className="border-b border-gray-100 bg-slate-50/80 text-xs font-extrabold tracking-wide text-gray-500"><tr><th className="px-5 py-3.5">รายการงาน</th><th className="px-4 py-3.5">หมวดงาน</th><th className="px-4 py-3.5">หน่วย</th><th className="px-4 py-3.5">ช่วงราคา</th><th className="px-4 py-3.5">ราคากลาง</th><th className="px-4 py-3.5">พื้นที่</th><th className="px-4 py-3.5">เริ่มใช้</th><th className="w-32 px-4 py-3.5 text-center">จัดการ</th></tr></thead>
             <tbody className="divide-y divide-gray-100 text-sm">
               {filtered.map((rate) => <LaborRateRow key={rate.rate_id} rate={rate} deleting={deletingId === rate.rate_id} onView={() => setSelectedRate(rate)} onEdit={() => openEdit(rate)} onDelete={() => handleDelete(rate)} />)}
               {isLoading && <tr><td colSpan={8}><DataSkeleton /></td></tr>}
@@ -278,11 +279,11 @@ export default function LaborRatesPanel() {
 function LaborRateRow({ rate, deleting, onView, onEdit, onDelete }: { rate: LaborRate; deleting: boolean; onView: () => void; onEdit: () => void; onDelete: () => void }) {
   return (
     <tr className="align-middle transition hover:bg-orange-50/40">
-      <td className="px-5 py-4"><div className="font-bold text-gray-900">{rate.work_name}</div><div className="mt-1 text-[11px] text-gray-400">{rate.description || rate.rate_id}</div></td>
-      <td className="px-4 py-4"><span className="rounded-lg bg-blue-50 px-2.5 py-1 text-[11px] font-bold text-blue-700 ring-1 ring-blue-100">{rate.category}</span></td>
+      <td className="px-5 py-4"><div className="font-bold text-gray-900">{rate.work_name}</div><div className="mt-1 text-xs text-gray-400">{rate.description || rate.rate_id}</div></td>
+      <td className="px-4 py-4"><span className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100">{rate.category}</span></td>
       <td className="px-4 py-4 font-semibold text-gray-600">{rate.unit}</td>
       <td className="px-4 py-4 text-xs font-semibold text-gray-500">{priceRange(rate)}</td>
-      <td className="px-4 py-4"><div className="font-black text-orange-700">฿{money(rate.standard_rate)}</div><div className="text-[10px] text-gray-400">ต่อ {rate.unit}</div></td>
+      <td className="px-4 py-4"><div className="font-black text-orange-700">฿{money(rate.standard_rate)}</div><div className="text-xs text-gray-400">ต่อ {rate.unit}</div></td>
       <td className="max-w-44 px-4 py-4 text-xs text-gray-600">{rate.area || "ทุกพื้นที่"}</td>
       <td className="px-4 py-4 text-xs text-gray-500">{displayDate(rate.effective_date)}</td>
       <td className="px-4 py-4"><div className="flex justify-center gap-1"><IconButton label={`ดูรายละเอียด ${rate.work_name}`} onClick={onView} icon={<Eye size={16} />} tone="blue" /><IconButton label={`แก้ไข ${rate.work_name}`} onClick={onEdit} icon={<Edit3 size={15} />} tone="orange" /><IconButton label={`ลบ ${rate.work_name}`} onClick={onDelete} icon={deleting ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />} tone="red" /></div></td>
@@ -294,7 +295,7 @@ function LaborRateDetails({ rate, onClose, onEdit }: { rate: LaborRate; onClose:
   return (
     <ModalBackdrop label="ปิดรายละเอียดค่าแรง" onClose={onClose}>
       <div role="dialog" aria-modal="true" aria-labelledby="labor-rate-detail-title" className="relative my-auto w-full max-w-2xl overflow-hidden rounded-[28px] bg-white shadow-2xl">
-        <div className="relative isolate overflow-hidden bg-slate-950 p-6 text-white sm:p-7"><span className="absolute -right-14 -top-16 -z-10 h-52 w-52 rounded-full bg-orange-500/30 blur-3xl" /><div className="flex items-start justify-between gap-4"><div><div className="flex items-center gap-2 text-[10px] font-extrabold uppercase tracking-[0.16em] text-orange-300"><Database size={12} />Labor Rate</div><h3 id="labor-rate-detail-title" className="mt-3 text-2xl font-black">{rate.work_name}</h3><div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400"><span className="rounded-lg bg-blue-500/15 px-2.5 py-1 font-bold text-blue-200">{rate.category}</span><span>{rate.rate_id}</span></div></div><button type="button" onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-white/70 hover:bg-white/20" aria-label="ปิด"><X size={18} /></button></div><div className="mt-6 flex items-end justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"><div><div className="text-xs font-semibold text-slate-400">ราคากลางอ้างอิง</div><div className="mt-1 text-3xl font-black text-orange-400">฿{money(rate.standard_rate)}</div></div><div className="pb-1 text-sm font-bold text-slate-300">ต่อ {rate.unit}</div></div></div>
+        <div className="relative isolate overflow-hidden bg-slate-950 p-6 text-white sm:p-7"><span className="absolute -right-14 -top-16 -z-10 h-52 w-52 rounded-full bg-orange-500/30 blur-3xl" /><div className="flex items-start justify-between gap-4"><div><div className="flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-orange-300"><Database size={12} />Labor Rate</div><h3 id="labor-rate-detail-title" className="mt-3 text-2xl font-black">{rate.work_name}</h3><div className="mt-2 flex flex-wrap items-center gap-2 text-xs text-slate-400"><span className="rounded-lg bg-blue-500/15 px-2.5 py-1 font-bold text-blue-200">{rate.category}</span><span>{rate.rate_id}</span></div></div><button type="button" onClick={onClose} className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-white/10 text-white/70 hover:bg-white/20" aria-label="ปิด"><X size={18} /></button></div><div className="mt-6 flex items-end justify-between gap-4 rounded-2xl border border-white/10 bg-white/5 p-4"><div><div className="text-xs font-semibold text-slate-400">ราคากลางอ้างอิง</div><div className="mt-1 text-3xl font-black text-orange-400">฿{money(rate.standard_rate)}</div></div><div className="pb-1 text-sm font-bold text-slate-300">ต่อ {rate.unit}</div></div></div>
         <div className="max-h-[calc(100vh-300px)] space-y-4 overflow-y-auto p-5 sm:p-7">
           <div className="grid gap-3 sm:grid-cols-3"><DetailBox label="ราคาต่ำสุด" value={optionalPrice(rate.min_rate)} /><DetailBox label="ราคากลาง" value={`฿${money(rate.standard_rate)}`} tone="orange" /><DetailBox label="ราคาสูงสุด" value={optionalPrice(rate.max_rate)} /></div>
           <div className="grid overflow-hidden rounded-2xl border border-gray-200 sm:grid-cols-2"><InfoCell icon={<MapPin size={16} />} label="พื้นที่อ้างอิง" value={rate.area || "ทุกพื้นที่"} /><InfoCell icon={<Ruler size={16} />} label="ลักษณะราคา" value={rate.price_scope || "ยังไม่ระบุ"} /><InfoCell icon={<CalendarDays size={16} />} label="วันที่เริ่มใช้" value={displayDate(rate.effective_date)} /><InfoCell icon={<FileText size={16} />} label="แหล่งข้อมูล" value={rate.source || "ยังไม่ระบุ"} /></div>
@@ -347,11 +348,11 @@ function IconButton({ label, onClick, icon, tone }: { label: string; onClick: ()
 }
 
 function DetailBox({ label, value, tone = "gray" }: { label: string; value: string; tone?: "gray" | "orange" }) {
-  return <div className={`rounded-2xl border p-4 text-center ${tone === "orange" ? "border-orange-200 bg-orange-50" : "border-gray-200 bg-gray-50"}`}><div className="text-[11px] font-bold text-gray-400">{label}</div><div className={`mt-1 text-lg font-black ${tone === "orange" ? "text-orange-700" : "text-gray-800"}`}>{value}</div></div>;
+  return <div className={`rounded-2xl border p-4 text-center ${tone === "orange" ? "border-orange-200 bg-orange-50" : "border-gray-200 bg-gray-50"}`}><div className="text-xs font-bold text-gray-400">{label}</div><div className={`mt-1 text-lg font-black ${tone === "orange" ? "text-orange-700" : "text-gray-800"}`}>{value}</div></div>;
 }
 
 function InfoCell({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
-  return <div className="flex min-h-20 gap-3 border-b border-gray-100 p-4 last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gray-100 text-gray-500">{icon}</span><div><div className="text-[11px] font-bold text-gray-400">{label}</div><div className="mt-1 text-sm font-bold text-gray-800">{value}</div></div></div>;
+  return <div className="flex min-h-20 gap-3 border-b border-gray-100 p-4 last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0"><span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gray-100 text-gray-500">{icon}</span><div><div className="text-xs font-bold text-gray-400">{label}</div><div className="mt-1 text-sm font-bold text-gray-800">{value}</div></div></div>;
 }
 
 function PanelState({ icon, text, tone = "default" }: { icon: React.ReactNode; text: string; tone?: "default" | "error" }) {

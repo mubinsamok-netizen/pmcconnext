@@ -16,6 +16,7 @@ import { getAppRole } from "@/lib/roles";
 import { isForemanRole } from "@/lib/siteAccess";
 import { usePagination } from "@/lib/usePagination";
 import StatusPill, { type StatusTone } from "@/components/ui/StatusPill";
+import { notify } from "@/lib/uiDialogs";
 
 type Project = {
   project_id: string;
@@ -405,7 +406,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
       await mutate();
       setPendingDeleteProject(null);
     } catch (deleteError) {
-      alert(deleteError instanceof Error ? deleteError.message : "ไม่สามารถลบไซต์งานได้");
+      notify(deleteError instanceof Error ? deleteError.message : "ไม่สามารถลบไซต์งานได้");
     } finally {
       setDeletingId(null);
     }

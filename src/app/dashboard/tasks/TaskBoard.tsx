@@ -2,6 +2,7 @@
 
 import { useState, useEffect, useCallback } from "react";
 import { Plus, MoreHorizontal, CalendarDays } from "lucide-react";
+import { notify } from "@/lib/uiDialogs";
 
 const COLUMNS = ["To Do", "In Progress", "Review", "Done"];
 
@@ -105,7 +106,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
       console.error(err);
       // Revert on failure
       setTasks(previousTasks);
-      alert("ไม่สามารถบันทึกการเปลี่ยนแปลงได้ โปรดลองอีกครั้ง");
+      notify("ไม่สามารถบันทึกการเปลี่ยนแปลงได้ โปรดลองอีกครั้ง");
     }
     setDraggedTask(null);
   };
@@ -206,7 +207,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                       className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 cursor-grab active:cursor-grabbing hover:border-orange-300 transition-colors group"
                     >
                       <div className="flex justify-between items-start mb-2">
-                        <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase tracking-wider ${STATUS_COLORS[col]}`}>
+                        <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${STATUS_COLORS[col]}`}>
                           {task.task_id}
                         </span>
                         <button className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-gray-700">
@@ -230,7 +231,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                         
                         {task.assignee && (
                           <div className="flex items-center gap-1.5" title={task.assignee}>
-                            <div className="w-5 h-5 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-[9px]">
+                            <div className="w-5 h-5 rounded-full bg-orange-100 text-orange-700 flex items-center justify-center font-bold text-xs">
                               {task.assignee.charAt(0)}
                             </div>
                           </div>

@@ -21,6 +21,7 @@ import useSWR from "swr";
 import DefectLoading from "./loading";
 import { postDefectAction, prepareDefectPhotos, uploadDefectPhotos, type DefectPhotoProgress as PhotoProgress } from "@/lib/directDriveDefectUpload";
 import { DefectPhotoProgress } from "./DefectPhotoProgress";
+import { notify } from "@/lib/uiDialogs";
 
 type DefectRound = Record<string, string | number | undefined> & {
   round_id: string;
@@ -153,7 +154,7 @@ function parsePhotoCount(value?: string | number) {
 function openPrintDialog(html: string) {
   const printWindow = window.open("", "_blank", "width=1024,height=768");
   if (!printWindow) {
-    window.alert("เบราว์เซอร์บล็อกหน้าต่าง print กรุณาอนุญาต popup แล้วลองใหม่");
+    notify("เบราว์เซอร์บล็อกหน้าต่าง print กรุณาอนุญาต popup แล้วลองใหม่");
     return;
   }
   let hasPrinted = false;
@@ -477,7 +478,7 @@ export function DefectsWorkspace({
 
   return (
     <div className="space-y-5">
-      <div className="grid gap-3 md:grid-cols-4">
+      <div className="pmc-stat-scroll grid gap-3 md:grid-cols-4">
         <div className="rounded-lg border border-gray-200 bg-white p-4">
           <div className="text-xs font-semibold text-gray-500">รอบตรวจทั้งหมด</div>
           <div className="mt-2 text-2xl font-bold text-gray-900">{rounds.length}</div>
@@ -535,7 +536,7 @@ export function DefectsWorkspace({
           </div>
         </div>
 
-        <div className="grid border-b border-gray-100 bg-gray-50/70 p-2 md:grid-cols-5">
+        <div className="flex gap-1 overflow-x-auto border-b border-gray-100 bg-gray-50/70 p-2 [&>*]:shrink-0 md:grid md:grid-cols-5 md:[&>*]:shrink">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const state = stepState(tab.key, selectedRound, roundItems.length, roundEvidence.length);

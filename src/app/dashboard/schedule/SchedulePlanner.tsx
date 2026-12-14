@@ -48,6 +48,7 @@ import { DecisionEvidenceUploadProgress, type EvidenceUpload } from "./DecisionE
 import ScheduleSkeleton from "./ScheduleSkeleton";
 import { downloadScheduleWorkbook } from "@/lib/scheduleExcel";
 import ScheduleTemplateLibrary from "./ScheduleTemplateLibrary";
+import { confirmAction } from "@/lib/uiDialogs";
 
 type Project = {
   project_id: string;
@@ -1912,7 +1913,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
   };
 
   const deleteDecision = async (decision: CustomerDecision) => {
-    if (!selectedProject || !window.confirm(`ลบรายการ "${decision.title}" ใช่ไหม?`)) return;
+    if (!selectedProject || !(await confirmAction({ title: "ลบรายการ?", message: `ลบรายการ "${decision.title}" ใช่ไหม?`, confirmLabel: "ลบ" }))) return;
 
     setSaving(true);
     setMessage("");

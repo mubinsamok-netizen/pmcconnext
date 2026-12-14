@@ -56,7 +56,7 @@ export default function ConfirmDialog({
             <h3 id="confirm-dialog-title" className="text-base font-semibold leading-6 text-gray-900">
               {title}
             </h3>
-            <p id="confirm-dialog-message" className="mt-2 text-sm leading-5 text-gray-500">
+            <p id="confirm-dialog-message" className="mt-2 whitespace-pre-line text-sm leading-5 text-gray-500">
               {message}
             </p>
           </div>
