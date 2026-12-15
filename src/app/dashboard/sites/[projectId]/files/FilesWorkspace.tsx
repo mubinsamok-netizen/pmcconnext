@@ -1,5 +1,8 @@
 "use client";
 
+import Link from "next/link";
+import WorkspaceDialog from "@/components/ui/WorkspaceDialog";
+import DataState from "@/components/ui/DataState";
 import DataSkeleton from "@/components/DataSkeleton";
 import {
   AlertCircle,
@@ -327,23 +330,8 @@ function collectFiles(documents: ProjectDocument[], defectData?: {
   return files.sort((a, b) => new Date(String(b.date || 0)).getTime() - new Date(String(a.date || 0)).getTime());
 }
 
-function StatCard({ label, value, tone }: { label: string; value: string | number; tone: string }) {
-  return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-semibold uppercase tracking-wide text-gray-500">{label}</p>
-      <p className={`mt-2 text-2xl font-bold ${tone}`}>{value}</p>
-    </div>
-  );
-}
-
 function EmptyState({ title, description }: { title: string; description: string }) {
-  return (
-    <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-8 text-center">
-      <FolderOpen className="mx-auto text-gray-300" size={34} />
-      <h3 className="mt-3 font-bold text-gray-900">{title}</h3>
-      <p className="mt-1 text-sm text-gray-500">{description}</p>
-    </div>
-  );
+  return <DataState state="empty" title={title} description={description} />;
 }
 
 function FilesTable({ files }: { files: FileItem[] }) {
@@ -422,7 +410,7 @@ function PhotoGallery({
   }
 
   return (
-    <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4">
+    <div className="grid grid-cols-3 gap-2 lg:grid-cols-4">
       {files.map((file) => (
         <article key={file.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
           <button
@@ -445,21 +433,21 @@ function PhotoGallery({
                 <ImageIcon size={42} />
               </div>
             )}
-            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-lg bg-slate-950/80 px-2 py-1 text-[11px] font-bold text-white opacity-0 transition group-hover:opacity-100">
+            <span className="absolute right-2 top-2 inline-flex items-center gap-1 rounded-lg bg-slate-950/80 px-2 py-1 text-xs font-bold text-white opacity-0 transition group-hover:opacity-100">
               <Maximize2 size={12} /> Preview
             </span>
           </button>
-          <div className="space-y-2 p-3">
+          <div className="space-y-2 p-2">
             <div className="min-w-0">
               <p className="truncate text-sm font-black text-gray-950">{file.title}</p>
-              <p className="mt-1 truncate text-xs font-semibold text-gray-500">{file.fileName}</p>
+              <p className="mt-1 hidden truncate text-xs font-semibold text-gray-500 sm:block">{file.fileName}</p>
             </div>
-            <div className="flex items-center justify-between gap-3 text-xs text-gray-500">
+            <div className="hidden items-center justify-between gap-3 text-xs text-gray-500 sm:flex">
               <span className="truncate">{file.folderPath || file.source || "-"}</span>
               <span className="shrink-0">{formatDate(file.date)}</span>
             </div>
             <div className="flex items-center justify-between gap-2">
-              <span className={`inline-flex rounded-full border px-2 py-1 text-[11px] font-bold ${KIND_STYLES[file.kind]}`}>
+              <span className={`hidden rounded-full border px-2 py-1 text-xs font-bold sm:inline-flex ${KIND_STYLES[file.kind]}`}>
                 {KIND_LABELS[file.kind]}
               </span>
               {file.url ? (
@@ -467,7 +455,7 @@ function PhotoGallery({
                   href={file.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1 text-[11px] font-bold text-gray-700 hover:bg-gray-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1 text-xs font-bold text-gray-700 hover:bg-gray-50"
                 >
                   เปิดไฟล์ <ExternalLink size={12} />
                 </a>
@@ -566,6 +554,8 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
     }
   };
   const [activeTab, setActiveTab] = useState<TabKey>("all");
+  const [uploadOpen, setUploadOpen] = useState(false);
+  const [viewMode, setViewMode] = useState<"grid" | "list">("grid");
   const [query, setQuery] = useState("");
   const [uploadError, setUploadError] = useState("");
   const [uploadMessage, setUploadMessage] = useState("");
@@ -746,7 +736,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
   const isLoading = filteredFiles.length === 0 && (
     ((activeTab === "all" || activeTab === "documents") && documents.isLoading) ||
     (["all", "defects", "acknowledgement", "photos"].includes(activeTab) && defects.isLoading) ||
-    (["drive", "photos"].includes(activeTab) && Boolean(project.drive_folder_id) && driveFiles.isLoading)
+    (["all", "drive", "photos"].includes(activeTab) && Boolean(project.drive_folder_id) && driveFiles.isLoading)
   );
   const driveLoading = driveFiles.isLoading || driveRefreshing;
   const driveError = driveRefreshError || (driveFiles.error ? "ลองโหลดไฟล์จาก Google Drive ต่ออัตโนมัติแล้วแต่ยังไม่สำเร็จ รายการที่โหลดแล้วใช้งานได้ กรุณาลองอีกครั้ง" : "");
@@ -754,17 +744,23 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
   const defectsError = defects.data?.error || (defects.error ? "โหลดไฟล์ Defect ไม่สำเร็จ" : "");
 
   return (
-    <div className="space-y-5">
-      <div className="pmc-stat-scroll grid gap-3 md:grid-cols-5">
-        <StatCard label="เอกสารอัปโหลด" value={totalDocuments} tone="text-blue-700" />
-        <StatCard label="ไฟล์ใน Drive" value={totalDriveFiles} tone="text-slate-700" />
-        <StatCard label="PDF Defect" value={totalDefectPdfs} tone="text-red-600" />
-        <StatCard label="หลักฐานลูกค้า" value={totalEvidence} tone="text-emerald-700" />
-        <StatCard label="รูปทั้งหมด" value={totalPhotos} tone="text-amber-700" />
+    <div className="space-y-5 pb-16 md:pb-0">
+      <div className="fixed inset-x-4 bottom-20 z-30 flex justify-end gap-2 md:hidden">
+        <Link href={`/dashboard/sites/${projectId}/reports?tab=form`} className="rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-bold text-gray-700 shadow-lg">ถ่ายรูป</Link>
+        <button type="button" onClick={() => setUploadOpen(true)} className="rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-lg">อัปโหลด PDF</button>
       </div>
-
-      <div className="grid gap-4 xl:grid-cols-[360px_1fr]">
-        <aside className="order-2 min-w-0 space-y-4 xl:order-none">
+      <div className="flex flex-wrap items-center justify-between gap-2">
+        <p className="text-sm text-gray-500">รูป {totalPhotos} · เอกสาร {totalDocuments} · PDF Defect {totalDefectPdfs} · หลักฐาน {totalEvidence} · Drive {totalDriveFiles}{driveLoading ? " (กำลังรวบรวม)" : ""}</p>
+        <div className="flex gap-2">
+          <Link href={`/dashboard/sites/${projectId}/reports?tab=form`} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">ถ่ายรูป / แนบรูปในรายงาน</Link>
+          <button type="button" onClick={() => setUploadOpen(true)} className="rounded-xl bg-orange-600 px-4 py-2 text-sm font-bold text-white">อัปโหลด PDF</button>
+        </div>
+      </div>
+      {!uploadOpen && uploadProgress ? <div role="status" className="rounded-xl border border-orange-200 bg-orange-50 p-3 text-sm text-orange-900"><p className="break-all">{uploadName}</p><p>{uploadProgress.stage === "upload" ? `ส่งไป Google Drive ${uploadProgress.percent}%` : "กำลังเตรียมหรือยืนยันไฟล์"}</p>{uploadProgress.stage === "upload" ? <progress className="w-full" value={uploadProgress.percent} max={100} /> : null}</div> : null}
+      {!uploadOpen && uploadError ? <p role="alert" className="text-sm text-red-700">{uploadError} <button type="button" onClick={() => setUploadOpen(true)} className="underline">เปิดรายการอัปโหลด</button></p> : null}
+      {!uploadOpen && uploadMessage ? <p role="status" className="text-sm text-emerald-700">{uploadMessage}</p> : null}
+      <div className="space-y-4">
+        <WorkspaceDialog open={uploadOpen} title="อัปโหลดเอกสาร PDF" onClose={() => setUploadOpen(false)}>
           <form
             ref={formRef}
             className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
@@ -840,12 +836,12 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
               </p>
             )}
           </div>
-        </aside>
+        </WorkspaceDialog>
 
         <section className="min-w-0 space-y-4">
           <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
-              <div className="flex flex-wrap gap-2">
+              <div className="pmc-tab-scroll">
                 {TABS.map((tab) => {
                   const Icon = tab.icon;
                   const active = activeTab === tab.key;
@@ -861,7 +857,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
                       }`}
                     >
                       <Icon size={16} />
-                      {tab.label}
+                      {tab.label} ({files.filter(file => fileMatchesTab(file, tab.key)).length})
                     </button>
                   );
                 })}
@@ -925,10 +921,14 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
             />
           )}
 
+          <div role="group" aria-label="รูปแบบการแสดงไฟล์" className="flex gap-2">
+            <button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">ตารางภาพ</button>
+            <button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">รายการ</button>
+          </div>
           {isLoading ? (
-            <DataSkeleton />
-          ) : activeTab === "photos" ? (
-            <PhotoGallery files={pagination.items.filter(isPhotoFile)} onPreview={setPreviewFile} />
+            <DataState state="loading" title="กำลังเตรียมรายการไฟล์" />
+          ) : viewMode === "grid" && pagination.items.some(isPhotoFile) ? (
+            <div className="space-y-4"><PhotoGallery files={pagination.items.filter(isPhotoFile)} onPreview={setPreviewFile} />{pagination.items.some(file => !isPhotoFile(file)) ? <FilesTable files={pagination.items.filter(file => !isPhotoFile(file))} /> : null}</div>
           ) : (
             <FilesTable files={pagination.items} />
           )}

@@ -6,6 +6,7 @@ import { signOut } from "next-auth/react";
 import Link from "next/link";
 import { ChevronRight, Clock3, LogOut, Maximize, Menu, Minimize } from "lucide-react";
 import ConfirmDialog from "@/components/ConfirmDialog";
+import SiteSwitcher from "./SiteSwitcher";
 import ThemeToggle from "@/components/ThemeToggle";
 import { parseSitePath, siteHref } from "@/lib/siteNavigation";
 import { useSiteName } from "@/lib/useSiteName";
@@ -83,10 +84,7 @@ export default function DashboardTopBar({
           {site ? (
             <>
               {/* Mobile: which site am I in, and which module */}
-              <div className="min-w-0 md:hidden">
-                <p className="truncate text-base font-bold leading-tight text-gray-950">{siteName || site.siteId}</p>
-                <p className="truncate text-xs text-gray-500">{site.title}</p>
-              </div>
+              <SiteSwitcher siteId={site.siteId} name={siteName} moduleTitle={site.title} />
               <nav aria-label="ตำแหน่งปัจจุบัน" className="hidden min-w-0 items-center gap-1.5 text-sm md:flex">
                 <Link href="/dashboard/projects" className="shrink-0 text-gray-500 hover:text-orange-600">ไซต์งาน</Link>
                 <ChevronRight size={14} className="shrink-0 text-gray-300" />

@@ -32,7 +32,7 @@ export default async function SiteReportsPage({
       icon={FileText}
       wide
     >
-      <DailyReportsWorkspace project={project} allowAdvancedReports={allowAdvancedReports} initialTab={initialTab} />
+      <DailyReportsWorkspace key={`${projectId}:${initialTab}`} project={project} allowAdvancedReports={allowAdvancedReports} initialTab={initialTab} />
     </SiteShell>
   );
 }

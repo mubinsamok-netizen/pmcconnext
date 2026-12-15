@@ -1,5 +1,5 @@
 import Link from "next/link";
-import { AlertTriangle, Inbox, Loader2, RefreshCw } from "lucide-react";
+import { AlertTriangle, Inbox, RefreshCw } from "lucide-react";
 import type { ReactNode } from "react";
 
 type DataStateAction = { label: string; href?: string; onClick?: () => void };
@@ -26,7 +26,7 @@ export default function DataState({ state, title, description, action, icon, com
     : "border-gray-200 bg-white text-gray-500";
   const iconTone = state === "error" ? "bg-red-100 text-red-600" : "bg-gray-100 text-gray-500";
   const defaultIcon = state === "loading"
-    ? <Loader2 size={22} className="motion-safe:animate-spin" />
+    ? <span aria-hidden="true" className="h-6 w-6 animate-pulse rounded bg-gray-200" />
     : state === "error"
       ? <AlertTriangle size={22} />
       : <Inbox size={22} />;
@@ -43,6 +43,7 @@ export default function DataState({ state, title, description, action, icon, com
       <span className={`grid h-12 w-12 place-items-center rounded-2xl ${iconTone}`}>{icon || defaultIcon}</span>
       <p className="text-base font-bold text-gray-900">{title || DEFAULT_TITLES[state]}</p>
       {description ? <p className="max-w-md text-sm text-gray-500">{description}</p> : null}
+      {state === "loading" ? <div aria-hidden="true" className="w-full max-w-md space-y-2 motion-safe:animate-pulse"><div className="h-3 rounded bg-gray-100" /><div className="h-3 w-3/4 rounded bg-gray-100" /></div> : null}
       {action ? (
         action.href ? (
           <Link href={action.href} className={`mt-1 ${actionClass}`}>{action.label}</Link>

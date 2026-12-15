@@ -121,6 +121,8 @@ export default function MobileBottomNav({ role, onMenuClick }: { role?: string |
               {createOpen ? <X size={24} /> : <Plus size={26} />}
             </button>
           </div>
+        ) : !site && !isForeman ? (
+          <Link href="/dashboard/projects/new" aria-label="สร้างไซต์งาน" className="-mt-3 mx-2 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-orange-600 text-white shadow-lg"><Plus size={26} /></Link>
         ) : null}
         {items.slice(2).map((item) => (
           <Link key={item.label} href={item.href} aria-current={item.active ? "page" : undefined} className={linkClass(item.active)}>

@@ -556,7 +556,8 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
   };
 
   return (
-    <div className="space-y-5">
+    <div className="space-y-5 pb-16 md:pb-0">
+      {permissions.create && activeTab !== "create" ? <button type="button" onClick={() => setActiveTab("create")} className="fixed inset-x-4 bottom-20 z-30 rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-lg md:hidden">สร้างงานเพิ่ม–ลด</button> : null}
       {activeTab !== "create" ? (
         <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
           <div className="pmc-stat-scroll grid gap-3 md:grid-cols-2 xl:grid-cols-5">

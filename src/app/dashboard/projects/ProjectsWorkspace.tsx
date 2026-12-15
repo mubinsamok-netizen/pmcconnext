@@ -15,6 +15,7 @@ import { parseProjectIds } from "@/lib/projectIds";
 import { getAppRole } from "@/lib/roles";
 import { isForemanRole } from "@/lib/siteAccess";
 import { usePagination } from "@/lib/usePagination";
+import DataState from "@/components/ui/DataState";
 import StatusPill, { type StatusTone } from "@/components/ui/StatusPill";
 import { notify } from "@/lib/uiDialogs";
 
@@ -326,6 +327,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
   const [responsibilityFilter, setResponsibilityFilter] = useState<ResponsibilityFilter>(FILTER_SITE_ENGINEER);
   const [engineerFilter, setEngineerFilter] = useState(ALL_ENGINEERS);
   const [query, setQuery] = useState("");
+  const [followUpFirst, setFollowUpFirst] = useState(false);
   const normalizedQuery = query.trim().toLowerCase();
   const { data: teamData, isLoading: teamLoading } = useSWR<TeamResponse>(
     isAdmin && responsibilityFilter === FILTER_TEAM_ACCESS ? "/api/team" : null,
@@ -373,6 +375,10 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
   }, [projects, responsibilityFilter, team]);
   const filteredProjects = useMemo(() => {
     const searched = projects.filter((project) => matchesQuery(project, normalizedQuery));
+    if (followUpFirst) searched.sort((a, b) => {
+      const urgency = (project: Project) => getScheduleAlerts(project, getStatus(project.status)).length;
+      return urgency(b) - urgency(a);
+    });
     if (engineerFilter === ALL_ENGINEERS) return searched;
     if (responsibilityFilter === FILTER_TEAM_ACCESS) {
       const selectedMember = team.find((member) => member.member_id === engineerFilter);
@@ -384,8 +390,8 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
       const engineer = getResponsibleName(project, responsibilityFilter) || UNASSIGNED_ENGINEER;
       return engineer === engineerFilter;
     });
-  }, [engineerFilter, normalizedQuery, projects, responsibilityFilter, team]);
-  const pagination = usePagination(filteredProjects, 10, JSON.stringify([responsibilityFilter, engineerFilter, normalizedQuery]));
+  }, [engineerFilter, normalizedQuery, projects, responsibilityFilter, team, followUpFirst]);
+  const pagination = usePagination(filteredProjects, 10, JSON.stringify([responsibilityFilter, engineerFilter, normalizedQuery, followUpFirst]));
   const loadError = error || data?.error;
   const activeEngineerLabel = engineerFilter === ALL_ENGINEERS
     ? getAllLabel(responsibilityFilter)
@@ -433,9 +439,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
       </div>
 
       {loadError && (
-        <div className="rounded-xl border border-red-100 bg-red-50 p-4 text-red-600">
-          ไม่สามารถดึงข้อมูลไซต์งานจาก Master Sheet ได้
-        </div>
+        <DataState state="error" description="ไม่สามารถโหลดไซต์งานได้ ข้อมูลที่บันทึกไว้ยังอยู่" action={{ label: "ลองใหม่", onClick: () => { void mutate().catch(() => undefined); } }} />
       )}
 
       <div className="rounded-2xl border border-slate-200 bg-white p-3 shadow-sm">
@@ -497,6 +501,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
         </div>
       </div>
 
+      <button type="button" aria-pressed={followUpFirst} onClick={() => setFollowUpFirst(value => !value)} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">{followUpFirst ? "✓ " : ""}ต้องติดตามก่อน (กำหนดการไซต์)</button>
       <PaginationControls
         page={pagination.page}
         pageSize={pagination.pageSize}
@@ -644,15 +649,11 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
         {isLoading && projects.length === 0 && <ProjectsSkeleton />}
 
         {projects.length === 0 && !isLoading && !loadError && (
-          <div className="col-span-full rounded-2xl border border-dashed border-gray-200 bg-white py-12 text-center text-gray-500">
-            ยังไม่มีไซต์งานใน Master Sheet
-          </div>
+          <DataState state="empty" title="ยังไม่มีไซต์งาน" description="เมื่อมีไซต์งานที่คุณเข้าถึงได้ รายการจะแสดงที่นี่" action={isForeman ? undefined : { label: "สร้างไซต์งาน", href: "/dashboard/projects/new" }} />
         )}
 
         {projects.length > 0 && filteredProjects.length === 0 && !isLoading && !loadError && (
-          <div className="col-span-full rounded-2xl border border-dashed border-orange-200 bg-orange-50/40 py-12 text-center text-orange-700">
-            ไม่มีไซต์งานของ {activeEngineerLabel}
-          </div>
+          <DataState state="empty" title="ไม่พบไซต์งานตามตัวกรอง" action={{ label: "ล้างตัวกรอง", onClick: () => { setQuery(""); setEngineerFilter(ALL_ENGINEERS); } }} />
         )}
       </div>
 

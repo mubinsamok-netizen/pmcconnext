@@ -6,6 +6,8 @@ import dynamic from "next/dynamic";
 import { BarChart3, CalendarDays, CheckCircle2, CloudSun, ExternalLink, FileText, Image as ImageIcon, Loader2, Plus, Printer, Send, Sparkles, Trash2, Users, X } from "lucide-react";
 import useSWR from "swr";
 import type { MasterProject } from "@/lib/masterProjects";
+import DataState from "@/components/ui/DataState";
+import ReportListMobile from "./ReportListMobile";
 import DailyReportsSkeleton from "./DailyReportsSkeleton";
 import { useSlowFlag } from "@/lib/useSlowFlag";
 
@@ -367,9 +369,7 @@ export function DailyReportsWorkspace({
       ) : allowAdvancedReports && activeTab === "monthly" ? (
         <MonthlyReportsPanel project={project} />
       ) : activeTab === "dashboard" && loadError && !data ? (
-        <div className="rounded-2xl border border-gray-200 bg-white p-6">
-          <button type="button" onClick={() => void mutate().catch(() => undefined)} className="rounded-xl border border-gray-200 px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">ลองโหลดรายงานอีกครั้ง</button>
-        </div>
+        <DataState state="error" description="ลองโหลดรายงานอีกครั้ง ข้อมูลที่บันทึกไว้ยังอยู่" action={{ label: "ลองใหม่", onClick: () => { void mutate().catch(() => undefined); } }} />
       ) : activeTab === "dashboard" && isLoading ? (
         <div className="space-y-3">
           {slowLoading && (
@@ -409,7 +409,7 @@ export function DailyReportsWorkspace({
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1.9fr]">
-            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+            <section className="order-2 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm lg:order-none">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-bold text-gray-900">รายงานล่าสุด</h3>
                 <CloudSun size={20} className="text-orange-500" />
@@ -452,12 +452,13 @@ export function DailyReportsWorkspace({
               )}
             </section>
 
-            <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+            <section className="order-1 lg:order-none rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-bold text-gray-900">รายการรายงานย้อนหลัง</h3>
                 {failedCount > 0 && <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">{failedCount} รายการส่ง LINE ไม่สำเร็จ</span>}
               </div>
-              <div className="overflow-x-auto rounded-xl border border-gray-200">
+              <ReportListMobile reports={reports} formatDate={formatDate} photosUrl={reportPhotosUrl} lineStatus={lineStatusText} pdfStatus={report => <ReportPdfStatus report={report} refresh={() => void mutate()} />} />
+              <div className="hidden overflow-x-auto rounded-xl border border-gray-200 md:block">
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="bg-gray-50 text-xs uppercase text-gray-500">
                     <tr>
