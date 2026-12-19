@@ -10,6 +10,7 @@ import DataState from "@/components/ui/DataState";
 import ReportListMobile from "./ReportListMobile";
 import DailyReportsSkeleton from "./DailyReportsSkeleton";
 import { useSlowFlag } from "@/lib/useSlowFlag";
+import ModalFrame from "@/components/ui/ModalFrame";
 
 const WeeklyReportsPanel = dynamic(() => import("./WeeklyReportsPanel").then((module) => module.WeeklyReportsPanel), { loading: () => <DailyReportsSkeleton panel /> });
 const MonthlyReportsPanel = dynamic(() => import("./MonthlyReportsPanel").then((module) => module.MonthlyReportsPanel), { loading: () => <DailyReportsSkeleton panel /> });
@@ -31,8 +32,8 @@ async function fetchReports(url: string): Promise<{ success?: boolean; data: Rep
 type ReportRecord = Record<string, string | number | undefined>;
 function ReportPdfStatus({ report, refresh }: { report: ReportRecord; refresh: () => void }) {
   return report.pdf_pending === "TRUE"
-    ? <span role="status" className="text-xs font-semibold text-gray-600">กำลังเตรียม PDF</span>
-    : <button type="button" data-no-global-loading="true" onClick={refresh} className="text-xs font-semibold text-gray-600 underline">PDF ยังไม่พร้อม · ตรวจอีกครั้ง</button>;
+    ? <span role="status" className="text-xs font-semibold text-slate-600">กำลังเตรียม PDF</span>
+    : <button type="button" data-no-global-loading="true" onClick={refresh} className="text-xs font-semibold text-slate-600 underline">PDF ยังไม่พร้อม · ตรวจอีกครั้ง</button>;
 }
 
 type Row = Record<string, string>;
@@ -344,7 +345,7 @@ export function DailyReportsWorkspace({
 
   return (
     <div className="space-y-6">
-      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-gray-200 bg-white p-2 shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-slate-200 bg-white p-2 shadow-sm">
         <div className="pmc-tab-scroll min-w-0">
           <TabButton active={activeTab === "dashboard"} icon={BarChart3} label="Dashboard" onClick={() => setActiveTab("dashboard")} />
           <TabButton active={activeTab === "form"} icon={FileText} label="กรอก Daily Report" onClick={() => setActiveTab("form")} />
@@ -355,7 +356,7 @@ export function DailyReportsWorkspace({
             </>
           )}
         </div>
-        <div className="hidden px-3 text-sm text-gray-500 sm:block">
+        <div className="hidden px-3 text-sm text-slate-500 sm:block">
           LINE: {project.line_group_name || (project.line_group_id ? "เชื่อมต่อกลุ่มไซต์แล้ว" : "ใช้ค่าเริ่มต้นของระบบ")}
         </div>
       </div>
@@ -369,7 +370,9 @@ export function DailyReportsWorkspace({
       ) : allowAdvancedReports && activeTab === "monthly" ? (
         <MonthlyReportsPanel project={project} />
       ) : activeTab === "dashboard" && loadError && !data ? (
-        <DataState state="error" description="ลองโหลดรายงานอีกครั้ง ข้อมูลที่บันทึกไว้ยังอยู่" action={{ label: "ลองใหม่", onClick: () => { void mutate().catch(() => undefined); } }} />
+        <DataState state="error" description="ข้อมูลที่บันทึกไว้ยังอยู่ กดปุ่มด้านล่างเพื่อโหลดอีกครั้ง">
+          <button type="button" onClick={() => void mutate().catch(() => undefined)} className="mt-1 inline-flex items-center gap-2 rounded-xl border border-red-200 bg-white px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-50">ลองโหลดรายงานอีกครั้ง</button>
+        </DataState>
       ) : activeTab === "dashboard" && isLoading ? (
         <div className="space-y-3">
           {slowLoading && (
@@ -387,8 +390,8 @@ export function DailyReportsWorkspace({
               {todayReport ? <CheckCircle2 size={22} /> : <CalendarDays size={22} />}
             </span>
             <div className="min-w-0 flex-1">
-              <p className="font-bold text-gray-950">{todayReport ? "ส่งรายงานวันนี้แล้ว" : "ยังไม่ได้ส่งรายงานวันนี้"}</p>
-              <p className="text-sm text-gray-600">
+              <p className="font-bold text-slate-950">{todayReport ? "ส่งรายงานวันนี้แล้ว" : "ยังไม่ได้ส่งรายงานวันนี้"}</p>
+              <p className="text-sm text-slate-600">
                 {todayReport
                   ? `${todayReport.document_no || todayReport.report_id || ""} · ${todayReport.line_status === "sent" ? "ส่ง LINE สำเร็จ" : "ยังไม่ได้ส่ง LINE"}`
                   : latestReport ? `ฉบับล่าสุด ${formatDate(latestReport.date)}` : "ยังไม่มีรายงานในไซต์นี้"}
@@ -409,16 +412,16 @@ export function DailyReportsWorkspace({
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1.9fr]">
-            <section className="order-2 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm lg:order-none">
+            <section className="order-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:order-none">
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-bold text-gray-900">รายงานล่าสุด</h3>
+                <h3 className="font-bold text-slate-900">รายงานล่าสุด</h3>
                 <CloudSun size={20} className="text-orange-500" />
               </div>
               {latestReport ? (
                 <div className="space-y-4">
                   <div>
-                    <div className="text-sm text-gray-500">เลขที่เอกสาร</div>
-                    <div className="text-xl font-bold text-gray-950">{latestReport.document_no || latestReport.report_id}</div>
+                    <div className="text-sm text-slate-500">เลขที่เอกสาร</div>
+                    <div className="text-xl font-bold text-slate-950">{latestReport.document_no || latestReport.report_id}</div>
                   </div>
                   <div className="grid grid-cols-2 gap-3 text-sm">
                     <Info label="วันที่" value={formatDate(latestReport.date)} />
@@ -440,7 +443,7 @@ export function DailyReportsWorkspace({
                     )}
                     {!latestReport.pdf_url && <ReportPdfStatus report={latestReport} refresh={() => void mutate()} />}
                     {latestPhotosUrl && (
-                      <a href={latestPhotosUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50">
+                      <a href={latestPhotosUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                         <ImageIcon size={16} />
                         เปิดโฟลเดอร์รูปภาพ
                       </a>
@@ -448,19 +451,19 @@ export function DailyReportsWorkspace({
                   </div>
                 </div>
               ) : (
-                <div className="rounded-xl border border-dashed border-gray-200 p-6 text-center text-sm text-gray-500">ยังไม่มีรายงานประจำวันของไซต์นี้</div>
+                <div className="rounded-xl border border-dashed border-slate-200 p-6 text-center text-sm text-slate-500">ยังไม่มีรายงานประจำวันของไซต์นี้</div>
               )}
             </section>
 
-            <section className="order-1 lg:order-none rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+            <section className="order-1 lg:order-none rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
-                <h3 className="font-bold text-gray-900">รายการรายงานย้อนหลัง</h3>
+                <h3 className="font-bold text-slate-900">รายการรายงานย้อนหลัง</h3>
                 {failedCount > 0 && <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">{failedCount} รายการส่ง LINE ไม่สำเร็จ</span>}
               </div>
               <ReportListMobile reports={reports} formatDate={formatDate} photosUrl={reportPhotosUrl} lineStatus={lineStatusText} pdfStatus={report => <ReportPdfStatus report={report} refresh={() => void mutate()} />} />
-              <div className="hidden overflow-x-auto rounded-xl border border-gray-200 md:block">
+              <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
                 <table className="w-full min-w-[640px] text-left text-sm">
-                  <thead className="bg-gray-50 text-xs uppercase text-gray-500">
+                  <thead className="bg-slate-50 text-xs uppercase text-slate-500">
                     <tr>
                       <th className="px-4 py-3">วันที่</th>
                       <th className="px-4 py-3">เลขที่เอกสาร</th>
@@ -469,13 +472,13 @@ export function DailyReportsWorkspace({
                       <th className="px-4 py-3 text-right">ไฟล์</th>
                     </tr>
                   </thead>
-                  <tbody className="divide-y divide-gray-100 bg-white">
+                  <tbody className="divide-y divide-slate-100 bg-white">
                     {reports.map((report) => {
                       const photosUrl = reportPhotosUrl(report);
                       return (
-                        <tr key={String(report.report_id)} className="text-gray-700">
+                        <tr key={String(report.report_id)} className="text-slate-700">
                           <td className="px-4 py-3">{formatDate(report.date)}</td>
-                          <td className="px-4 py-3 font-semibold text-gray-950">{report.document_no || report.report_id}</td>
+                          <td className="px-4 py-3 font-semibold text-slate-950">{report.document_no || report.report_id}</td>
                           <td className="px-4 py-3">{report.weather || "-"}</td>
                           <td className="px-4 py-3">
                             <div>{lineStatusText(report.line_status)}</div>
@@ -489,7 +492,7 @@ export function DailyReportsWorkspace({
                                 <a href={String(report.pdf_url)} target="_blank" rel="noreferrer" className="font-semibold text-orange-600 hover:underline">PDF</a>
                               ) : <ReportPdfStatus report={report} refresh={() => void mutate()} />}
                               {photosUrl ? (
-                                <a href={photosUrl} target="_blank" rel="noreferrer" className="font-semibold text-gray-600 hover:underline">รูป</a>
+                                <a href={photosUrl} target="_blank" rel="noreferrer" className="font-semibold text-slate-600 hover:underline">รูป</a>
                               ) : null}
                             </div>
                           </td>
@@ -498,7 +501,7 @@ export function DailyReportsWorkspace({
                     })}
                     {reports.length === 0 && !isLoading && (
                       <tr>
-                        <td colSpan={5} className="px-4 py-10 text-center text-gray-500">ยังไม่มีรายงาน</td>
+                        <td colSpan={5} className="px-4 py-10 text-center text-slate-500">ยังไม่มีรายงาน</td>
                       </tr>
                     )}
                     {isLoading && (
@@ -533,7 +536,7 @@ export function DailyReportsWorkspace({
                 </select>
               </Field>
               <Field label="จำนวนคนงานรวม">
-                <input name="workers" type="number" min="0" step="any" inputMode="decimal" value={formatNumberInputValue(sumRows(personnel, "qty"))} readOnly className="form-input bg-gray-50 text-gray-500" />
+                <input name="workers" type="number" min="0" step="any" inputMode="decimal" value={formatNumberInputValue(sumRows(personnel, "qty"))} readOnly className="form-input bg-slate-50 text-slate-500" />
               </Field>
             </div>
             <div className="mt-5 grid grid-cols-1 gap-5 md:grid-cols-2">
@@ -563,11 +566,11 @@ export function DailyReportsWorkspace({
           </FormSection>
 
           <FormSection title="รูปภาพประกอบรายงาน" icon={ImageIcon}>
-            <div className="flex flex-col gap-3 rounded-xl border border-dashed border-orange-200 bg-orange-50/50 p-4 text-sm text-gray-700 md:flex-row md:items-center md:justify-between">
+            <div className="flex flex-col gap-3 rounded-xl border border-dashed border-orange-200 bg-orange-50/50 p-4 text-sm text-slate-700 md:flex-row md:items-center md:justify-between">
               <div>
                 บันทึกรายงานก่อน แล้วอัปโหลดรูปภาพโดยตรงใน Google Drive จากปุ่ม “ดูรูปภาพประกอบ” ใน LINE หรือปุ่มนี้
               </div>
-              <button type="button" onClick={openPhotoDriveFolder} disabled={driveLoading} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-gray-800 ring-1 ring-orange-200 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-70">
+              <button type="button" onClick={openPhotoDriveFolder} disabled={driveLoading} className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl bg-white px-4 py-2 font-semibold text-slate-800 ring-1 ring-orange-200 transition hover:bg-orange-50 disabled:cursor-wait disabled:opacity-70">
                 {driveLoading ? <Loader2 size={16} className="animate-spin" /> : <ExternalLink size={16} />}
                 เปิด Google Drive
               </button>
@@ -586,7 +589,7 @@ export function DailyReportsWorkspace({
               <select
                 value={aiMode}
                 onChange={(event) => setAiMode(event.target.value as AiMode)}
-                className="h-10 rounded-xl border border-orange-200 bg-white px-3 text-sm font-bold text-gray-800 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+                className="h-10 rounded-xl border border-orange-200 bg-white px-3 text-sm font-bold text-slate-800 outline-none focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
               >
                 {aiModeOptions.map((option) => (
                   <option key={option.value} value={option.value}>{option.label}</option>
@@ -611,8 +614,8 @@ export function DailyReportsWorkspace({
             </div>
           </div>
 
-          <div className="flex flex-wrap justify-end gap-3 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-            <button type="button" onClick={() => setActiveTab("dashboard")} className="rounded-xl border border-gray-200 bg-white px-5 py-2 font-semibold text-gray-700 hover:bg-gray-50">
+          <div className="flex flex-wrap justify-end gap-3 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <button type="button" onClick={() => setActiveTab("dashboard")} className="rounded-xl border border-slate-200 bg-white px-5 py-2 font-semibold text-slate-700 hover:bg-slate-50">
               ยกเลิก
             </button>
             <button disabled={loading} type="submit" className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-6 py-2 font-semibold text-white transition hover:bg-orange-700 disabled:cursor-wait disabled:opacity-70">
@@ -632,7 +635,7 @@ export function DailyReportsWorkspace({
 
 function TabButton({ active, icon: Icon, label, onClick }: { active: boolean; icon: React.ElementType; label: string; onClick: () => void }) {
   return (
-    <button type="button" onClick={onClick} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${active ? "bg-orange-600 text-white" : "text-gray-600 hover:bg-gray-50"}`}>
+    <button type="button" onClick={onClick} className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-semibold transition ${active ? "bg-orange-600 text-white" : "text-slate-600 hover:bg-slate-50"}`}>
       <Icon size={18} />
       {label}
     </button>
@@ -641,12 +644,12 @@ function TabButton({ active, icon: Icon, label, onClick }: { active: boolean; ic
 
 function Metric({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
         <Icon size={20} />
       </div>
-      <div className="text-2xl font-bold text-gray-950">{value}</div>
-      <div className="text-sm text-gray-500">{label}</div>
+      <div className="text-2xl font-bold text-slate-950">{value}</div>
+      <div className="text-sm text-slate-500">{label}</div>
     </div>
   );
 }
@@ -701,37 +704,36 @@ function AiReviewDialog({
   const modeLabel = aiModeOptions.find((option) => option.value === review.mode)?.label || "AI";
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4">
-      <div className="max-h-[90vh] w-full max-w-4xl overflow-y-auto rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-4 border-b border-gray-100 p-5">
+    <ModalFrame label="ตรวจข้อความที่ AI แนะนำ" width="max-w-4xl">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-5">
           <div>
             <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-extrabold text-orange-700">
               <Sparkles size={14} />
               {modeLabel}
             </div>
-            <h3 className="mt-3 text-xl font-extrabold text-gray-950">ตรวจข้อความที่ AI แนะนำ</h3>
-            <p className="mt-1 text-sm font-medium text-gray-500">ช่อง: {narrativeLabels[review.field]} กรุณาตรวจสอบความถูกต้องก่อนใช้ข้อความนี้</p>
+            <h3 className="mt-3 text-xl font-extrabold text-slate-950">ตรวจข้อความที่ AI แนะนำ</h3>
+            <p className="mt-1 text-sm font-medium text-slate-500">ช่อง: {narrativeLabels[review.field]} กรุณาตรวจสอบความถูกต้องก่อนใช้ข้อความนี้</p>
           </div>
-          <button type="button" onClick={onClose} className="rounded-xl border border-gray-200 p-2 text-gray-500 transition hover:bg-gray-50 hover:text-gray-900" aria-label="ปิด">
+          <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:bg-slate-50 hover:text-slate-900" aria-label="ปิด">
             <X size={18} />
           </button>
         </div>
         <div className="grid grid-cols-1 gap-4 p-5 lg:grid-cols-2">
           <div>
-            <div className="mb-2 text-sm font-extrabold text-gray-700">ข้อความเดิม</div>
-            <div className="min-h-48 whitespace-pre-wrap rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm leading-7 text-gray-700">
+            <div className="mb-2 text-sm font-extrabold text-slate-700">ข้อความเดิม</div>
+            <div className="min-h-48 whitespace-pre-wrap rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-7 text-slate-700">
               {review.original}
             </div>
           </div>
           <div>
             <div className="mb-2 text-sm font-extrabold text-orange-700">ข้อความที่ AI แนะนำ</div>
-            <div className="min-h-48 whitespace-pre-wrap rounded-xl border border-orange-200 bg-orange-50/50 p-4 text-sm leading-7 text-gray-900">
+            <div className="min-h-48 whitespace-pre-wrap rounded-xl border border-orange-200 bg-orange-50/50 p-4 text-sm leading-7 text-slate-900">
               {review.suggestion}
             </div>
           </div>
         </div>
-        <div className="flex flex-wrap justify-end gap-3 border-t border-gray-100 p-5">
-          <button type="button" onClick={onClose} className="rounded-xl border border-gray-200 bg-white px-5 py-2 font-bold text-gray-700 transition hover:bg-gray-50">
+        <div className="flex flex-wrap justify-end gap-3 border-t border-slate-100 p-5">
+          <button type="button" onClick={onClose} className="rounded-xl border border-slate-200 bg-white px-5 py-2 font-bold text-slate-700 transition hover:bg-slate-50">
             ยกเลิก
           </button>
           <button type="button" onClick={onApply} className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-5 py-2 font-extrabold text-white transition hover:bg-orange-700">
@@ -739,24 +741,23 @@ function AiReviewDialog({
             ใช้ข้อความนี้
           </button>
         </div>
-      </div>
-    </div>
+      </ModalFrame>
   );
 }
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 p-3">
-      <div className="text-xs font-semibold text-gray-500">{label}</div>
-      <div className="mt-1 text-sm font-semibold text-gray-900">{value}</div>
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+      <div className="text-xs font-semibold text-slate-500">{label}</div>
+      <div className="mt-1 text-sm font-semibold text-slate-900">{value}</div>
     </div>
   );
 }
 
 function FormSection({ title, icon: Icon, children }: { title: string; icon: React.ElementType; children: React.ReactNode }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-      <div className="mb-4 flex items-center gap-2 text-base font-extrabold text-gray-950">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <div className="mb-4 flex items-center gap-2 text-base font-extrabold text-slate-950">
         <Icon size={20} className="text-orange-600" />
         {title}
       </div>
@@ -768,7 +769,7 @@ function FormSection({ title, icon: Icon, children }: { title: string; icon: Rea
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-bold text-gray-800">{label}</span>
+      <span className="text-sm font-bold text-slate-800">{label}</span>
       {children}
     </label>
   );
@@ -791,19 +792,19 @@ function EditableTable({
 
   return (
     <FormSection title={title} icon={Users}>
-      <div className="overflow-x-auto rounded-xl border border-gray-200">
+      <div className="overflow-x-auto rounded-xl border border-slate-200">
         <table className="w-full min-w-[760px] table-fixed text-left text-sm">
-          <thead className="bg-gray-50 text-xs font-bold uppercase text-gray-500">
+          <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
             <tr>
               <th className="w-14 px-3 py-3">ลำดับ</th>
               {columns.map((column) => <th key={column.key} className={`px-4 py-3 ${getColumnWidthClass(column)}`}>{column.label}</th>)}
               <th className="w-12 px-3 py-3"></th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {rows.map((row, index) => (
               <tr key={index} className="bg-white align-middle">
-                <td className="px-4 py-3 text-sm font-semibold text-gray-500">{index + 1}</td>
+                <td className="px-4 py-3 text-sm font-semibold text-slate-500">{index + 1}</td>
                 {columns.map((column) => (
                   <td key={column.key} className={`px-4 py-3 ${getColumnWidthClass(column)}`}>
                     <input
@@ -819,7 +820,7 @@ function EditableTable({
                   </td>
                 ))}
                 <td className="px-3 py-3">
-                  <button type="button" onClick={() => setRows((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600" aria-label="ลบแถว" title="ลบแถว">
+                  <button type="button" onClick={() => setRows((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" aria-label="ลบแถว" title="ลบแถว">
                     <Trash2 size={16} />
                   </button>
                 </td>
@@ -828,7 +829,7 @@ function EditableTable({
           </tbody>
         </table>
       </div>
-      <button type="button" onClick={() => setRows((current) => [...current, createEmptyRow(columns)])} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50">
+      <button type="button" onClick={() => setRows((current) => [...current, createEmptyRow(columns)])} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">
         <Plus size={16} />
         เพิ่มแถว
       </button>

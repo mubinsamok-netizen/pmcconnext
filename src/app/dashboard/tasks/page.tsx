@@ -41,8 +41,8 @@ export default async function TasksPage() {
           <CheckSquare size={24} />
         </div>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">ติดตามงาน (Task Tracker)</h2>
-          <p className="text-gray-500">จัดการและติดตามสถานะงานในแต่ละโครงการ</p>
+          <h2 className="text-2xl font-bold text-slate-900">ติดตามงาน (Task Tracker)</h2>
+          <p className="text-slate-500">จัดการและติดตามสถานะงานในแต่ละโครงการ</p>
         </div>
       </div>
 
@@ -53,7 +53,7 @@ export default async function TasksPage() {
       )}
 
       {projects.length === 0 && !error ? (
-        <div className="p-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-200 border-dashed flex-1 flex items-center justify-center">
+        <div className="p-12 text-center text-slate-500 bg-white rounded-2xl border border-slate-200 border-dashed flex-1 flex items-center justify-center">
           ยังไม่มีโครงการในระบบ กรุณาสร้างโครงการก่อน
         </div>
       ) : (

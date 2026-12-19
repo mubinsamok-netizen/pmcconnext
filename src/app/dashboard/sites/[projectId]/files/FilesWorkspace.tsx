@@ -340,10 +340,10 @@ function FilesTable({ files }: { files: FileItem[] }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
       <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-gray-100 text-sm">
-          <thead className="bg-gray-50 text-left text-xs font-bold uppercase text-gray-500">
+        <table className="min-w-full divide-y divide-slate-100 text-sm">
+          <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-500">
             <tr>
               <th className="px-4 py-3">ไฟล์</th>
               <th className="px-4 py-3">ประเภท</th>
@@ -352,18 +352,18 @@ function FilesTable({ files }: { files: FileItem[] }) {
               <th className="px-4 py-3 text-right">เปิด</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {files.map((file) => (
-              <tr key={file.id} className="align-top hover:bg-gray-50">
+              <tr key={file.id} className="align-top hover:bg-slate-50">
                 <td className="px-4 py-4">
                   <div className="flex items-start gap-3">
-                    <div className="mt-0.5 rounded-lg border border-gray-200 bg-white p-2 text-gray-500">
+                    <div className="mt-0.5 rounded-lg border border-slate-200 bg-white p-2 text-slate-500">
                       {file.kind === "defect_photo" || file.kind === "drive_image" || file.kind === "acknowledgement" ? <ImageIcon size={18} /> : <FileText size={18} />}
                     </div>
                     <div className="min-w-0">
-                      <p className="font-bold text-gray-900">{file.title}</p>
-                      <p className="mt-1 break-all text-xs text-gray-500">{file.fileName}</p>
-                      {file.notes ? <p className="mt-1 text-xs text-gray-500">{file.notes}</p> : null}
+                      <p className="font-bold text-slate-900">{file.title}</p>
+                      <p className="mt-1 break-all text-xs text-slate-500">{file.fileName}</p>
+                      {file.notes ? <p className="mt-1 text-xs text-slate-500">{file.notes}</p> : null}
                     </div>
                   </div>
                 </td>
@@ -371,10 +371,10 @@ function FilesTable({ files }: { files: FileItem[] }) {
                   <span className={`inline-flex rounded-full border px-2 py-1 text-xs font-bold ${KIND_STYLES[file.kind]}`}>
                     {KIND_LABELS[file.kind]}
                   </span>
-                  <p className="mt-2 text-xs text-gray-500">{formatBytes(file.size)}</p>
+                  <p className="mt-2 text-xs text-slate-500">{formatBytes(file.size)}</p>
                 </td>
-                <td className="px-4 py-4 text-gray-600">{file.source || "-"}</td>
-                <td className="px-4 py-4 text-gray-600">{formatDate(file.date)}</td>
+                <td className="px-4 py-4 text-slate-600">{file.source || "-"}</td>
+                <td className="px-4 py-4 text-slate-600">{formatDate(file.date)}</td>
                 <td className="px-4 py-4 text-right">
                   {file.url ? (
                     <a
@@ -386,7 +386,7 @@ function FilesTable({ files }: { files: FileItem[] }) {
                       เปิดไฟล์ <ExternalLink size={14} />
                     </a>
                   ) : (
-                    <span className="text-xs text-gray-400">ไม่มีลิงก์</span>
+                    <span className="text-xs text-slate-400">ไม่มีลิงก์</span>
                   )}
                 </td>
               </tr>
@@ -412,11 +412,11 @@ function PhotoGallery({
   return (
     <div className="grid grid-cols-3 gap-2 lg:grid-cols-4">
       {files.map((file) => (
-        <article key={file.id} className="overflow-hidden rounded-xl border border-gray-200 bg-white shadow-sm">
+        <article key={file.id} className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
           <button
             type="button"
             onClick={() => onPreview(file)}
-            className="group relative block aspect-[4/3] w-full overflow-hidden bg-gray-100 text-left"
+            className="group relative block aspect-[4/3] w-full overflow-hidden bg-slate-100 text-left"
           >
             {file.previewUrl ? (
               <NextImage
@@ -429,7 +429,7 @@ function PhotoGallery({
                 loading="lazy"
               />
             ) : (
-              <div className="flex h-full items-center justify-center text-gray-300">
+              <div className="flex h-full items-center justify-center text-slate-300">
                 <ImageIcon size={42} />
               </div>
             )}
@@ -439,10 +439,10 @@ function PhotoGallery({
           </button>
           <div className="space-y-2 p-2">
             <div className="min-w-0">
-              <p className="truncate text-sm font-black text-gray-950">{file.title}</p>
-              <p className="mt-1 hidden truncate text-xs font-semibold text-gray-500 sm:block">{file.fileName}</p>
+              <p className="truncate text-sm font-black text-slate-950">{file.title}</p>
+              <p className="mt-1 hidden truncate text-xs font-semibold text-slate-500 sm:block">{file.fileName}</p>
             </div>
-            <div className="hidden items-center justify-between gap-3 text-xs text-gray-500 sm:flex">
+            <div className="hidden items-center justify-between gap-3 text-xs text-slate-500 sm:flex">
               <span className="truncate">{file.folderPath || file.source || "-"}</span>
               <span className="shrink-0">{formatDate(file.date)}</span>
             </div>
@@ -455,7 +455,7 @@ function PhotoGallery({
                   href={file.url}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-2 py-1 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                  className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-2 py-1 text-xs font-bold text-slate-700 hover:bg-slate-50"
                 >
                   เปิดไฟล์ <ExternalLink size={12} />
                 </a>
@@ -480,21 +480,21 @@ function PhotoPreviewDialog({
   return (
     <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-950/75 p-4">
       <div className="flex max-h-[92vh] w-full max-w-5xl flex-col overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-start justify-between gap-4 border-b border-gray-100 px-4 py-3">
+        <div className="flex items-start justify-between gap-4 border-b border-slate-100 px-4 py-3">
           <div className="min-w-0">
-            <h3 className="truncate text-base font-black text-gray-950">{file.title}</h3>
-            <p className="mt-1 truncate text-xs font-semibold text-gray-500">{file.folderPath || file.source || file.fileName}</p>
+            <h3 className="truncate text-base font-black text-slate-950">{file.title}</h3>
+            <p className="mt-1 truncate text-xs font-semibold text-slate-500">{file.folderPath || file.source || file.fileName}</p>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-lg p-2 text-gray-500 hover:bg-gray-100 hover:text-gray-900"
+            className="rounded-lg p-2 text-slate-500 hover:bg-slate-100 hover:text-slate-900"
             aria-label="ปิด preview"
           >
             <X size={18} />
           </button>
         </div>
-        <div className="min-h-0 bg-gray-950 p-3">
+        <div className="min-h-0 bg-slate-950 p-3">
           {file.previewUrl ? (
             <div className="relative h-[70vh] w-full">
               <NextImage
@@ -507,15 +507,15 @@ function PhotoPreviewDialog({
               />
             </div>
           ) : (
-            <div className="flex h-[60vh] items-center justify-center text-gray-500">
+            <div className="flex h-[60vh] items-center justify-center text-slate-500">
               <ImageIcon size={56} />
             </div>
           )}
         </div>
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-gray-100 px-4 py-3 text-sm">
-          <div className="min-w-0 text-gray-600">
-            <span className="font-bold text-gray-900">{file.fileName}</span>
-            <span className="mx-2 text-gray-300">/</span>
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-slate-100 px-4 py-3 text-sm">
+          <div className="min-w-0 text-slate-600">
+            <span className="font-bold text-slate-900">{file.fileName}</span>
+            <span className="mx-2 text-slate-300">/</span>
             <span>{formatDate(file.date)}</span>
           </div>
           {file.url ? (
@@ -746,13 +746,13 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
   return (
     <div className="space-y-5 pb-16 md:pb-0">
       <div className="fixed inset-x-4 bottom-20 z-30 flex justify-end gap-2 md:hidden">
-        <Link href={`/dashboard/sites/${projectId}/reports?tab=form`} className="rounded-xl border border-gray-200 bg-white px-3 py-3 text-sm font-bold text-gray-700 shadow-lg">ถ่ายรูป</Link>
+        <Link href={`/dashboard/sites/${projectId}/reports?tab=form`} className="rounded-xl border border-slate-200 bg-white px-3 py-3 text-sm font-bold text-slate-700 shadow-lg">ถ่ายรูป</Link>
         <button type="button" onClick={() => setUploadOpen(true)} className="rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-lg">อัปโหลด PDF</button>
       </div>
       <div className="flex flex-wrap items-center justify-between gap-2">
-        <p className="text-sm text-gray-500">รูป {totalPhotos} · เอกสาร {totalDocuments} · PDF Defect {totalDefectPdfs} · หลักฐาน {totalEvidence} · Drive {totalDriveFiles}{driveLoading ? " (กำลังรวบรวม)" : ""}</p>
+        <p className="text-sm text-slate-500">รูป {totalPhotos} · เอกสาร {totalDocuments} · PDF Defect {totalDefectPdfs} · หลักฐาน {totalEvidence} · Drive {totalDriveFiles}{driveLoading ? " (กำลังรวบรวม)" : ""}</p>
         <div className="flex gap-2">
-          <Link href={`/dashboard/sites/${projectId}/reports?tab=form`} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">ถ่ายรูป / แนบรูปในรายงาน</Link>
+          <Link href={`/dashboard/sites/${projectId}/reports?tab=form`} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">ถ่ายรูป / แนบรูปในรายงาน</Link>
           <button type="button" onClick={() => setUploadOpen(true)} className="rounded-xl bg-orange-600 px-4 py-2 text-sm font-bold text-white">อัปโหลด PDF</button>
         </div>
       </div>
@@ -763,24 +763,24 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
         <WorkspaceDialog open={uploadOpen} title="อัปโหลดเอกสาร PDF" onClose={() => setUploadOpen(false)}>
           <form
             ref={formRef}
-            className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm"
+            className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm"
             data-no-global-loading="true"
             onChange={(event) => prepareFromForm(event.currentTarget)}
             action={uploadPdf}
           >
             <div className="mb-4 flex items-center gap-2">
               <Upload className="text-orange-600" size={18} />
-              <h3 className="font-bold text-gray-900">อัปโหลดเอกสาร PDF</h3>
+              <h3 className="font-bold text-slate-900">อัปโหลดเอกสาร PDF</h3>
             </div>
             <div className="space-y-3">
-              <select name="category" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-orange-400" defaultValue="report">
+              <select name="category" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-400" defaultValue="report">
                 {CATEGORY_OPTIONS.map(([value, label]) => (
                   <option key={value} value={value}>{label}</option>
                 ))}
               </select>
-              <input name="title" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="ชื่อเอกสาร" required />
-              <input name="file" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm" type="file" accept="application/pdf,.pdf" required />
-              <textarea name="notes" className="min-h-20 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="หมายเหตุ" />
+              <input name="title" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="ชื่อเอกสาร" required />
+              <input name="file" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm" type="file" accept="application/pdf,.pdf" required />
+              <textarea name="notes" className="min-h-20 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="หมายเหตุ" />
               {uploadProgress && (
                 <div role="status" className="space-y-1 rounded-lg border border-orange-100 bg-orange-50 p-3 text-sm text-orange-900">
                   <p className="break-all font-semibold">{uploadName}</p>
@@ -813,20 +813,20 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
                 เปิดโฟลเดอร์หมวดนี้ใน Drive
                 <ExternalLink size={14} />
               </button>
-              <p className="text-xs font-semibold text-gray-500">อัปโหลดผ่านระบบจะบันทึก file id และ version history ให้อัตโนมัติ ส่วนปุ่มเปิดโฟลเดอร์ใช้สำหรับแนบ/ลากไฟล์เข้า Google Drive โดยตรง</p>
+              <p className="text-xs font-semibold text-slate-500">อัปโหลดผ่านระบบจะบันทึก file id และ version history ให้อัตโนมัติ ส่วนปุ่มเปิดโฟลเดอร์ใช้สำหรับแนบ/ลากไฟล์เข้า Google Drive โดยตรง</p>
             </div>
           </form>
 
-          <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
               <FolderOpen className="text-blue-600" size={18} />
-              <h3 className="font-bold text-gray-900">โฟลเดอร์ไซต์</h3>
+              <h3 className="font-bold text-slate-900">โฟลเดอร์ไซต์</h3>
             </div>
-            <p className="text-sm text-gray-500">{project.name || project.project_id}</p>
+            <p className="text-sm text-slate-500">{project.name || project.project_id}</p>
             {driveUrl ? (
               <a
                 href={driveUrl}
-                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-gray-200 px-4 py-2.5 text-sm font-bold text-gray-700 hover:bg-gray-50"
+                className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50"
               >
                 เปิด Google Drive <ExternalLink size={16} />
               </a>
@@ -839,7 +839,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
         </WorkspaceDialog>
 
         <section className="min-w-0 space-y-4">
-          <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
               <div className="pmc-tab-scroll">
                 {TABS.map((tab) => {
@@ -853,7 +853,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
                       className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${
                         active
                           ? "border-orange-200 bg-orange-50 text-orange-700"
-                          : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+                          : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
                       }`}
                     >
                       <Icon size={16} />
@@ -864,11 +864,11 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
               </div>
               <div className="grid min-w-0 gap-2 lg:w-[520px] lg:grid-cols-[1fr_220px]">
                 <div className="relative min-w-0">
-                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" size={16} />
+                  <Search className="pointer-events-none absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" size={16} />
                   <input
                     value={query}
                     onChange={(event) => setQuery(event.target.value)}
-                    className="w-full rounded-lg border border-gray-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-orange-400"
+                    className="w-full rounded-lg border border-slate-200 py-2 pl-9 pr-3 text-sm outline-none focus:border-orange-400"
                     placeholder="ค้นหาชื่อไฟล์ / หมวด / ที่มา"
                   />
                 </div>
@@ -876,7 +876,7 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
                   <select
                     value={activePhotoFolder}
                     onChange={(event) => setActivePhotoFolder(event.target.value)}
-                    className="w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 outline-none focus:border-orange-400"
+                    className="w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-orange-400"
                     aria-label="เลือกโฟลเดอร์รูป"
                   >
                     <option value="">ทุกโฟลเดอร์รูป ({files.filter(isPhotoFile).length})</option>
@@ -895,13 +895,13 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
           <FileSourceStatus label="ไฟล์ Defect" loading={defects.isLoading} error={defectsError} onRetry={() => { void defects.mutate().catch(() => undefined); }} />
 
           {project.drive_folder_id ? (
-            <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm text-gray-600">
+            <div role="status" className="flex flex-wrap items-center justify-between gap-3 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm text-slate-600">
               {driveLoading ? <div className="min-w-0 flex-1"><DataSkeleton rows={1} label="กำลังเตรียมไฟล์จาก Google Drive" /><p className="text-xs">พบแล้ว {totalDriveFiles} ไฟล์ เปิดรายการที่พร้อมได้ก่อน</p></div> : <span className={driveError ? "font-semibold text-red-700" : ""}>{driveError || `โหลดไฟล์จาก Google Drive ครบแล้ว ${totalDriveFiles} ไฟล์ (กดรีเฟรชเพื่ออ่านข้อมูลล่าสุด)`}</span>}
               <button
                 type="button"
                 onClick={() => { if (driveFiles.error && !driveRefreshError) driveFiles.retry(); else void refreshDriveFiles(); }}
                 disabled={driveLoading}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-1.5 text-sm font-bold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-1.5 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <RefreshCw size={14} />
                 {driveFiles.error && !driveRefreshError ? "ลองโหลดต่อ" : "รีเฟรชจาก Drive"}
@@ -922,8 +922,8 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
           )}
 
           <div role="group" aria-label="รูปแบบการแสดงไฟล์" className="flex gap-2">
-            <button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">ตารางภาพ</button>
-            <button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">รายการ</button>
+            <button type="button" aria-pressed={viewMode === "grid"} onClick={() => setViewMode("grid")} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">ตารางภาพ</button>
+            <button type="button" aria-pressed={viewMode === "list"} onClick={() => setViewMode("list")} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">รายการ</button>
           </div>
           {isLoading ? (
             <DataState state="loading" title="กำลังเตรียมรายการไฟล์" />
@@ -934,20 +934,20 @@ export function FilesWorkspace({ project }: { project: MasterProject }) {
           )}
 
           <div className="grid gap-3 md:grid-cols-3">
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <LinkIcon className="text-gray-400" size={20} />
-              <h4 className="mt-2 font-bold text-gray-900">Project Documents</h4>
-              <p className="mt-1 text-sm text-gray-500">เอกสารที่อัปโหลดเข้าศูนย์รวมไฟล์โดยตรง</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <LinkIcon className="text-slate-400" size={20} />
+              <h4 className="mt-2 font-bold text-slate-900">Project Documents</h4>
+              <p className="mt-1 text-sm text-slate-500">เอกสารที่อัปโหลดเข้าศูนย์รวมไฟล์โดยตรง</p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <AlertCircle className="text-gray-400" size={20} />
-              <h4 className="mt-2 font-bold text-gray-900">Defect Inspections</h4>
-              <p className="mt-1 text-sm text-gray-500">PDF, รูปก่อนแก้/หลังแก้ และหลักฐานรับทราบจากลูกค้า</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <AlertCircle className="text-slate-400" size={20} />
+              <h4 className="mt-2 font-bold text-slate-900">Defect Inspections</h4>
+              <p className="mt-1 text-sm text-slate-500">PDF, รูปก่อนแก้/หลังแก้ และหลักฐานรับทราบจากลูกค้า</p>
             </div>
-            <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-              <FolderOpen className="text-gray-400" size={20} />
-              <h4 className="mt-2 font-bold text-gray-900">Drive Folder</h4>
-              <p className="mt-1 text-sm text-gray-500">เปิดโฟลเดอร์หลักของไซต์เมื่อต้องดูไฟล์นอกระบบ</p>
+            <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+              <FolderOpen className="text-slate-400" size={20} />
+              <h4 className="mt-2 font-bold text-slate-900">Drive Folder</h4>
+              <p className="mt-1 text-sm text-slate-500">เปิดโฟลเดอร์หลักของไซต์เมื่อต้องดูไฟล์นอกระบบ</p>
             </div>
           </div>
         </section>

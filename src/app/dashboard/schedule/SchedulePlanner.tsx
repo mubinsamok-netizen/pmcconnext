@@ -263,7 +263,7 @@ const STATUS_PROGRESS_PRESETS: Record<string, number> = {
 };
 
 const TRACKER_COLUMN_STYLES: Record<string, { dot: string; badge: string; surface: string }> = {
-  "To Do": { dot: "bg-gray-400", badge: "bg-gray-100 text-gray-700", surface: "bg-gray-50" },
+  "To Do": { dot: "bg-slate-400", badge: "bg-slate-100 text-slate-700", surface: "bg-slate-50" },
   "In Progress": { dot: "bg-blue-500", badge: "bg-blue-50 text-blue-700", surface: "bg-blue-50/40" },
   Review: { dot: "bg-orange-500", badge: "bg-orange-50 text-orange-700", surface: "bg-orange-50/40" },
   Done: { dot: "bg-green-500", badge: "bg-green-50 text-green-700", surface: "bg-green-50/40" },
@@ -929,7 +929,7 @@ function getDecisionStatusClass(status?: string) {
   if (value === "รอลูกค้า" || value === "ส่งแจ้งเตือนแล้ว") return "border-blue-200 bg-blue-50 text-blue-700";
   if (value === "ต้องยืนยัน") return "border-orange-200 bg-orange-50 text-orange-700";
   if (value === "เลยจุดตัดสินใจ") return "border-red-200 bg-red-50 text-red-700";
-  return "border-gray-200 bg-gray-50 text-gray-600";
+  return "border-slate-200 bg-slate-50 text-slate-600";
 }
 
 function formatDateTime(value?: string) {
@@ -2169,11 +2169,11 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
           onEditMilestone={openEditMilestone}
         />
       ) : false ? (
-        <div className="schedule-screen-only bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+        <div className="schedule-screen-only bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
           <div className="px-5 py-5 border-l-4 border-orange-600 bg-white flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900">แผนงานก่อสร้าง</h3>
-              <p className="text-sm text-gray-500 mt-1">
+              <h3 className="text-2xl font-bold text-slate-900">แผนงานก่อสร้าง</h3>
+              <p className="text-sm text-slate-500 mt-1">
                 {selectedProjectData?.name || "-"} | {selectedProjectData?.client || "ไม่ระบุลูกค้า"}
               </p>
             </div>
@@ -2190,7 +2190,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                 type="button"
                 onClick={() => handlePrint("plan")}
                 disabled={printDataPending}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition text-sm font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50 transition text-sm font-semibold"
               >
                 <Printer size={16} />
                 Print
@@ -2198,7 +2198,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
               <button
                 type="button"
                 onClick={() => setQuickDateEdit((value) => !value)}
-                className={`inline-flex items-center gap-2 px-4 py-2 border rounded-lg transition text-sm font-semibold ${quickDateEdit ? "bg-orange-50 border-orange-300 text-orange-700" : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"}`}
+                className={`inline-flex items-center gap-2 px-4 py-2 border rounded-lg transition text-sm font-semibold ${quickDateEdit ? "bg-orange-50 border-orange-300 text-orange-700" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"}`}
               >
                 <CalendarClock size={16} />
                 แก้วันที่เร็ว
@@ -2215,7 +2215,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
             </div>
           </div>
 
-          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-5 bg-gray-50 border-y border-gray-100">
+          <div className="grid grid-cols-2 md:grid-cols-5 gap-4 p-5 bg-slate-50 border-y border-slate-100">
             <SummaryCard label="งานทั้งหมด" value={stats.total} />
             <SummaryCard label="เสร็จแล้ว" value={stats.done} tone="green" />
             <SummaryCard label="กำลังดำเนินการ" value={stats.inProgress} tone="blue" />
@@ -2227,25 +2227,25 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
             <div className="schedule-plan-table-panel">
               <div className="p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
             <div>
-              <h4 className="font-bold text-gray-900">รายการงาน</h4>
-              <p className="text-sm text-gray-500">
+              <h4 className="font-bold text-slate-900">รายการงาน</h4>
+              <p className="text-sm text-slate-500">
                 {quickDateEdit ? "โหมดแก้วันที่เร็วเปิดอยู่: คลิก task เพื่อเลือกวันที่เริ่มและสิ้นสุด" : "เพิ่ม ลบ แก้ไขแผนงาน แล้วข้อมูลจะไปแสดงใน Gantt Chart อัตโนมัติ"}
               </p>
             </div>
             <div className="flex flex-col sm:flex-row gap-2">
               <div className="relative">
-                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-400" />
+                <Search size={16} className="absolute left-3 top-1/2 -translate-y-1/2 text-slate-400" />
                 <input
                   value={searchTerm}
                   onChange={(event) => setSearchTerm(event.target.value)}
                   placeholder="ค้นหางาน, ช่าง, ทีม..."
-                  className="w-full sm:w-[300px] pl-9 pr-3 py-2 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-200 text-sm"
+                  className="w-full sm:w-[300px] pl-9 pr-3 py-2 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-200 text-sm"
                 />
               </div>
               <select
                 value={statusFilter}
                 onChange={(event) => setStatusFilter(event.target.value)}
-                className="px-3 py-2 bg-white border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-200 text-sm"
+                className="px-3 py-2 bg-white border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-200 text-sm"
               >
                 <option value="ทั้งหมด">ทุกสถานะ ({tasks.length})</option>
                 {TASK_STATUSES.map((status) => (
@@ -2258,13 +2258,13 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
               <div className="overflow-x-auto">
             <table className="w-full min-w-[1280px] text-sm">
               <thead className="bg-[#1d1d1d] text-white">
-                <tr className="bg-white text-gray-700">
-                  <th colSpan={11} className="border-b border-gray-200 px-4 py-3 text-left">
+                <tr className="bg-white text-slate-700">
+                  <th colSpan={11} className="border-b border-slate-200 px-4 py-3 text-left">
                     <div className="flex flex-wrap items-center gap-2">
                       <button
                         type="button"
                         onClick={() => openNewTask("heading")}
-                        className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-700"
+                        className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:border-orange-300 hover:text-orange-700"
                       >
                         <Plus size={15} />
                         เพิ่มหัวข้อหลัก
@@ -2277,7 +2277,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                         <Plus size={15} />
                         เพิ่มงานย่อย
                       </button>
-                      <span className="text-xs font-medium text-gray-400">
+                      <span className="text-xs font-medium text-slate-400">
                         ใช้ปุ่ม + ในแถวหัวข้อเพื่อเพิ่ม H2/H3/H4 หรืองานจริงใต้หัวข้อนั้นทันที
                       </span>
                     </div>
@@ -2304,7 +2304,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                   </tr>
                 ) : filteredTasks.length === 0 ? (
                   <tr>
-                    <td colSpan={11} className="px-4 py-16 text-center text-gray-400">
+                    <td colSpan={11} className="px-4 py-16 text-center text-slate-400">
                       ยังไม่มีรายการงานในโครงการนี้
                     </td>
                   </tr>
@@ -2378,9 +2378,9 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                     key={task.task_id}
                     data-plan-task-id={task.task_id}
                     onClick={() => quickDateEdit && openDateEditTask(task)}
-                    className={`border-b border-gray-100 hover:bg-orange-50/30 ${quickDateEdit ? "cursor-pointer" : ""} ${isHeading ? "bg-gray-50" : ""} ${isDropTarget ? "bg-orange-50 ring-1 ring-inset ring-orange-200" : ""} ${isDraggingTask ? "opacity-60" : ""}`}
+                    className={`border-b border-slate-100 hover:bg-orange-50/30 ${quickDateEdit ? "cursor-pointer" : ""} ${isHeading ? "bg-slate-50" : ""} ${isDropTarget ? "bg-orange-50 ring-1 ring-inset ring-orange-200" : ""} ${isDraggingTask ? "opacity-60" : ""}`}
                   >
-                    <td className="px-4 py-4 text-gray-500">
+                    <td className="px-4 py-4 text-slate-500">
                       <div className="flex items-center gap-1.5">
                         <button
                           type="button"
@@ -2397,7 +2397,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                             promptMoveTask(task);
                           }}
                           disabled={saving}
-                          className="ml-6 inline-flex min-w-14 cursor-grab items-center justify-center gap-1 rounded-lg border border-gray-200 bg-white px-2 py-1 font-semibold text-gray-700 hover:border-orange-300 hover:text-orange-700 active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50"
+                          className="ml-6 inline-flex min-w-14 cursor-grab items-center justify-center gap-1 rounded-lg border border-slate-200 bg-white px-2 py-1 font-semibold text-slate-700 hover:border-orange-300 hover:text-orange-700 active:cursor-grabbing disabled:cursor-not-allowed disabled:opacity-50"
                           title="ลากเพื่อย้ายลำดับ หรือคลิกเพื่อระบุลำดับ"
                         >
                           <GripVertical size={14} />
@@ -2411,7 +2411,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                               void moveTaskToPosition(task, taskOrder - 1);
                             }}
                             disabled={saving || taskOrder <= 1}
-                            className="rounded text-gray-400 hover:bg-orange-50 hover:text-orange-600 disabled:opacity-30"
+                            className="rounded text-slate-400 hover:bg-orange-50 hover:text-orange-600 disabled:opacity-30"
                             title="ย้ายขึ้น"
                           >
                             <ArrowUp size={14} />
@@ -2423,7 +2423,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                               void moveTaskToPosition(task, taskOrder + 1);
                             }}
                             disabled={saving || taskOrder >= sortedTasks.length}
-                            className="rounded text-gray-400 hover:bg-orange-50 hover:text-orange-600 disabled:opacity-30"
+                            className="rounded text-slate-400 hover:bg-orange-50 hover:text-orange-600 disabled:opacity-30"
                             title="ย้ายลง"
                           >
                             <ArrowDown size={14} />
@@ -2432,7 +2432,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                       </div>
                     </td>
                     <td className="px-4 py-4">
-                      <div className={`${isHeading ? "text-base font-extrabold" : "font-bold"} text-gray-900 flex items-center gap-2`} style={{ paddingLeft: `${Math.min(taskDepth, 5) * 18}px` }}>
+                      <div className={`${isHeading ? "text-base font-extrabold" : "font-bold"} text-slate-900 flex items-center gap-2`} style={{ paddingLeft: `${Math.min(taskDepth, 5) * 18}px` }}>
                         {isHeading && (
                           <button
                             type="button"
@@ -2440,20 +2440,20 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                               event.stopPropagation();
                               toggleHeading(task.task_id);
                             }}
-                            className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-gray-200 bg-white text-gray-600 hover:border-orange-300 hover:text-orange-700"
+                            className="grid h-7 w-7 shrink-0 place-items-center rounded-lg border border-slate-200 bg-white text-slate-600 hover:border-orange-300 hover:text-orange-700"
                             title={task.is_collapsed ? "เปิดหัวข้อย่อย" : "ซ่อนหัวข้อย่อย"}
                             aria-label={task.is_collapsed ? "เปิดหัวข้อย่อย" : "ซ่อนหัวข้อย่อย"}
                           >
                             {task.is_collapsed ? <ChevronRight size={16} /> : <ChevronDown size={16} />}
                           </button>
                         )}
-                        {!isHeading && <span className="mr-2 text-gray-300">└</span>}
+                        {!isHeading && <span className="mr-2 text-slate-300">└</span>}
                         {task.name}
                       </div>
-                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-gray-400">
+                      <div className="mt-1 flex flex-wrap items-center gap-2 text-xs text-slate-400">
                         <span>{task.task_id}</span>
                         {isHeading && <span>{task.summary_child_count || 0} งานย่อย</span>}
-                        <span className={`rounded px-2 py-0.5 font-semibold ${isHeading ? "bg-gray-900 text-white" : "bg-orange-50 text-orange-700"}`}>
+                        <span className={`rounded px-2 py-0.5 font-semibold ${isHeading ? "bg-slate-900 text-white" : "bg-orange-50 text-orange-700"}`}>
                           {taskLevelLabel}
                         </span>
                         {!isHeading && parentTaskName && <span>ใต้: {parentTaskName}</span>}
@@ -2481,11 +2481,11 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                       </span>
                     </td>
                     <td className="px-4 py-4">
-                      <span className={task.priority === "สูง" ? "text-red-600 font-bold" : "text-gray-600"}>
+                      <span className={task.priority === "สูง" ? "text-red-600 font-bold" : "text-slate-600"}>
                         {task.priority || "ปกติ"}
                       </span>
                     </td>
-                    <td className="px-4 py-4 max-w-[220px] text-gray-500">{task.notes || "-"}</td>
+                    <td className="px-4 py-4 max-w-[220px] text-slate-500">{task.notes || "-"}</td>
                     <td className="px-4 py-4" onClick={(event) => event.stopPropagation()}>
                       <div className="flex items-center justify-center gap-2">
                         <button
@@ -2497,10 +2497,10 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                           <Plus size={14} />
                           งานย่อย
                         </button>
-                        <button onClick={() => openEditTask(task)} className="p-2 text-gray-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg" title="แก้ไข">
+                        <button onClick={() => openEditTask(task)} className="p-2 text-slate-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg" title="แก้ไข">
                           <Edit3 size={16} />
                         </button>
-                        <button onClick={() => setPendingDeleteTask(task)} className="p-2 text-gray-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="ลบ">
+                        <button onClick={() => setPendingDeleteTask(task)} className="p-2 text-slate-400 hover:text-red-600 hover:bg-red-50 rounded-lg" title="ลบ">
                           <Trash2 size={16} />
                         </button>
                       </div>
@@ -2541,10 +2541,10 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
         </div>
       ) : activeTab === "gantt" ? (
         <div className="schedule-screen-only space-y-5">
-          <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
+          <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5 flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900">Gantt Chart</h3>
-              <p className="text-sm text-gray-500 mt-1">
+              <h3 className="text-2xl font-bold text-slate-900">Gantt Chart</h3>
+              <p className="text-sm text-slate-500 mt-1">
                 {selectedProjectData?.name || "-"} - แผนภูมิแกนต์แสดงไทม์ไลน์งานจากตารางแผนงาน
               </p>
             </div>
@@ -2553,7 +2553,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
                 type="button"
                 onClick={() => handlePrint("gantt")}
                 disabled={printDataPending}
-                className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-gray-200 text-gray-700 rounded-lg hover:bg-gray-50 transition text-sm font-semibold"
+                className="inline-flex items-center gap-2 px-4 py-2 bg-white border border-slate-200 text-slate-700 rounded-lg hover:bg-slate-50 transition text-sm font-semibold"
               >
                 <Printer size={16} />
                 Print
@@ -2561,7 +2561,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
               <button
                 type="button"
                 onClick={() => setQuickDateEdit((value) => !value)}
-                className={`inline-flex items-center gap-2 px-4 py-2 border rounded-lg transition text-sm font-semibold ${quickDateEdit ? "bg-orange-50 border-orange-300 text-orange-700" : "bg-white border-gray-200 text-gray-700 hover:bg-gray-50"}`}
+                className={`inline-flex items-center gap-2 px-4 py-2 border rounded-lg transition text-sm font-semibold ${quickDateEdit ? "bg-orange-50 border-orange-300 text-orange-700" : "bg-white border-slate-200 text-slate-700 hover:bg-slate-50"}`}
               >
                 <CalendarClock size={16} />
                 แก้วันที่เร็ว
@@ -2729,7 +2729,7 @@ export default function SchedulePlanner({ projects, showPageHeader = false }: { 
 
 function SummaryCard({ label, value, tone = "gray" }: { label: string; value: string | number; tone?: "gray" | "green" | "blue" | "red" | "orange" }) {
   const tones = {
-    gray: "border-gray-200 text-gray-900",
+    gray: "border-slate-200 text-slate-900",
     green: "border-green-200 text-green-700",
     blue: "border-blue-200 text-blue-700",
     red: "border-red-200 text-red-700",
@@ -2739,7 +2739,7 @@ function SummaryCard({ label, value, tone = "gray" }: { label: string; value: st
   return (
     <div className={`bg-white border rounded-xl px-4 py-3 ${tones[tone]}`}>
       <div className="text-2xl font-bold">{value}</div>
-      <div className="text-xs text-gray-500 mt-1">{label}</div>
+      <div className="text-xs text-slate-500 mt-1">{label}</div>
     </div>
   );
 }
@@ -3206,7 +3206,7 @@ function UnifiedScheduleWorkspace({
               </div>
               {todayLeft !== null && <span className="unified-schedule-today-head" style={{ left: `${todayLeft}%` }}>วันนี้</span>}
               {milestonesLoading && (
-                <div role="status" aria-label="กำลังเตรียม Milestones" className="pointer-events-none absolute right-2 top-1 h-2 w-16 rounded bg-gray-200 motion-safe:animate-pulse" />
+                <div role="status" aria-label="กำลังเตรียม Milestones" className="pointer-events-none absolute right-2 top-1 h-2 w-16 rounded bg-slate-200 motion-safe:animate-pulse" />
               )}
               {milestonePositions.map(({ milestone, left }) => (
                 <button
@@ -3404,11 +3404,11 @@ function GanttPanel({
   const hiddenUndatedCount = Math.max(0, totalTaskCount - datedTaskCount);
 
   return (
-    <div className={`${expanded ? "fixed inset-4 z-[80] flex max-h-[calc(100vh-2rem)] flex-col" : "flex flex-col"} bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden`}>
+    <div className={`${expanded ? "fixed inset-4 z-[80] flex max-h-[calc(100vh-2rem)] flex-col" : "flex flex-col"} bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden`}>
       <div className="gantt-panel-heading flex flex-col gap-4 border-l-4 border-orange-600 px-5 py-5 lg:flex-row lg:items-start lg:justify-between">
         <div>
-          <h3 className="text-2xl font-bold text-gray-900">แผนภูมิแกนต์ (Gantt Chart)</h3>
-          <p className="text-sm text-gray-500 mt-1">
+          <h3 className="text-2xl font-bold text-slate-900">แผนภูมิแกนต์ (Gantt Chart)</h3>
+          <p className="text-sm text-slate-500 mt-1">
             ช่วงเวลา: {dateRangeLabel(timeline.start, timeline.end)}
             {showDatedOnly && hiddenUndatedCount > 0 ? ` · ซ่อนงานที่ยังไม่ใส่วันที่ ${hiddenUndatedCount} รายการ` : ""}
           </p>
@@ -3417,17 +3417,17 @@ function GanttPanel({
           <button
             type="button"
             onClick={onToggleDatedOnly}
-            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${showDatedOnly ? "border-orange-300 bg-orange-50 text-orange-700" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+            className={`inline-flex items-center gap-2 rounded-lg border px-3 py-2 text-sm font-bold transition ${showDatedOnly ? "border-orange-300 bg-orange-50 text-orange-700" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}
             title="แสดงเฉพาะงานที่ใส่วันที่แล้ว"
           >
             <CalendarDays size={16} />
             เฉพาะงานมีวันที่
-            <span className="rounded-md bg-white px-1.5 py-0.5 text-xs text-gray-500">{datedTaskCount}/{totalTaskCount}</span>
+            <span className="rounded-md bg-white px-1.5 py-0.5 text-xs text-slate-500">{datedTaskCount}/{totalTaskCount}</span>
           </button>
           <button
             type="button"
             onClick={onToggleExpanded}
-            className="inline-flex items-center gap-2 rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-700 transition hover:bg-gray-50"
+            className="inline-flex items-center gap-2 rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-700 transition hover:bg-slate-50"
             title={expanded ? "ย่อ Gantt Chart" : "ขยาย Gantt Chart"}
           >
             {expanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
@@ -3454,7 +3454,7 @@ function GanttPanel({
                 {timeline.dayTicks.map((tick) => (
                   <div
                     key={tick.key}
-                    className="absolute top-0 h-full border-l border-white/10 px-1 pt-2 text-center text-[11px] text-gray-300"
+                    className="absolute top-0 h-full border-l border-white/10 px-1 pt-2 text-center text-[11px] text-slate-300"
                     style={{ left: `${tick.left}%` }}
                   >
                     <div>{new Intl.DateTimeFormat("th-TH", { weekday: "short" }).format(tick.date)}</div>
@@ -3471,7 +3471,7 @@ function GanttPanel({
             {loading ? (
               <ScheduleSkeleton label="กำลังเตรียม Gantt Chart" />
             ) : tasks.length === 0 ? (
-              <div className="h-80 grid place-items-center text-gray-400">
+              <div className="h-80 grid place-items-center text-slate-400">
                 {showDatedOnly ? "ยังไม่มีงานที่ใส่วันที่สำหรับ Gantt Chart" : "ยังไม่มี task สำหรับโครงการนี้"}
               </div>
             ) : tasks.map((task) => {
@@ -3493,9 +3493,9 @@ function GanttPanel({
                 <div
                   key={task.task_id}
                   onClick={() => quickDateEdit && !isHeading && onEditTaskDate?.(task)}
-                  className={`grid grid-cols-[300px_1fr] min-h-[60px] border-b ${quickDateEdit && !isHeading ? "cursor-pointer hover:bg-orange-50/30" : ""} ${isHeading ? ganttTone.row : "border-gray-100 gantt-child-row"}`}
+                  className={`grid grid-cols-[300px_1fr] min-h-[60px] border-b ${quickDateEdit && !isHeading ? "cursor-pointer hover:bg-orange-50/30" : ""} ${isHeading ? ganttTone.row : "border-slate-100 gantt-child-row"}`}
                 >
-                  <div className={`px-5 py-3 border-r flex items-center justify-between gap-3 ${isHeading ? ganttTone.left : "border-gray-100 bg-white"}`} style={{ paddingLeft: `${isHeading ? 18 + Math.min(taskDepth, 5) * 28 : 48 + Math.min(taskDepth, 5) * 16}px` }}>
+                  <div className={`px-5 py-3 border-r flex items-center justify-between gap-3 ${isHeading ? ganttTone.left : "border-slate-100 bg-white"}`} style={{ paddingLeft: `${isHeading ? 18 + Math.min(taskDepth, 5) * 28 : 48 + Math.min(taskDepth, 5) * 16}px` }}>
                     <div className="min-w-0">
                       <div className="flex items-center gap-2">
                         {isHeading && onToggleHeading && (
@@ -3513,9 +3513,9 @@ function GanttPanel({
                           </button>
                         )}
                         <span className={`gantt-category-dot ${isHeading ? "w-3 h-3 rounded-[3px]" : "w-2.5 h-2.5 rounded-full"}`} style={{ backgroundColor: isHeading ? ganttTone.dot : color, borderColor: isHeading ? ganttTone.dot : color }} />
-                        <strong className={`${isHeading ? "text-base" : "text-sm text-gray-900"} truncate`}>{task.name}</strong>
+                        <strong className={`${isHeading ? "text-base" : "text-sm text-slate-900"} truncate`}>{task.name}</strong>
                       </div>
-                      <div className={`mt-1 flex flex-wrap items-center gap-1.5 pl-5 text-xs ${isHeading ? ganttTone.meta : "text-gray-500"}`}>
+                      <div className={`mt-1 flex flex-wrap items-center gap-1.5 pl-5 text-xs ${isHeading ? ganttTone.meta : "text-slate-500"}`}>
                         <span>{isHeading ? taskLevelLabel : `${taskLevelLabel} • ${task.assignee || "-"}`}</span>
                         {!isHeading && task.linked_vo_id && (
                           <span className="rounded-md bg-orange-50 px-1.5 py-0.5 font-extrabold text-orange-700">
@@ -3537,7 +3537,7 @@ function GanttPanel({
                         <span className="relative truncate">{task.name}</span>
                       </div>
                     ) : (
-                      <span className="absolute left-4 top-1/2 -translate-y-1/2 rounded-md border border-dashed border-gray-200 px-3 py-1 text-xs font-semibold text-gray-400">
+                      <span className="absolute left-4 top-1/2 -translate-y-1/2 rounded-md border border-dashed border-slate-200 px-3 py-1 text-xs font-semibold text-slate-400">
                         ยังไม่ได้ใส่วันที่
                       </span>
                     )}
@@ -3591,12 +3591,12 @@ function CustomerDecisionPanel({
 
   return (
     <div className="schedule-screen-only space-y-5">
-      <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+      <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
         <div className="border-l-4 border-orange-600 p-5">
           <div className="flex flex-col gap-4 lg:flex-row lg:items-start lg:justify-between">
             <div>
-              <h3 className="text-2xl font-bold text-gray-900">รายการต้องตัดสินใจ</h3>
-              <p className="mt-1 text-sm text-gray-500">
+              <h3 className="text-2xl font-bold text-slate-900">รายการต้องตัดสินใจ</h3>
+              <p className="mt-1 text-sm text-slate-500">
                 รายการเตือนลูกค้าและวิศวกรก่อนงานเดินไปถึงจุดที่เปลี่ยนยาก
               </p>
             </div>
@@ -3604,7 +3604,7 @@ function CustomerDecisionPanel({
               <select
                 value={currentPhase}
                 onChange={(event) => onPhaseChange(event.target.value)}
-                className="rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 outline-none focus:ring-2 focus:ring-orange-200"
+                className="rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-orange-200"
               >
                 {phaseOptions.map((phase) => (
                   <option key={phase} value={phase}>{phase}</option>
@@ -3622,7 +3622,7 @@ function CustomerDecisionPanel({
           </div>
         </div>
 
-        <div className="grid gap-4 border-y border-gray-100 bg-gray-50 p-5 md:grid-cols-4">
+        <div className="grid gap-4 border-y border-slate-100 bg-slate-50 p-5 md:grid-cols-4">
           <SummaryCard label="ทั้งหมด" value={decisions.length} />
           <SummaryCard label="รอตัดสินใจ" value={waitingCount} tone="orange" />
           <SummaryCard label="ยืนยันแล้ว" value={confirmedCount} tone="green" />
@@ -3640,8 +3640,8 @@ function CustomerDecisionPanel({
             ].map(([step, title, detail]) => (
               <div key={step} className="rounded-xl bg-white px-3 py-3 shadow-sm">
                 <div className="text-xs font-black text-blue-500">STEP {step}</div>
-                <div className="mt-1 font-extrabold text-gray-900">{title}</div>
-                <div className="mt-0.5 text-xs font-medium text-gray-500">{detail}</div>
+                <div className="mt-1 font-extrabold text-slate-900">{title}</div>
+                <div className="mt-0.5 text-xs font-medium text-slate-500">{detail}</div>
               </div>
             ))}
           </div>
@@ -3657,7 +3657,7 @@ function CustomerDecisionPanel({
                   รายการในช่วงนี้จะถูกดันขึ้นมาให้เห็นก่อน เพื่อกดแจ้งเตือนลูกค้าในกลุ่ม LINE ได้ทันที
                 </p>
               </div>
-              <div className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-gray-500 shadow-sm">
+              <div className="rounded-xl bg-white px-3 py-2 text-xs font-bold text-slate-500 shadow-sm">
                 LINE: {lineInfo?.test_mode ? "โหมดทดสอบ" : "กลุ่มโครงการ"} {lineInfo?.target_group_id ? `(${lineInfo.target_group_id})` : ""}
               </div>
             </div>
@@ -3718,8 +3718,8 @@ function DecisionCard({
   const sendDisabled = saving || !hasPdf;
 
   return (
-    <article className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm transition hover:border-orange-200 hover:shadow-md">
-      <div className="border-b border-gray-100 bg-gradient-to-r from-orange-50 to-white px-4 py-3">
+    <article className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-orange-200 hover:shadow-md">
+      <div className="border-b border-slate-100 bg-gradient-to-r from-orange-50 to-white px-4 py-3">
         <div className="flex items-start justify-between gap-3">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-2">
@@ -3730,7 +3730,7 @@ function DecisionCard({
                 {decision.decision_status || "ยังไม่ถึงเวลา"}
               </span>
             </div>
-            <h4 className="mt-3 text-lg font-extrabold leading-snug text-gray-950">{decision.title}</h4>
+            <h4 className="mt-3 text-lg font-extrabold leading-snug text-slate-950">{decision.title}</h4>
           </div>
           <button
             type="button"
@@ -3747,13 +3747,13 @@ function DecisionCard({
 
       <div className="space-y-3 p-4">
         <div className="grid gap-3 sm:grid-cols-2">
-          <div className="rounded-xl border border-gray-100 bg-gray-50 p-3">
-            <div className="text-[11px] font-extrabold uppercase tracking-wide text-gray-400">ต้องตัดสินใจก่อน</div>
-            <div className="mt-1 text-sm font-bold text-gray-900">{decision.decision_before}</div>
+          <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+            <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-400">ต้องตัดสินใจก่อน</div>
+            <div className="mt-1 text-sm font-bold text-slate-900">{decision.decision_before}</div>
           </div>
-          <div className="rounded-xl border border-gray-100 bg-gray-50 p-3">
-            <div className="text-[11px] font-extrabold uppercase tracking-wide text-gray-400">หลักฐาน / PDF</div>
-            <div className="mt-1 text-sm font-bold text-gray-900">
+          <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+            <div className="text-[11px] font-extrabold uppercase tracking-wide text-slate-400">หลักฐาน / PDF</div>
+            <div className="mt-1 text-sm font-bold text-slate-900">
               {evidenceCount} ไฟล์{hasPdf ? ` / ${decision.document_no || "PDF ออกแล้ว"}` : " / ยังไม่สร้าง PDF"}
             </div>
           </div>
@@ -3765,18 +3765,18 @@ function DecisionCard({
         </div>
 
         {decision.result_note || decision.notified_at ? (
-          <div className="rounded-xl border border-gray-100 px-3 py-3 text-xs text-gray-500">
-            {decision.result_note ? <div><strong className="text-gray-700">ผลตัดสินใจ:</strong> {decision.result_note}</div> : null}
-            {decision.notified_at ? <div className="mt-1"><strong className="text-gray-700">แจ้งเตือนล่าสุด:</strong> {formatDateTime(decision.notified_at)}</div> : null}
+          <div className="rounded-xl border border-slate-100 px-3 py-3 text-xs text-slate-500">
+            {decision.result_note ? <div><strong className="text-slate-700">ผลตัดสินใจ:</strong> {decision.result_note}</div> : null}
+            {decision.notified_at ? <div className="mt-1"><strong className="text-slate-700">แจ้งเตือนล่าสุด:</strong> {formatDateTime(decision.notified_at)}</div> : null}
           </div>
         ) : null}
 
         <div className="flex flex-wrap gap-2 pt-1">
-          <button type="button" onClick={() => onEdit(decision)} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={() => onEdit(decision)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
             <Edit3 size={14} />
             บันทึกผล/หลักฐาน
           </button>
-          <button type="button" onClick={() => onIssuePdf(decision)} className="inline-flex items-center gap-1.5 rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50">
+          <button type="button" onClick={() => onIssuePdf(decision)} className="inline-flex items-center gap-1.5 rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50">
             <FileText size={14} />
             {hasPdf ? "สร้าง PDF ใหม่" : "สร้าง PDF"}
           </button>
@@ -3814,9 +3814,9 @@ function DecisionTable({
   onIssuePdf: (decision: CustomerDecision) => void;
 }) {
   return (
-    <div className="overflow-x-auto border-t border-gray-100">
+    <div className="overflow-x-auto border-t border-slate-100">
       <table className="w-full min-w-[1080px] text-left text-sm">
-        <thead className="border-b border-gray-200 bg-gray-100 text-sm text-gray-700">
+        <thead className="border-b border-slate-200 bg-slate-100 text-sm text-slate-700">
           <tr>
             <th className="px-5 py-4 text-[15px] font-black leading-snug">ช่วงงาน / สถานะงาน</th>
             <th className="px-5 py-4 text-[15px] font-black leading-snug">รายการที่ต้องให้ลูกค้าตัดสินใจ</th>
@@ -3826,14 +3826,14 @@ function DecisionTable({
             <th className="px-5 py-4 text-center text-[15px] font-black leading-snug">จัดการ</th>
           </tr>
         </thead>
-        <tbody className="divide-y divide-gray-100">
+        <tbody className="divide-y divide-slate-100">
           {loading ? (
             <tr>
               <td colSpan={6}><ScheduleSkeleton label="กำลังเตรียมรายการตัดสินใจ" /></td>
             </tr>
           ) : decisions.length === 0 ? (
             <tr>
-              <td colSpan={6} className="px-5 py-12 text-center text-gray-400">
+              <td colSpan={6} className="px-5 py-12 text-center text-slate-400">
                 ยังไม่มีรายการที่ลูกค้าต้องตัดสินใจ
               </td>
             </tr>
@@ -3842,37 +3842,37 @@ function DecisionTable({
 
             return (
               <tr key={decision.decision_id} className="align-top hover:bg-orange-50/30">
-                <td className="px-5 py-4 font-bold text-gray-900">{decision.phase}</td>
+                <td className="px-5 py-4 font-bold text-slate-900">{decision.phase}</td>
                 <td className="px-5 py-4">
-                  <div className="font-extrabold text-gray-950">{decision.title}</div>
-                  {decision.result_note ? <div className="mt-1 text-xs text-gray-500">ผลตัดสินใจ: {decision.result_note}</div> : null}
-                  {decision.evidence_note ? <div className="mt-1 text-xs text-gray-500">หลักฐาน: {decision.evidence_note}</div> : null}
-                  <div className="mt-1 text-xs text-gray-400">ไฟล์แนบ {parseDecisionEvidence(decision.evidence_files_json).length} ไฟล์{hasPdf ? ` / ${decision.document_no || "PDF ออกแล้ว"}` : " / ยังไม่สร้าง PDF"}</div>
+                  <div className="font-extrabold text-slate-950">{decision.title}</div>
+                  {decision.result_note ? <div className="mt-1 text-xs text-slate-500">ผลตัดสินใจ: {decision.result_note}</div> : null}
+                  {decision.evidence_note ? <div className="mt-1 text-xs text-slate-500">หลักฐาน: {decision.evidence_note}</div> : null}
+                  <div className="mt-1 text-xs text-slate-400">ไฟล์แนบ {parseDecisionEvidence(decision.evidence_files_json).length} ไฟล์{hasPdf ? ` / ${decision.document_no || "PDF ออกแล้ว"}` : " / ยังไม่สร้าง PDF"}</div>
                 </td>
-                <td className="px-5 py-4 text-gray-700">{decision.decision_before}</td>
+                <td className="px-5 py-4 text-slate-700">{decision.decision_before}</td>
                 <td className="px-5 py-4">
                   <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-extrabold ${getDecisionStatusClass(decision.decision_status)}`}>
                     {decision.decision_status || "ยังไม่ถึงเวลา"}
                   </span>
                 </td>
-                <td className="px-5 py-4 text-gray-700">{decision.impact_if_changed}</td>
+                <td className="px-5 py-4 text-slate-700">{decision.impact_if_changed}</td>
                 <td className="px-5 py-4">
                   <div className="flex items-center justify-center gap-2">
                     <button disabled={saving || !hasPdf} onClick={() => onNotifyLine(decision)} className="rounded-lg bg-slate-950 p-2 text-white hover:bg-slate-800 disabled:opacity-60" title={hasPdf ? "ส่ง LINE ให้ลูกค้า" : "กรุณาสร้าง PDF ก่อนส่ง LINE"}>
                       <Send size={15} />
                     </button>
-                    <button onClick={() => onEdit(decision)} className="rounded-lg p-2 text-gray-400 hover:bg-orange-50 hover:text-orange-600" title="บันทึกผล/หลักฐาน">
+                    <button onClick={() => onEdit(decision)} className="rounded-lg p-2 text-slate-400 hover:bg-orange-50 hover:text-orange-600" title="บันทึกผล/หลักฐาน">
                       <Edit3 size={15} />
                     </button>
-                    <button disabled={saving} onClick={() => onIssuePdf(decision)} className="rounded-lg p-2 text-gray-400 hover:bg-blue-50 hover:text-blue-600 disabled:opacity-60" title={hasPdf ? "สร้าง PDF ใหม่" : "สร้าง PDF"}>
+                    <button disabled={saving} onClick={() => onIssuePdf(decision)} className="rounded-lg p-2 text-slate-400 hover:bg-blue-50 hover:text-blue-600 disabled:opacity-60" title={hasPdf ? "สร้าง PDF ใหม่" : "สร้าง PDF"}>
                       <FileText size={15} />
                     </button>
                     {decision.pdf_url ? (
-                      <a href={String(decision.pdf_url)} target="_blank" rel="noreferrer" className="rounded-lg p-2 text-gray-400 hover:bg-emerald-50 hover:text-emerald-600" title="เปิด PDF">
+                      <a href={String(decision.pdf_url)} target="_blank" rel="noreferrer" className="rounded-lg p-2 text-slate-400 hover:bg-emerald-50 hover:text-emerald-600" title="เปิด PDF">
                         <ExternalLink size={15} />
                       </a>
                     ) : null}
-                    <button onClick={() => onDelete(decision)} className="rounded-lg p-2 text-gray-400 hover:bg-red-50 hover:text-red-600" title="ลบ">
+                    <button onClick={() => onDelete(decision)} className="rounded-lg p-2 text-slate-400 hover:bg-red-50 hover:text-red-600" title="ลบ">
                       <Trash2 size={15} />
                     </button>
                   </div>
@@ -3949,7 +3949,7 @@ function GanttOverlay({
   return (
     <div className="absolute inset-y-0 left-[300px] right-0 pointer-events-none">
       {timeline.dayTicks.map((tick) => (
-        <div key={`grid-${tick.key}`} className="absolute top-0 bottom-0 border-l border-gray-100" style={{ left: `${tick.left}%` }} />
+        <div key={`grid-${tick.key}`} className="absolute top-0 bottom-0 border-l border-slate-100" style={{ left: `${tick.left}%` }} />
       ))}
       {todayLeft !== null && (
         <div className="absolute top-0 bottom-0 border-l-2 border-red-500 z-20" style={{ left: `${todayLeft}%` }}>
@@ -3984,9 +3984,9 @@ function GanttOverlay({
 
 function GanttLegend() {
   return (
-    <div className="px-5 py-4 border-t border-gray-100 flex flex-wrap gap-4 bg-white">
+    <div className="px-5 py-4 border-t border-slate-100 flex flex-wrap gap-4 bg-white">
       {TASK_CATEGORIES.map((category) => (
-      <span key={category} className="inline-flex items-center gap-2 text-xs text-gray-600">
+      <span key={category} className="inline-flex items-center gap-2 text-xs text-slate-600">
           <span className="gantt-category-dot w-3 h-3 rounded" style={{ backgroundColor: CATEGORY_COLORS[category], borderColor: CATEGORY_COLORS[category] }} />
           {category}
         </span>
@@ -4045,23 +4045,23 @@ function TaskTrackerPanel({
   };
 
   return (
-    <div className="schedule-screen-only bg-white border border-gray-200 rounded-2xl shadow-sm overflow-hidden">
+    <div className="schedule-screen-only bg-white border border-slate-200 rounded-2xl shadow-sm overflow-hidden">
       <div className="px-5 py-5 border-l-4 border-orange-600 bg-white flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4">
         <div>
-          <h3 className="text-2xl font-bold text-gray-900">ติดตามงานย่อย (Task Tracker)</h3>
-          <p className="text-sm text-gray-500 mt-1">{projectName} - ลากการ์ดงานย่อยเพื่อเปลี่ยนสถานะงาน</p>
+          <h3 className="text-2xl font-bold text-slate-900">ติดตามงานย่อย (Task Tracker)</h3>
+          <p className="text-sm text-slate-500 mt-1">{projectName} - ลากการ์ดงานย่อยเพื่อเปลี่ยนสถานะงาน</p>
         </div>
         <button
           type="button"
           onClick={onCreateTask}
-          className="inline-flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition text-sm font-semibold w-fit"
+          className="inline-flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition text-sm font-semibold w-fit"
         >
           <Plus size={16} />
           เพิ่มงานใหม่
         </button>
       </div>
 
-      <div className="p-5 bg-gray-50">
+      <div className="p-5 bg-slate-50">
         {loading ? (
           <ScheduleSkeleton label="กำลังเตรียม Task Tracker" />
         ) : (
@@ -4075,14 +4075,14 @@ function TaskTrackerPanel({
                   key={status}
                   onDragOver={handleDragOver}
                   onDrop={(event) => handleDrop(event, status)}
-                  className={`w-80 min-h-[520px] shrink-0 rounded-2xl border border-gray-200 ${style.surface} overflow-hidden`}
+                  className={`w-80 min-h-[520px] shrink-0 rounded-2xl border border-slate-200 ${style.surface} overflow-hidden`}
                 >
-                  <div className="h-14 px-4 bg-white border-b border-gray-200 flex items-center justify-between">
+                  <div className="h-14 px-4 bg-white border-b border-slate-200 flex items-center justify-between">
                     <div className="flex items-center gap-2">
                       <span className={`w-2.5 h-2.5 rounded-full ${style.dot}`} />
-                      <h4 className="font-bold text-gray-900">{status}</h4>
+                      <h4 className="font-bold text-slate-900">{status}</h4>
                     </div>
-                    <span className="text-xs font-bold bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                    <span className="text-xs font-bold bg-slate-100 text-slate-600 px-2 py-1 rounded-full">
                       {columnTasks.length}
                     </span>
                   </div>
@@ -4096,7 +4096,7 @@ function TaskTrackerPanel({
                           key={task.task_id}
                           draggable={!saving}
                           onDragStart={(event) => handleDragStart(event, task)}
-                          className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 cursor-grab active:cursor-grabbing hover:border-orange-300 transition"
+                          className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 cursor-grab active:cursor-grabbing hover:border-orange-300 transition"
                         >
                           <div className="flex items-start justify-between gap-3">
                             <span className={`text-[10px] font-bold px-2 py-0.5 rounded uppercase ${style.badge}`}>
@@ -4105,14 +4105,14 @@ function TaskTrackerPanel({
                             <button
                               type="button"
                               onClick={() => onEditTask(task)}
-                              className="p-1.5 text-gray-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg"
+                              className="p-1.5 text-slate-400 hover:text-orange-600 hover:bg-orange-50 rounded-lg"
                               title="แก้ไขงาน"
                             >
                               <Edit3 size={15} />
                             </button>
                           </div>
 
-                          <h5 className="mt-3 text-sm text-gray-900 line-clamp-2 font-bold">
+                          <h5 className="mt-3 text-sm text-slate-900 line-clamp-2 font-bold">
                             {task.name}
                           </h5>
 
@@ -4121,26 +4121,26 @@ function TaskTrackerPanel({
                               <span className="rounded-md bg-orange-50 px-2 py-1 text-[11px] font-extrabold text-orange-700">
                                 {task.vo_badge || "VO"}
                               </span>
-                              <span className="truncate text-[11px] font-semibold text-gray-500">
+                              <span className="truncate text-[11px] font-semibold text-slate-500">
                                 {task.linked_vo_id}
                               </span>
                             </div>
                           )}
 
-                          <div className="mt-3 space-y-2 text-xs text-gray-500">
+                          <div className="mt-3 space-y-2 text-xs text-slate-500">
                             <div className="flex items-center gap-2 min-w-0">
-                              <span className="shrink-0 rounded-md bg-gray-100 px-2 py-1 font-semibold text-gray-600">
+                              <span className="shrink-0 rounded-md bg-slate-100 px-2 py-1 font-semibold text-slate-600">
                                 หัวข้อหลัก
                               </span>
-                              <span className="truncate font-medium text-gray-700">{parentName}</span>
+                              <span className="truncate font-medium text-slate-700">{parentName}</span>
                             </div>
                             <div className="flex items-center justify-between gap-3">
                               <span className="min-w-0 truncate">
-                                <span className="font-semibold text-gray-600">ช่าง: </span>
+                                <span className="font-semibold text-slate-600">ช่าง: </span>
                                 {task.assignee || "-"}
                               </span>
                               {task.end && (
-                                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-gray-100 bg-gray-50 px-2 py-1">
+                                <span className="inline-flex shrink-0 items-center gap-1 rounded-md border border-slate-100 bg-slate-50 px-2 py-1">
                                   <CalendarDays size={12} />
                                   {formatDateShort(task.end)}
                                 </span>
@@ -4148,7 +4148,7 @@ function TaskTrackerPanel({
                             </div>
                           </div>
 
-                          <div className="mt-3 h-1.5 bg-gray-100 rounded-full overflow-hidden">
+                          <div className="mt-3 h-1.5 bg-slate-100 rounded-full overflow-hidden">
                             <div className="h-full bg-orange-600 rounded-full" style={{ width: `${clamp(Number(task.percent_done || 0))}%` }} />
                           </div>
                         </article>
@@ -4156,7 +4156,7 @@ function TaskTrackerPanel({
                     })}
 
                     {columnTasks.length === 0 && (
-                      <div className="h-28 border-2 border-dashed border-gray-200 rounded-xl flex items-center justify-center text-gray-400 text-sm bg-white/70">
+                      <div className="h-28 border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center text-slate-400 text-sm bg-white/70">
                         ลากการ์ดมาวางที่นี่
                       </div>
                     )}
@@ -4173,14 +4173,14 @@ function TaskTrackerPanel({
 
 function MilestonePanel({ loading, milestones, onEdit }: { loading: boolean; milestones: Milestone[]; onEdit: (milestone: Milestone) => void }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5">
+    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
       <div className="flex items-center gap-2 mb-4">
         <Flag size={18} className="text-orange-600" />
-        <h3 className="font-bold text-gray-900">Milestones</h3>
+        <h3 className="font-bold text-slate-900">Milestones</h3>
       </div>
 
       {loading ? <ScheduleSkeleton label="กำลังเตรียม Milestones" rows={2} /> : milestones.length === 0 ? (
-        <div className="text-sm text-gray-400 border border-dashed border-gray-200 rounded-xl p-4 text-center">
+        <div className="text-sm text-slate-400 border border-dashed border-slate-200 rounded-xl p-4 text-center">
           ยังไม่มี Milestone
         </div>
       ) : (
@@ -4189,21 +4189,21 @@ function MilestonePanel({ loading, milestones, onEdit }: { loading: boolean; mil
             <button
               key={milestone.milestone_id}
               onClick={() => onEdit(milestone)}
-              className="w-full text-left p-3 rounded-xl border border-gray-100 hover:border-orange-200 hover:bg-orange-50/40 transition group"
+              className="w-full text-left p-3 rounded-xl border border-slate-100 hover:border-orange-200 hover:bg-orange-50/40 transition group"
             >
               <div className="flex items-start gap-3">
                 <span className="mt-1 w-3 h-3 rotate-45 rounded-[2px] shrink-0" style={{ backgroundColor: milestone.color || "#f97316" }} />
                 <div className="min-w-0">
-                  <div className="font-semibold text-gray-900 truncate">{milestone.title}</div>
-                  <div className="text-xs text-gray-500 mt-1 flex items-center gap-1.5">
+                  <div className="font-semibold text-slate-900 truncate">{milestone.title}</div>
+                  <div className="text-xs text-slate-500 mt-1 flex items-center gap-1.5">
                     <CalendarDays size={12} />
                     {formatDate(milestone.date)}
                   </div>
-                  <div className="mt-2 inline-flex rounded-full bg-gray-100 px-2 py-0.5 text-[11px] font-medium text-gray-600">
+                  <div className="mt-2 inline-flex rounded-full bg-slate-100 px-2 py-0.5 text-[11px] font-medium text-slate-600">
                     {milestone.type || "Milestone"}
                   </div>
                 </div>
-                <Edit3 size={14} className="ml-auto text-gray-300 group-hover:text-orange-500" />
+                <Edit3 size={14} className="ml-auto text-slate-300 group-hover:text-orange-500" />
               </div>
             </button>
           ))}
@@ -4215,21 +4215,21 @@ function MilestonePanel({ loading, milestones, onEdit }: { loading: boolean; mil
 
 function OverallStatus({ stats, totalTasks }: { stats: { done: number; average: number }; totalTasks: number }) {
   return (
-    <div className="bg-white border border-gray-200 rounded-2xl shadow-sm p-5">
-      <h3 className="font-bold text-gray-900 mb-4">สถานะโดยรวม</h3>
+    <div className="bg-white border border-slate-200 rounded-2xl shadow-sm p-5">
+      <h3 className="font-bold text-slate-900 mb-4">สถานะโดยรวม</h3>
       <div className="space-y-3 text-sm">
         <div className="flex items-center justify-between">
-          <span className="flex items-center gap-2 text-gray-600">
+          <span className="flex items-center gap-2 text-slate-600">
             <CircleDot size={16} className="text-blue-500" />
             Progress เฉลี่ย
           </span>
           <strong>{stats.average}%</strong>
         </div>
-        <div className="h-2 rounded-full bg-gray-100 overflow-hidden">
+        <div className="h-2 rounded-full bg-slate-100 overflow-hidden">
           <div className="h-full rounded-full bg-orange-500" style={{ width: `${stats.average}%` }} />
         </div>
         <div className="flex items-center justify-between pt-2">
-          <span className="flex items-center gap-2 text-gray-600">
+          <span className="flex items-center gap-2 text-slate-600">
             <CheckCircle2 size={16} className="text-green-600" />
             งานเสร็จแล้ว
           </span>
@@ -4280,9 +4280,9 @@ function TaskModal({
   return (
     <div className="schedule-screen-only schedule-modal-backdrop fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex">
       <div className="schedule-modal-panel bg-white rounded-2xl w-full max-w-3xl overflow-hidden shadow-2xl">
-        <div className="p-5 border-b border-gray-100 flex shrink-0 items-center justify-between">
-          <h3 className="text-lg font-bold text-gray-900">{form.task_id || form._rowIndex ? "แก้ไขแผนงาน" : "เพิ่มแผนงาน"}</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-700">
+        <div className="p-5 border-b border-slate-100 flex shrink-0 items-center justify-between">
+          <h3 className="text-lg font-bold text-slate-900">{form.task_id || form._rowIndex ? "แก้ไขแผนงาน" : "เพิ่มแผนงาน"}</h3>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">
             <X size={20} />
           </button>
         </div>
@@ -4357,13 +4357,13 @@ function TaskModal({
 
           {(!isHeadingForm || headingSelectValue === CUSTOM_HEADING_VALUE) && (
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-1">{isHeadingForm ? "ชื่อหัวข้ออื่นๆ" : "ชื่องาน"}</label>
+              <label className="block text-sm font-medium text-slate-700 mb-1">{isHeadingForm ? "ชื่อหัวข้ออื่นๆ" : "ชื่องาน"}</label>
               <input
                 autoFocus
                 required
                 value={form.name}
                 onChange={(event) => onChange((prev) => ({ ...prev, name: event.target.value, category: isHeadingForm ? event.target.value : prev.category }))}
-                className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none"
+                className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none"
                 placeholder={isHeadingForm ? "เช่น งานภูมิทัศน์" : "เช่น งานติดตั้งวงกบไม้"}
               />
             </div>
@@ -4419,11 +4419,11 @@ function TaskModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">หมายเหตุ</label>
+            <label className="block text-sm font-medium text-slate-700 mb-1">หมายเหตุ</label>
             <textarea
               value={form.notes}
               onChange={(event) => onChange((prev) => ({ ...prev, notes: event.target.value }))}
-              className="w-full px-4 py-2 min-h-[92px] border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none resize-none"
+              className="w-full px-4 py-2 min-h-[92px] border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none resize-none"
               placeholder="ระบุเงื่อนไข วัสดุ หรือข้อควรระวัง"
             />
           </div>
@@ -4437,7 +4437,7 @@ function TaskModal({
             ) : <div />}
 
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={onClose} className="px-4 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg transition">ยกเลิก</button>
+              <button type="button" onClick={onClose} className="px-4 py-2 text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition">ยกเลิก</button>
               <button type="submit" disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 disabled:opacity-70 transition">
                 {saving && <Loader2 size={16} className="animate-spin" />}
                 บันทึก
@@ -4468,12 +4468,12 @@ function TaskDateModal({
   return (
     <div className="schedule-screen-only schedule-modal-backdrop fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex">
       <div className="schedule-modal-panel bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-        <div className="p-5 border-b border-gray-100 flex shrink-0 items-center justify-between">
+        <div className="p-5 border-b border-slate-100 flex shrink-0 items-center justify-between">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">แก้ไขวันที่ task</h3>
-            <p className="text-sm text-gray-500 mt-1">{task.name}</p>
+            <h3 className="text-lg font-bold text-slate-900">แก้ไขวันที่ task</h3>
+            <p className="text-sm text-slate-500 mt-1">{task.name}</p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-700">
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">
             <X size={20} />
           </button>
         </div>
@@ -4488,12 +4488,12 @@ function TaskDateModal({
             </Field>
           </div>
 
-          <div className="rounded-xl bg-gray-50 px-4 py-3 text-sm text-gray-600">
+          <div className="rounded-xl bg-slate-50 px-4 py-3 text-sm text-slate-600">
             ระยะเวลา: <strong>{daysBetween(form.start, form.end) || "-"} วัน</strong>
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={onClose} className="px-4 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg transition">ยกเลิก</button>
+            <button type="button" onClick={onClose} className="px-4 py-2 text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition">ยกเลิก</button>
             <button type="submit" disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 disabled:opacity-70 transition">
               {saving && <Loader2 size={16} className="animate-spin" />}
               บันทึกวันที่
@@ -4508,7 +4508,7 @@ function TaskDateModal({
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block">
-      <span className="block text-sm font-medium text-gray-700 mb-1">{label}</span>
+      <span className="block text-sm font-medium text-slate-700 mb-1">{label}</span>
       {children}
     </label>
   );
@@ -4532,9 +4532,9 @@ function MilestoneModal({
   return (
     <div className="schedule-screen-only schedule-modal-backdrop fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex">
       <div className="schedule-modal-panel bg-white rounded-2xl w-full max-w-lg overflow-hidden shadow-2xl">
-        <div className="p-5 border-b border-gray-100 flex shrink-0 items-center justify-between">
-          <h3 className="text-lg font-bold text-gray-900">{form.milestone_id || form._rowIndex ? "แก้ไข Milestone" : "เพิ่ม Milestone"}</h3>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-700">
+        <div className="p-5 border-b border-slate-100 flex shrink-0 items-center justify-between">
+          <h3 className="text-lg font-bold text-slate-900">{form.milestone_id || form._rowIndex ? "แก้ไข Milestone" : "เพิ่ม Milestone"}</h3>
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">
             <X size={20} />
           </button>
         </div>
@@ -4556,14 +4556,14 @@ function MilestoneModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">สี</label>
+            <label className="block text-sm font-medium text-slate-700 mb-2">สี</label>
             <div className="flex flex-wrap gap-2">
               {MILESTONE_COLORS.map((color) => (
                 <button
                   key={color}
                   type="button"
                   onClick={() => onChange((prev) => ({ ...prev, color }))}
-                  className={`w-9 h-9 rounded-full border-2 transition ${form.color === color ? "border-gray-900 scale-105" : "border-white"}`}
+                  className={`w-9 h-9 rounded-full border-2 transition ${form.color === color ? "border-slate-900 scale-105" : "border-white"}`}
                   style={{ backgroundColor: color }}
                   aria-label={`เลือกสี ${color}`}
                 />
@@ -4572,8 +4572,8 @@ function MilestoneModal({
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-1">รายละเอียดเพิ่มเติม</label>
-            <textarea value={form.notes} onChange={(event) => onChange((prev) => ({ ...prev, notes: event.target.value }))} className="w-full px-4 py-2 min-h-[92px] border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none resize-none" />
+            <label className="block text-sm font-medium text-slate-700 mb-1">รายละเอียดเพิ่มเติม</label>
+            <textarea value={form.notes} onChange={(event) => onChange((prev) => ({ ...prev, notes: event.target.value }))} className="w-full px-4 py-2 min-h-[92px] border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none resize-none" />
           </div>
 
           <div className="pt-2 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3">
@@ -4585,7 +4585,7 @@ function MilestoneModal({
             ) : <div />}
 
             <div className="flex justify-end gap-3">
-              <button type="button" onClick={onClose} className="px-4 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg transition">ยกเลิก</button>
+              <button type="button" onClick={onClose} className="px-4 py-2 text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition">ยกเลิก</button>
               <button type="submit" disabled={saving} className="inline-flex items-center gap-2 px-4 py-2 bg-orange-600 text-white font-medium rounded-lg hover:bg-orange-700 disabled:opacity-70 transition">
                 {saving && <Loader2 size={16} className="animate-spin" />}
                 บันทึก
@@ -4623,14 +4623,14 @@ function CustomerDecisionModal({
   return (
     <div className="schedule-screen-only fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4 backdrop-blur-sm">
       <div className="max-h-[92vh] w-full max-w-3xl overflow-hidden rounded-2xl bg-white shadow-2xl">
-        <div className="flex items-center justify-between border-b border-gray-100 p-5">
+        <div className="flex items-center justify-between border-b border-slate-100 p-5">
           <div>
-            <h3 className="text-lg font-bold text-gray-900">{isResultMode ? "บันทึกผล/หลักฐานการตัดสินใจ" : "เพิ่มรายการต้องตัดสินใจ"}</h3>
-            <p className="mt-1 text-sm text-gray-500">
+            <h3 className="text-lg font-bold text-slate-900">{isResultMode ? "บันทึกผล/หลักฐานการตัดสินใจ" : "เพิ่มรายการต้องตัดสินใจ"}</h3>
+            <p className="mt-1 text-sm text-slate-500">
               {isResultMode ? "เติมผลที่ลูกค้ายืนยัน พร้อมแนบหลักฐานประกอบหลังคุย LINE" : "สร้างรายการตั้งต้นเพื่อออก PDF และส่งให้ลูกค้าตัดสินใจ"}
             </p>
           </div>
-          <button onClick={onClose} className="text-gray-400 hover:text-gray-700">
+          <button onClick={onClose} className="text-slate-400 hover:text-slate-700">
             <X size={20} />
           </button>
         </div>
@@ -4714,20 +4714,20 @@ function CustomerDecisionModal({
               </div>
 
               <Field label="ผลการตัดสินใจ / หมายเหตุ">
-                <textarea value={form.result_note} onChange={(event) => onChange((prev) => ({ ...prev, result_note: event.target.value }))} className="min-h-[86px] w-full resize-none rounded-lg border border-gray-200 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-200" />
+                <textarea value={form.result_note} onChange={(event) => onChange((prev) => ({ ...prev, result_note: event.target.value }))} className="min-h-[86px] w-full resize-none rounded-lg border border-slate-200 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-200" />
               </Field>
 
               <Field label="หลักฐานอ้างอิง">
-                <textarea value={form.evidence_note} onChange={(event) => onChange((prev) => ({ ...prev, evidence_note: event.target.value }))} className="min-h-[76px] w-full resize-none rounded-lg border border-gray-200 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-200" placeholder="เช่น ลูกค้าตอบใน LINE วันที่..., แนบรูปตัวอย่าง, เลขเอกสาร..." />
+                <textarea value={form.evidence_note} onChange={(event) => onChange((prev) => ({ ...prev, evidence_note: event.target.value }))} className="min-h-[76px] w-full resize-none rounded-lg border border-slate-200 px-4 py-2 outline-none focus:ring-2 focus:ring-orange-200" placeholder="เช่น ลูกค้าตอบใน LINE วันที่..., แนบรูปตัวอย่าง, เลขเอกสาร..." />
               </Field>
             </>
           ) : null}
 
-          <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
+          <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
               <div>
-                <div className="font-bold text-gray-900">{isResultMode ? "แนบหลักฐาน" : "แนบรูปภาพประกอบ"}</div>
-                <p className="mt-1 text-xs font-medium text-gray-500">
+                <div className="font-bold text-slate-900">{isResultMode ? "แนบหลักฐาน" : "แนบรูปภาพประกอบ"}</div>
+                <p className="mt-1 text-xs font-medium text-slate-500">
                   {isResultMode ? "รองรับรูปภาพ แคปหน้าจอ LINE หรือไฟล์เอกสารประกอบ" : "ใช้แนบรูปภาพประกอบรายการก่อนสร้าง PDF ส่งให้ลูกค้าตัดสินใจ"}
                 </p>
               </div>
@@ -4750,12 +4750,12 @@ function CustomerDecisionModal({
 
             {isResultMode && existingEvidence.length > 0 ? (
               <div className="mt-4 rounded-lg bg-white p-3">
-                <div className="text-xs font-extrabold text-gray-500">ไฟล์ที่แนบแล้ว</div>
+                <div className="text-xs font-extrabold text-slate-500">ไฟล์ที่แนบแล้ว</div>
                 <div className="mt-2 grid gap-2">
                   {existingEvidence.map((file, index) => (
-                    <a key={`${file.file_id || file.file_name}-${index}`} href={String(file.file_url || "#")} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-gray-100 px-3 py-2 text-sm hover:bg-gray-50">
-                      <span className="truncate font-semibold text-gray-700">{file.file_name || "หลักฐานอ้างอิง"}</span>
-                      <ExternalLink size={14} className="shrink-0 text-gray-400" />
+                    <a key={`${file.file_id || file.file_name}-${index}`} href={String(file.file_url || "#")} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 px-3 py-2 text-sm hover:bg-slate-50">
+                      <span className="truncate font-semibold text-slate-700">{file.file_name || "หลักฐานอ้างอิง"}</span>
+                      <ExternalLink size={14} className="shrink-0 text-slate-400" />
                     </a>
                   ))}
                 </div>
@@ -4764,12 +4764,12 @@ function CustomerDecisionModal({
 
             {evidenceFiles.length > 0 ? (
               <div className="mt-4 rounded-lg bg-white p-3">
-                <div className="text-xs font-extrabold text-gray-500">ไฟล์ใหม่ที่จะอัปโหลด</div>
+                <div className="text-xs font-extrabold text-slate-500">ไฟล์ใหม่ที่จะอัปโหลด</div>
                 <div className="mt-2 grid gap-2">
                   {evidenceFiles.map((file, index) => (
-                    <div key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-gray-100 px-3 py-2 text-sm">
-                      <span className="truncate font-semibold text-gray-700">{file.name}</span>
-                      <button type="button" onClick={() => onEvidenceFilesChange((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="rounded-md p-1 text-gray-400 hover:bg-red-50 hover:text-red-600">
+                    <div key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 px-3 py-2 text-sm">
+                      <span className="truncate font-semibold text-slate-700">{file.name}</span>
+                      <button type="button" onClick={() => onEvidenceFilesChange((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="rounded-md p-1 text-slate-400 hover:bg-red-50 hover:text-red-600">
                         <X size={14} />
                       </button>
                     </div>
@@ -4780,7 +4780,7 @@ function CustomerDecisionModal({
           </div>
 
           <div className="flex justify-end gap-3 pt-2">
-            <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 font-medium text-gray-600 transition hover:bg-gray-100">ยกเลิก</button>
+            <button type="button" onClick={onClose} className="rounded-lg px-4 py-2 font-medium text-slate-600 transition hover:bg-slate-100">ยกเลิก</button>
             <button type="submit" disabled={saving} className="inline-flex items-center gap-2 rounded-lg bg-orange-600 px-4 py-2 font-medium text-white transition hover:bg-orange-700 disabled:opacity-70">
               {saving && <Loader2 size={16} className="animate-spin" />}
               {isResultMode ? "บันทึกผล/หลักฐาน" : "บันทึกรายการ"}

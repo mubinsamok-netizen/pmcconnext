@@ -194,24 +194,24 @@ export default function CreateProjectPage() {
   return (
     <div className="max-w-4xl mx-auto space-y-6">
       <div className="flex items-center gap-4">
-        <Link href="/dashboard/projects" className="p-2 bg-white rounded-xl border border-gray-200 text-gray-500 hover:text-gray-900 transition">
+        <Link href="/dashboard/projects" className="p-2 bg-white rounded-xl border border-slate-200 text-slate-500 hover:text-slate-900 transition">
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">สร้างโครงการใหม่</h2>
-          <p className="text-gray-500">บันทึกรายละเอียดลง Master Sheet และผูกแหล่งข้อมูล/Drive ของไซต์</p>
+          <h2 className="text-2xl font-bold text-slate-900">สร้างโครงการใหม่</h2>
+          <p className="text-slate-500">บันทึกรายละเอียดลง Master Sheet และผูกแหล่งข้อมูล/Drive ของไซต์</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-        <div className="p-6 border-b border-gray-100">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+        <div className="p-6 border-b border-slate-100">
           <div className="flex items-center gap-3">
             <div className="w-11 h-11 rounded-xl bg-orange-50 text-orange-600 border border-orange-100 flex items-center justify-center">
               <Building2 size={22} />
             </div>
             <div>
-              <h3 className="font-bold text-gray-900">Create New Construction Project</h3>
-              <p className="text-sm text-gray-500">ใช้สำหรับโครงการที่พร้อมเปิดงาน หรือมาจาก Sales CRM หลังวางมัดจำ</p>
+              <h3 className="font-bold text-slate-900">Create New Construction Project</h3>
+              <p className="text-sm text-slate-500">ใช้สำหรับโครงการที่พร้อมเปิดงาน หรือมาจาก Sales CRM หลังวางมัดจำ</p>
             </div>
           </div>
 
@@ -224,12 +224,12 @@ export default function CreateProjectPage() {
                   <button
                     type="button"
                     onClick={() => setStep(number)}
-                    className={`w-9 h-9 rounded-full text-sm font-bold transition ${active ? "bg-orange-600 text-white shadow-sm" : "bg-gray-50 text-gray-400 border border-gray-200"}`}
+                    className={`w-9 h-9 rounded-full text-sm font-bold transition ${active ? "bg-orange-600 text-white shadow-sm" : "bg-slate-50 text-slate-400 border border-slate-200"}`}
                   >
                     {number}
                   </button>
-                  <span className={`hidden sm:inline text-sm font-semibold ${active ? "text-orange-600" : "text-gray-400"}`}>{label}</span>
-                  {number < steps.length && <div className={`h-px flex-1 ${step > number ? "bg-orange-300" : "bg-gray-200"}`} />}
+                  <span className={`hidden sm:inline text-sm font-semibold ${active ? "text-orange-600" : "text-slate-400"}`}>{label}</span>
+                  {number < steps.length && <div className={`h-px flex-1 ${step > number ? "bg-orange-300" : "bg-slate-200"}`} />}
                 </div>
               );
             })}
@@ -247,7 +247,7 @@ export default function CreateProjectPage() {
             {step === 1 && (
               <div className="space-y-5">
                 <Field label="ภาพปกโครงการ (Project Cover)">
-                  <label className="relative flex h-44 cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 overflow-hidden hover:border-orange-300 hover:bg-orange-50/40 transition">
+                  <label className="relative flex h-44 cursor-pointer items-center justify-center rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 overflow-hidden hover:border-orange-300 hover:bg-orange-50/40 transition">
                     <input type="file" accept="image/*" className="sr-only" onChange={handleCoverChange} />
                     {coverPreview ? (
                       <>
@@ -258,7 +258,7 @@ export default function CreateProjectPage() {
                             event.preventDefault();
                             clearCover();
                           }}
-                          className="absolute right-3 top-3 rounded-lg bg-white/90 p-2 text-gray-500 hover:text-red-600"
+                          className="absolute right-3 top-3 rounded-lg bg-white/90 p-2 text-slate-500 hover:text-red-600"
                           aria-label="ลบรูปปก"
                           title="ลบรูปปก"
                         >
@@ -271,14 +271,14 @@ export default function CreateProjectPage() {
                       </>
                     ) : (
                       <div className="space-y-3 text-center">
-                        <div className="mx-auto mb-3 w-14 h-14 rounded-2xl bg-white text-gray-400 border border-gray-200 flex items-center justify-center">
+                        <div className="mx-auto mb-3 w-14 h-14 rounded-2xl bg-white text-slate-400 border border-slate-200 flex items-center justify-center">
                           <ImagePlus size={24} />
                         </div>
                         <span className="attach-file-button">
                           <ImagePlus />
                           แนบรูป
                         </span>
-                        <p className="text-sm text-gray-400">รูปจะถูกย่อและแปลงเป็น WebP ก่อนบันทึก</p>
+                        <p className="text-sm text-slate-400">รูปจะถูกย่อและแปลงเป็น WebP ก่อนบันทึก</p>
                       </div>
                     )}
                   </label>
@@ -354,8 +354,8 @@ export default function CreateProjectPage() {
                   <TeamField iconTone="green" label="สถาปนิก (Architect)" value={form.architect_name} onChange={(value) => update("architect_name", value)} />
                 </div>
 
-                <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5 space-y-4">
-                  <div className="flex items-center gap-2 font-bold text-gray-900">
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5 space-y-4">
+                  <div className="flex items-center gap-2 font-bold text-slate-900">
                     <Server size={18} className="text-orange-600" />
                     แหล่งข้อมูลและไฟล์ของไซต์
                   </div>
@@ -367,7 +367,7 @@ export default function CreateProjectPage() {
                       <input value={form.drive_folder_id} onChange={(event) => update("drive_folder_id", event.target.value)} className="form-input bg-white" placeholder="เว้นว่างเพื่อให้ระบบสร้างให้" />
                     </Field>
                   </div>
-                  <p className="text-xs text-gray-500">
+                  <p className="text-xs text-slate-500">
                     ถ้าใช้ Supabase ระบบจะสร้าง schema ของไซต์ให้อัตโนมัติ ถ้ากลับไปใช้ Google Sheet สามารถใส่ Sheet ID/Drive folder ID ได้เหมือนเดิม
                   </p>
                 </div>
@@ -387,10 +387,10 @@ export default function CreateProjectPage() {
                   </Field>
                 </div>
 
-                <div className="rounded-2xl border border-gray-200 p-5">
-                  <p className="text-sm font-semibold text-gray-500 mb-3">ตัวอย่าง (Preview)</p>
-                  <h3 className="text-xl font-extrabold text-gray-900">{form.name || "ชื่อโครงการ"}</h3>
-                  <p className="mt-2 text-sm text-gray-500 flex items-center gap-1">
+                <div className="rounded-2xl border border-slate-200 p-5">
+                  <p className="text-sm font-semibold text-slate-500 mb-3">ตัวอย่าง (Preview)</p>
+                  <h3 className="text-xl font-extrabold text-slate-900">{form.name || "ชื่อโครงการ"}</h3>
+                  <p className="mt-2 text-sm text-slate-500 flex items-center gap-1">
                     <MapPin size={14} />
                     {form.address || form.province || "ที่ตั้งโครงการ"}
                   </p>
@@ -403,17 +403,17 @@ export default function CreateProjectPage() {
           </div>
 
           {loading && coverFile && <CoverUploadProgress percent={coverPercent} />}
-          <div className="p-5 border-t border-gray-100 bg-gray-50 flex items-center gap-3">
+          <div className="p-5 border-t border-slate-100 bg-slate-50 flex items-center gap-3">
             <button
               type="button"
               onClick={() => setStep((value) => Math.max(1, value - 1))}
-              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 font-semibold hover:bg-gray-50 ${step === 1 ? "invisible" : ""}`}
+              className={`inline-flex items-center gap-2 px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50 ${step === 1 ? "invisible" : ""}`}
             >
               <ChevronLeft size={16} />
               ย้อนกลับ
             </button>
             <div className="flex-1" />
-            <Link href="/dashboard/projects" className="px-4 py-2 rounded-xl border border-gray-200 bg-white text-gray-700 font-semibold hover:bg-gray-50">
+            <Link href="/dashboard/projects" className="px-4 py-2 rounded-xl border border-slate-200 bg-white text-slate-700 font-semibold hover:bg-slate-50">
               ยกเลิก
             </Link>
             {step < 3 ? (
@@ -451,7 +451,7 @@ export default function CreateProjectPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="space-y-2 block">
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
     </label>
   );
@@ -475,13 +475,13 @@ function TeamField({
   }[iconTone];
 
   return (
-    <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4 flex items-center gap-3">
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4 flex items-center gap-3">
       <div className={`w-11 h-11 rounded-xl flex items-center justify-center ${toneClass}`}>
         <Users size={20} />
       </div>
       <label className="flex-1 space-y-1">
-        <span className="text-sm font-semibold text-gray-600">{label}</span>
-        <input value={value} onChange={(event) => onChange(event.target.value)} className="w-full bg-transparent text-gray-900 font-bold outline-none" placeholder="ชื่อผู้รับผิดชอบ" />
+        <span className="text-sm font-semibold text-slate-600">{label}</span>
+        <input value={value} onChange={(event) => onChange(event.target.value)} className="w-full bg-transparent text-slate-900 font-bold outline-none" placeholder="ชื่อผู้รับผิดชอบ" />
       </label>
     </div>
   );

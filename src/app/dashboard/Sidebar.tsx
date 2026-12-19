@@ -102,7 +102,7 @@ export default function Sidebar({
 
   const sidebarContent = (isMobile: boolean) => (
     <>
-      <div className={`h-[64px] flex items-center gap-2 border-b border-gray-100 ${collapsed && !isMobile ? "justify-center px-0" : "justify-between px-5"}`}>
+      <div className={`h-[64px] flex items-center gap-2 border-b border-line ${collapsed && !isMobile ? "justify-center px-0" : "justify-between px-5"}`}>
         {(!collapsed || isMobile) && (
           <div className="flex min-w-0 items-center gap-2">
             <Image src="/logo.png" alt="PMC CONNEXT" width={160} height={32} className="h-auto min-w-0 object-contain" priority />
@@ -114,7 +114,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={onMobileClose}
-            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-gray-500 transition hover:bg-gray-100 hover:text-gray-900"
+            className="grid h-9 w-9 shrink-0 place-items-center rounded-xl text-ink-muted transition hover:bg-surface-muted hover:text-ink"
             title="ปิดเมนู"
             aria-label="ปิดเมนู"
           >
@@ -124,7 +124,7 @@ export default function Sidebar({
           <button
             type="button"
             onClick={toggleCollapse}
-            className="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg text-gray-400 hover:text-gray-700 hover:bg-gray-100 transition-colors"
+            className="w-8 h-8 shrink-0 flex items-center justify-center rounded-lg text-ink-soft hover:text-slate-700 hover:bg-surface-muted transition-colors"
           >
             {collapsed ? <ChevronRight size={18} /> : <ChevronLeft size={18} />}
           </button>
@@ -134,7 +134,7 @@ export default function Sidebar({
       <nav className="flex-1 p-3 space-y-1 overflow-y-auto overflow-x-hidden custom-scrollbar">
         {(!collapsed || isMobile) && !isSiteMode && (
           <div className="px-3 pb-2 pt-1">
-            <div className="text-xs font-bold uppercase tracking-wide text-gray-400">
+            <div className="text-xs font-bold uppercase tracking-wide text-ink-soft">
               Master Workspace
             </div>
           </div>
@@ -151,19 +151,19 @@ export default function Sidebar({
                 <Link
                   href="/dashboard/projects"
                   onClick={isMobile ? onMobileClose : undefined}
-                  className="flex items-center gap-3 rounded-2xl border border-gray-200 bg-white p-2.5 shadow-sm transition hover:border-orange-200"
+                  className="flex items-center gap-3 rounded-2xl border border-line bg-surface p-2.5 shadow-sm transition hover:border-orange-200"
                   title="เปลี่ยนไซต์งาน"
                 >
                   <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-orange-600 text-white">
                     <Building2 size={17} />
                   </span>
                   <span className="min-w-0 flex-1">
-                    <span className="block truncate text-sm font-bold text-gray-900">{siteName || siteId}</span>
-                    <span className="block truncate text-xs text-gray-500">{siteId}</span>
+                    <span className="block truncate text-sm font-bold text-ink">{siteName || siteId}</span>
+                    <span className="block truncate text-xs text-ink-muted">{siteId}</span>
                   </span>
-                  <ChevronsUpDown size={16} className="shrink-0 text-gray-400" />
+                  <ChevronsUpDown size={16} className="shrink-0 text-ink-soft" />
                 </Link>
-                <Link href="/dashboard/projects" onClick={isMobile ? onMobileClose : undefined} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-gray-500 transition hover:bg-gray-50 hover:text-orange-600">
+                <Link href="/dashboard/projects" onClick={isMobile ? onMobileClose : undefined} className="flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium text-ink-muted transition hover:bg-surface-muted hover:text-orange-600">
                   <ArrowLeft size={16} />
                   ไซต์งานทั้งหมด
                 </Link>
@@ -172,7 +172,7 @@ export default function Sidebar({
             {visibleSiteNavGroups.map((group) => (
               <div key={group.label} className="pb-1">
                 {(!collapsed || isMobile) && (
-                  <div className="px-3 pb-1 pt-3 text-xs font-bold text-gray-400">{group.label}</div>
+                  <div className="px-3 pb-1 pt-3 text-xs font-bold text-ink-soft">{group.label}</div>
                 )}
                 {group.items.map((item) => {
                   const href = siteHref(siteId, item.segment);
@@ -203,7 +203,7 @@ export default function Sidebar({
   return (
     <>
       <aside
-        className={`relative hidden shrink-0 flex-col border-r border-gray-200 bg-white transition-all duration-300 ease-in-out md:flex ${
+        className={`relative hidden shrink-0 flex-col border-r border-line bg-surface transition-all duration-300 ease-in-out md:flex ${
           collapsed ? "w-[76px]" : "w-[236px] lg:w-[256px] 2xl:w-[280px]"
         }`}
       >
@@ -215,10 +215,10 @@ export default function Sidebar({
           type="button"
           aria-label="ปิดเมนู"
           onClick={onMobileClose}
-          className={`absolute inset-0 bg-gray-950/35 backdrop-blur-[2px] transition-opacity ${mobileOpen ? "opacity-100" : "opacity-0"}`}
+          className={`absolute inset-0 bg-slate-950/35 backdrop-blur-[2px] transition-opacity ${mobileOpen ? "opacity-100" : "opacity-0"}`}
         />
         <aside
-          className={`absolute left-0 top-0 flex h-full w-[min(82vw,320px)] flex-col border-r border-gray-200 bg-white shadow-2xl transition-transform duration-300 ease-out ${
+          className={`absolute left-0 top-0 flex h-full w-[min(82vw,320px)] flex-col border-r border-line bg-surface shadow-2xl transition-transform duration-300 ease-out ${
             mobileOpen ? "translate-x-0" : "-translate-x-full"
           }`}
         >
@@ -250,14 +250,14 @@ function SidebarLink({
       title={collapsed ? name : undefined}
       onClick={onNavigate}
       className={`group relative flex items-center gap-3 px-3 py-2 rounded-xl text-[15px] font-medium transition-all duration-200 ${
-        active ? "bg-orange-50 text-orange-600 shadow-sm" : "text-gray-500 hover:bg-gray-50 hover:text-gray-900"
+        active ? "bg-orange-50 text-orange-600 shadow-sm" : "text-ink-muted hover:bg-surface-muted hover:text-ink"
       } ${collapsed ? "justify-center" : ""}`}
     >
       {active && <span className="absolute left-0 top-1/2 h-6 w-1 -translate-y-1/2 rounded-r-full bg-orange-600" />}
-      <Icon size={20} className={active ? "text-orange-600" : "text-gray-400"} />
+      <Icon size={20} className={active ? "text-orange-600" : "text-ink-soft"} />
       {!collapsed && <span className="min-w-0 truncate">{name}</span>}
       {collapsed && (
-        <span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-gray-900 px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-lg transition group-hover:opacity-100">
+        <span className="pointer-events-none absolute left-full ml-2 whitespace-nowrap rounded-lg bg-slate-900 px-2.5 py-1 text-xs font-semibold text-white opacity-0 shadow-lg transition group-hover:opacity-100">
           {name}
         </span>
       )}

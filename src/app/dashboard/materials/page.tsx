@@ -58,8 +58,8 @@ export default function MaterialsPage() {
     <div className="max-w-7xl mx-auto space-y-6">
       <div className="flex items-center justify-between">
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">วัสดุ & งบประมาณ</h2>
-          <p className="text-gray-500">จัดการการสั่งซื้อวัสดุก่อสร้าง และติดตามงบประมาณ</p>
+          <h2 className="text-2xl font-bold text-slate-900">วัสดุ & งบประมาณ</h2>
+          <p className="text-slate-500">จัดการการสั่งซื้อวัสดุก่อสร้าง และติดตามงบประมาณ</p>
         </div>
         <Link 
           href="/dashboard/materials/new"
@@ -71,25 +71,25 @@ export default function MaterialsPage() {
       </div>
 
       <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4">
           <div className="w-14 h-14 rounded-xl bg-orange-50 flex items-center justify-center text-orange-600">
             <Package size={28} />
           </div>
           <div>
-            <p className="text-sm font-medium text-gray-500">ยอดรวมค่าวัสดุ (บาท)</p>
-            <p className="text-2xl font-bold text-gray-900">
+            <p className="text-sm font-medium text-slate-500">ยอดรวมค่าวัสดุ (บาท)</p>
+            <p className="text-2xl font-bold text-slate-900">
               ฿{totalCost.toLocaleString(undefined, { minimumFractionDigits: 2, maximumFractionDigits: 2 })}
             </p>
           </div>
         </div>
         
-        <div className="bg-white p-6 rounded-2xl border border-gray-200 shadow-sm flex items-center gap-4 md:col-span-2">
+        <div className="bg-white p-6 rounded-2xl border border-slate-200 shadow-sm flex items-center gap-4 md:col-span-2">
           <div className="flex-1">
-            <label className="block text-sm font-medium text-gray-700 mb-2">กรองตามโครงการ</label>
+            <label className="block text-sm font-medium text-slate-700 mb-2">กรองตามโครงการ</label>
             <select 
               value={selectedProject}
               onChange={(e) => setSelectedProject(e.target.value)}
-              className="w-full px-4 py-2.5 bg-gray-50 border border-gray-200 rounded-xl outline-none focus:ring-2 focus:ring-orange-200 transition"
+              className="w-full px-4 py-2.5 bg-slate-50 border border-slate-200 rounded-xl outline-none focus:ring-2 focus:ring-orange-200 transition"
             >
               <option value="">ทั้งหมด (All Projects)</option>
               {projects.map((p) => (
@@ -106,11 +106,11 @@ export default function MaterialsPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50 text-gray-500 text-sm border-b border-gray-200 whitespace-nowrap">
+              <tr className="bg-slate-50 text-slate-500 text-sm border-b border-slate-200 whitespace-nowrap">
                 <th className="p-4 font-medium">รายการ / รหัส</th>
                 <th className="p-4 font-medium">โครงการ</th>
                 <th className="p-4 font-medium">ร้านค้า (Supplier)</th>
@@ -120,31 +120,31 @@ export default function MaterialsPage() {
                 <th className="p-4 font-medium">สถานะ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-sm">
+            <tbody className="divide-y divide-slate-100 text-sm">
               {filteredMaterials.map((item, i) => {
                 const status = item.status || "Pending";
                 return (
-                <tr key={i} className="hover:bg-gray-50 transition">
+                <tr key={i} className="hover:bg-slate-50 transition">
                   <td className="p-4">
-                    <p className="font-semibold text-gray-900 line-clamp-1">{item.name}</p>
-                    <p className="text-xs text-gray-400 mt-0.5">{item.material_id}</p>
+                    <p className="font-semibold text-slate-900 line-clamp-1">{item.name}</p>
+                    <p className="text-xs text-slate-400 mt-0.5">{item.material_id}</p>
                   </td>
-                  <td className="p-4 text-gray-600 font-medium">
+                  <td className="p-4 text-slate-600 font-medium">
                     {item.project_id}
                   </td>
-                  <td className="p-4 text-gray-600 truncate max-w-[150px]">
+                  <td className="p-4 text-slate-600 truncate max-w-[150px]">
                     {item.supplier || "-"}
                   </td>
-                  <td className="p-4 text-gray-900 text-right font-medium">
-                    {item.quantity} <span className="text-gray-500 font-normal text-xs">{item.unit}</span>
+                  <td className="p-4 text-slate-900 text-right font-medium">
+                    {item.quantity} <span className="text-slate-500 font-normal text-xs">{item.unit}</span>
                   </td>
-                  <td className="p-4 text-gray-900 font-semibold text-right">
+                  <td className="p-4 text-slate-900 font-semibold text-right">
                     {parseFloat(String(item.cost || 0)).toLocaleString()}
                   </td>
                   <td className="p-4">
-                    <div className="text-xs text-gray-500 space-y-1">
-                      <p><span className="text-gray-400 w-12 inline-block">สั่งซื้อ:</span> {item.order_date || "-"}</p>
-                      <p><span className="text-gray-400 w-12 inline-block">ส่ง:</span> {item.delivery_date || "-"}</p>
+                    <div className="text-xs text-slate-500 space-y-1">
+                      <p><span className="text-slate-400 w-12 inline-block">สั่งซื้อ:</span> {item.order_date || "-"}</p>
+                      <p><span className="text-slate-400 w-12 inline-block">ส่ง:</span> {item.delivery_date || "-"}</p>
                     </div>
                   </td>
                   <td className="p-4">
@@ -159,7 +159,7 @@ export default function MaterialsPage() {
               
               {isLoading && (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-gray-500">
+                  <td colSpan={7} className="p-8 text-center text-slate-500">
                     <div className="flex items-center justify-center gap-2">
                       <div className="animate-spin text-xl">↻</div>
                       กำลังโหลดข้อมูล...
@@ -170,7 +170,7 @@ export default function MaterialsPage() {
               
               {filteredMaterials.length === 0 && !isLoading && !error && (
                 <tr>
-                  <td colSpan={7} className="p-8 text-center text-gray-500">
+                  <td colSpan={7} className="p-8 text-center text-slate-500">
                     ยังไม่มีรายการสั่งซื้อวัสดุในระบบ
                   </td>
                 </tr>

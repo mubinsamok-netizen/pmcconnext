@@ -601,12 +601,12 @@ export default function LifecycleWorkspace({
             className={`rounded-2xl border p-4 text-left transition ${
               activeTab === tab.id
                 ? "border-orange-200 bg-orange-50 text-orange-700 shadow-sm"
-                : "border-gray-200 bg-white text-gray-600 hover:border-orange-100 hover:bg-orange-50/40"
+                : "border-slate-200 bg-white text-slate-600 hover:border-orange-100 hover:bg-orange-50/40"
             }`}
           >
             <div className="flex items-center justify-between gap-3">
               <span className="text-base font-extrabold">{tab.label}</span>
-              <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${activeTab === tab.id ? "bg-white text-orange-700" : "bg-gray-100 text-gray-500"}`}>
+              <span className={`rounded-full px-2.5 py-1 text-xs font-extrabold ${activeTab === tab.id ? "bg-white text-orange-700" : "bg-slate-100 text-slate-500"}`}>
                 {tab.meta}
               </span>
             </div>
@@ -616,17 +616,17 @@ export default function LifecycleWorkspace({
       </nav>
 
       {activeTab === "lifecycle" && (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-        <div className="mb-5 flex items-center justify-between gap-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-xl font-extrabold text-gray-900">รายละเอียดงาน</h3>
-            <p className="text-sm text-gray-500">วันที่ในหัวข้อที่มีข้อความเตือนจะถูกนำไปสร้างแจ้งเตือนในกระดิ่ง</p>
+            <h3 className="text-xl font-extrabold text-slate-900">รายละเอียดงาน</h3>
+            <p className="text-sm text-slate-500">วันที่ในหัวข้อที่มีข้อความเตือนจะถูกนำไปสร้างแจ้งเตือนในกระดิ่ง</p>
           </div>
           <button
             type="button"
             disabled={!isAdmin || loading === "lifecycle"}
             onClick={() => saveJson("lifecycle", lifecycleForm, mutateLifecycle, "บันทึกรายละเอียดงานแล้ว")}
-            className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 font-bold text-white transition hover:bg-orange-700 disabled:bg-gray-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 font-bold text-white transition hover:bg-orange-700 disabled:bg-slate-300"
           >
             {loading === "lifecycle" ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
             บันทึก
@@ -666,8 +666,8 @@ export default function LifecycleWorkspace({
 
         <div className="mt-5 grid grid-cols-1 gap-4 xl:grid-cols-2">
           {dateGroups.map((group) => (
-            <div key={group.title} className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-              <h4 className="mb-3 font-bold text-gray-900">{group.title}</h4>
+            <div key={group.title} className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+              <h4 className="mb-3 font-bold text-slate-900">{group.title}</h4>
               <div className="grid grid-cols-1 gap-3 md:grid-cols-2">
                 {group.fields.map(([key, label]) => (
                   <Field key={key} label={label}>
@@ -689,10 +689,10 @@ export default function LifecycleWorkspace({
 
       {activeTab === "documents" && (
       <section className="grid grid-cols-1 gap-6 xl:grid-cols-[0.9fr_1.1fr]">
-        <form onSubmit={uploadDocument} data-no-global-loading="true" className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <form onSubmit={uploadDocument} data-no-global-loading="true" className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="mb-5">
-            <h3 className="text-xl font-extrabold text-gray-900">เอกสารโครงการ</h3>
-            <p className="text-sm text-gray-500">อัปโหลด PDF หลายไฟล์ พร้อมเก็บ version history ตามหมวดและชื่อเอกสาร</p>
+            <h3 className="text-xl font-extrabold text-slate-900">เอกสารโครงการ</h3>
+            <p className="text-sm text-slate-500">อัปโหลด PDF หลายไฟล์ พร้อมเก็บ version history ตามหมวดและชื่อเอกสาร</p>
           </div>
           <div className="space-y-4">
             <Field label="หมวดเอกสาร">
@@ -717,7 +717,7 @@ export default function LifecycleWorkspace({
               />
             </Field>
             <Field label="ไฟล์ PDF">
-              <div className="space-y-3 rounded-xl border border-dashed border-gray-200 bg-gray-50 p-4">
+              <div className="space-y-3 rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4">
                 <label className={`attach-file-button ${!isAdmin || uploadFormLocked ? "attach-file-button-disabled" : ""}`}>
                   <input
                     key={file ? "pdf-selected" : "pdf-empty"}
@@ -732,12 +732,12 @@ export default function LifecycleWorkspace({
                 </label>
                 {file && (
                   <div className="rounded-lg border border-orange-100 bg-white px-3 py-2">
-                    <p className="truncate text-sm font-extrabold text-gray-800">{file.name}</p>
+                    <p className="truncate text-sm font-extrabold text-slate-800">{file.name}</p>
                     {!uploadFormLocked && <p className="mt-0.5 text-xs font-semibold text-orange-600">กดอัปโหลดเพื่อส่งไฟล์เข้า Drive และบันทึก Version History</p>}
                   </div>
                 )}
                 {!file && (
-                  <p className="text-xs font-semibold text-gray-500">การเลือกไฟล์ยังไม่ใช่การบันทึก ระบบจะส่งไฟล์ตรงไป Google Drive เมื่อกด “อัปโหลด PDF”</p>
+                  <p className="text-xs font-semibold text-slate-500">การเลือกไฟล์ยังไม่ใช่การบันทึก ระบบจะส่งไฟล์ตรงไป Google Drive เมื่อกด “อัปโหลด PDF”</p>
                 )}
               </div>
             </Field>
@@ -765,7 +765,7 @@ export default function LifecycleWorkspace({
                 ลองยืนยันไฟล์เดิมอีกครั้ง
               </button>
             )}
-            <button disabled={!isAdmin || !file || uploadFormLocked || !projectMeta.driveFolderId} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 font-bold text-white transition hover:bg-orange-700 disabled:bg-gray-300">
+            <button disabled={!isAdmin || !file || uploadFormLocked || !projectMeta.driveFolderId} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 font-bold text-white transition hover:bg-orange-700 disabled:bg-slate-300">
               <FileUp size={17} />
               {projectMeta.driveFolderId ? "อัปโหลดตรงไป Drive และบันทึก PDF" : "ต้องตั้งค่า Drive Folder ก่อน"}
             </button>
@@ -774,7 +774,7 @@ export default function LifecycleWorkspace({
                 type="button"
                 onClick={openSelectedDocumentFolder}
                 disabled={loading === "document_folder" || uploadFormLocked}
-                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-bold text-gray-700 transition hover:bg-gray-50 disabled:cursor-wait disabled:opacity-70"
+                className="inline-flex w-full items-center justify-center gap-2 rounded-xl border border-slate-200 px-4 py-2.5 text-sm font-bold text-slate-700 transition hover:bg-slate-50 disabled:cursor-wait disabled:opacity-70"
               >
                 {loading === "document_folder" ? <Loader2 size={16} className="animate-spin" /> : <FolderOpen size={16} />}
                 เปิดโฟลเดอร์หมวดนี้ใน Drive <ExternalLink size={16} />
@@ -783,11 +783,11 @@ export default function LifecycleWorkspace({
           </div>
         </form>
 
-        <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-          <h3 className="text-xl font-extrabold text-gray-900">Version History</h3>
+        <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+          <h3 className="text-xl font-extrabold text-slate-900">Version History</h3>
           <div className="mt-4 overflow-x-auto">
             <table className="w-full min-w-[720px] text-left text-sm">
-              <thead className="bg-gray-950 text-white">
+              <thead className="bg-slate-950 text-white">
                 <tr>
                   <th className="px-4 py-3">เอกสาร</th>
                   <th className="px-4 py-3">หมวด</th>
@@ -800,24 +800,24 @@ export default function LifecycleWorkspace({
                 {driveFilesLoading && documentHistory.length === 0 ? (
                   <tr><td colSpan={5}><DataSkeleton /></td></tr>
                 ) : documentHistory.length === 0 ? (
-                  <tr><td colSpan={5} className="px-4 py-8 text-center text-gray-400">ยังไม่มีเอกสาร</td></tr>
+                  <tr><td colSpan={5} className="px-4 py-8 text-center text-slate-400">ยังไม่มีเอกสาร</td></tr>
                 ) : (
                   documentHistory.map((document) => (
-                    <tr key={document.id} className="border-b border-gray-100">
+                    <tr key={document.id} className="border-b border-slate-100">
                       <td className="px-4 py-3">
-                        <div className="font-bold text-gray-900">{document.title || "-"}</div>
-                        <div className="mt-0.5 text-xs font-semibold text-gray-400">{document.sourceLabel}</div>
+                        <div className="font-bold text-slate-900">{document.title || "-"}</div>
+                        <div className="mt-0.5 text-xs font-semibold text-slate-400">{document.sourceLabel}</div>
                       </td>
-                      <td className="px-4 py-3 text-gray-600">{document.category}</td>
-                      <td className="px-4 py-3 text-gray-600">{document.versionLabel}</td>
-                      <td className="px-4 py-3 text-gray-500">{document.date}</td>
+                      <td className="px-4 py-3 text-slate-600">{document.category}</td>
+                      <td className="px-4 py-3 text-slate-600">{document.versionLabel}</td>
+                      <td className="px-4 py-3 text-slate-500">{document.date}</td>
                       <td className="px-4 py-3">
                         {document.driveUrl ? (
                           <a href={document.driveUrl} target="_blank" rel="noreferrer" className="font-bold text-orange-600 hover:text-orange-700">
                             เปิดไฟล์
                           </a>
                         ) : (
-                          <span className="text-gray-300">-</span>
+                          <span className="text-slate-300">-</span>
                         )}
                       </td>
                     </tr>
@@ -831,17 +831,17 @@ export default function LifecycleWorkspace({
       )}
 
       {activeTab === "warranty" && (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-        <div className="mb-5 flex items-center justify-between gap-4">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
           <div>
-            <h3 className="text-xl font-extrabold text-gray-900">ประกันผลงาน</h3>
-            <p className="text-sm text-gray-500">วันส่งมอบจะช่วยคำนวณวันหมดอายุ 20 ปี / 5 ปี / 1 ปีให้อัตโนมัติ</p>
+            <h3 className="text-xl font-extrabold text-slate-900">ประกันผลงาน</h3>
+            <p className="text-sm text-slate-500">วันส่งมอบจะช่วยคำนวณวันหมดอายุ 20 ปี / 5 ปี / 1 ปีให้อัตโนมัติ</p>
           </div>
           <button
             type="button"
             disabled={!isAdmin || loading === "warranty"}
             onClick={() => saveJson("warranty", warrantyForm, mutateWarranty, "บันทึกประกันผลงานแล้ว")}
-            className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 font-bold text-white transition hover:bg-orange-700 disabled:bg-gray-300"
+            className="inline-flex items-center gap-2 rounded-xl bg-orange-600 px-4 py-2 font-bold text-white transition hover:bg-orange-700 disabled:bg-slate-300"
           >
             {loading === "warranty" ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
             บันทึก
@@ -906,7 +906,7 @@ function getCategoryLabel(value: string) {
 function Field({ label, children }: { label: string; children: ReactNode }) {
   return (
     <label className="block">
-      <span className="mb-1.5 block text-sm font-semibold text-gray-700">{label}</span>
+      <span className="mb-1.5 block text-sm font-semibold text-slate-700">{label}</span>
       {children}
     </label>
   );
@@ -921,14 +921,14 @@ function StatusDestinationCard({
   destination: StatusDestination;
   onTabClick: Dispatch<SetStateAction<WorkspaceTab>>;
 }) {
-  const actionClass = "inline-flex items-center justify-center gap-2 rounded-xl bg-gray-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-orange-700";
+  const actionClass = "inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-extrabold text-white transition hover:bg-orange-700";
 
   return (
     <div className="mt-4 flex flex-col gap-3 rounded-xl border border-orange-100 bg-orange-50/70 p-4 md:flex-row md:items-center md:justify-between">
       <div className="min-w-0">
         <p className="text-xs font-extrabold uppercase text-orange-600">ทางไปทำงานต่อจากสถานะนี้</p>
-        <h4 className="mt-1 text-base font-extrabold text-gray-950">{statusLabel}</h4>
-        <p className="mt-1 text-sm font-semibold text-gray-600">{destination.description}</p>
+        <h4 className="mt-1 text-base font-extrabold text-slate-950">{statusLabel}</h4>
+        <p className="mt-1 text-sm font-semibold text-slate-600">{destination.description}</p>
       </div>
       {destination.kind === "href" ? (
         <Link href={destination.href} className={actionClass}>
@@ -963,8 +963,8 @@ function WarrantyCard({
   disabled: boolean;
 }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-      <h4 className="font-bold text-gray-900">{title}</h4>
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+      <h4 className="font-bold text-slate-900">{title}</h4>
       <div className="mt-4 space-y-3">
         <Field label="เก็บประกัน วันที่">
           <input

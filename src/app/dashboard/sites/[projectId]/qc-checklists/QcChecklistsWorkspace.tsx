@@ -360,15 +360,15 @@ export default function QcChecklistsWorkspace({
 
       <div className="grid min-w-0 gap-4 xl:grid-cols-[minmax(280px,320px)_minmax(0,1fr)] 2xl:grid-cols-[360px_minmax(0,1fr)]">
         <aside className="min-w-0 space-y-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex items-center gap-2">
               <ShieldCheck className="text-orange-600" size={18} />
-              <h3 className="font-bold text-gray-900">สร้าง QC จาก Template</h3>
+              <h3 className="font-bold text-slate-900">สร้าง QC จาก Template</h3>
             </div>
             <select
               value={templateId}
               onChange={(event) => setTemplateId(event.target.value)}
-              className="mt-4 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 outline-none focus:ring-2 focus:ring-orange-200"
+              className="mt-4 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:ring-2 focus:ring-orange-200"
             >
               {Object.entries(templateGroups).map(([category, group]) => (
                 <optgroup key={category} label={category}>
@@ -391,34 +391,34 @@ export default function QcChecklistsWorkspace({
             </button>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white shadow-sm">
-            <div className="border-b border-gray-100 px-4 py-3">
-              <h3 className="font-bold text-gray-900">รายการ QC</h3>
-              <p className="text-xs text-gray-500">{projectName}</p>
+          <div className="rounded-2xl border border-slate-200 bg-white shadow-sm">
+            <div className="border-b border-slate-100 px-4 py-3">
+              <h3 className="font-bold text-slate-900">รายการ QC</h3>
+              <p className="text-xs text-slate-500">{projectName}</p>
             </div>
             <div className="max-h-[580px] space-y-2 overflow-y-auto p-3">
               {isLoading ? (
                 <DataSkeleton />
               ) : checklists.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-gray-200 p-5 text-center text-sm text-gray-400">ยังไม่มี QC Checklist</div>
+                <div className="rounded-xl border border-dashed border-slate-200 p-5 text-center text-sm text-slate-400">ยังไม่มี QC Checklist</div>
               ) : checklists.map((checklist) => (
                 <button
                   key={checklist.qc_id}
                   type="button"
                   disabled={uploading}
                   onClick={() => { preparedEvidence.current = null; setFiles([]); setSelectedId(checklist.qc_id); }}
-                  className={`w-full rounded-xl border p-3 text-left transition ${selected?.qc_id === checklist.qc_id ? "border-orange-300 bg-orange-50" : "border-gray-200 bg-white hover:bg-gray-50"}`}
+                  className={`w-full rounded-xl border p-3 text-left transition ${selected?.qc_id === checklist.qc_id ? "border-orange-300 bg-orange-50" : "border-slate-200 bg-white hover:bg-slate-50"}`}
                 >
                   <div className="flex items-start justify-between gap-3">
                     <div className="min-w-0">
-                      <div className="truncate text-sm font-extrabold text-gray-950">{checklist.title}</div>
-                      <div className="mt-1 text-xs font-semibold text-gray-500">{checklist.category} | {checklist.phase}</div>
+                      <div className="truncate text-sm font-extrabold text-slate-950">{checklist.title}</div>
+                      <div className="mt-1 text-xs font-semibold text-slate-500">{checklist.category} | {checklist.phase}</div>
                     </div>
                     <span className={`shrink-0 rounded-full border px-2 py-0.5 text-[11px] font-extrabold ${statusClass(checklist.status)}`}>
                       {QC_STATUS_LABELS[String(checklist.status || "draft")] || checklist.status}
                     </span>
                   </div>
-                  <div className="mt-2 text-xs text-gray-400">{checklist.document_no || checklist.qc_id}</div>
+                  <div className="mt-2 text-xs text-slate-400">{checklist.document_no || checklist.qc_id}</div>
                 </button>
               ))}
             </div>
@@ -427,10 +427,10 @@ export default function QcChecklistsWorkspace({
 
         <main className="min-w-0 space-y-4">
           {!selected ? (
-            <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-10 text-center text-gray-400">เลือกหรือสร้าง QC Checklist ก่อน</div>
+            <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-10 text-center text-slate-400">เลือกหรือสร้าง QC Checklist ก่อน</div>
           ) : (
             <>
-              <div ref={editorRef} className="rounded-2xl border border-gray-200 bg-white shadow-sm">
+              <div ref={editorRef} className="rounded-2xl border border-slate-200 bg-white shadow-sm">
                 <div className="border-l-4 border-orange-600 p-5">
                   <div className="flex flex-col gap-5 xl:grid xl:grid-cols-[minmax(0,1fr)_360px] xl:items-start xl:gap-6">
                     <div className="min-w-0">
@@ -442,66 +442,66 @@ export default function QcChecklistsWorkspace({
                           {QC_APPROVAL_LABELS[String(selected.approval_status || "not_sent")] || selected.approval_status}
                         </span>
                       </div>
-                      <h3 className="mt-3 text-2xl font-bold text-gray-950">{selected.title}</h3>
-                      <p className="mt-1 text-sm text-gray-500">{selected.category} | {selected.phase} | วันที่ตรวจ {selected.inspection_date || "-"}</p>
-                      <div key={selected.qc_id} className="mt-4 grid gap-3 rounded-xl border border-gray-100 bg-gray-50 p-3 md:grid-cols-2 xl:grid-cols-4">
+                      <h3 className="mt-3 text-2xl font-bold text-slate-950">{selected.title}</h3>
+                      <p className="mt-1 text-sm text-slate-500">{selected.category} | {selected.phase} | วันที่ตรวจ {selected.inspection_date || "-"}</p>
+                      <div key={selected.qc_id} className="mt-4 grid gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3 md:grid-cols-2 xl:grid-cols-4">
                         <label className="block">
-                          <span className="text-xs font-black text-gray-500">หมวด</span>
+                          <span className="text-xs font-black text-slate-500">หมวด</span>
                           <input
                             data-qc-field="category"
                             defaultValue={selected.category || ""}
                             onBlur={(event) => updateChecklistMeta({ category: event.target.value })}
-                            className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-800 outline-none focus:ring-2 focus:ring-orange-200"
+                            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-orange-200"
                             placeholder="เช่น SPC"
                           />
                         </label>
                         <label className="block">
-                          <span className="text-xs font-black text-gray-500">ช่วงงาน</span>
+                          <span className="text-xs font-black text-slate-500">ช่วงงาน</span>
                           <input
                             data-qc-field="phase"
                             defaultValue={selected.phase || ""}
                             onBlur={(event) => updateChecklistMeta({ phase: event.target.value })}
-                            className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-800 outline-none focus:ring-2 focus:ring-orange-200"
+                            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-orange-200"
                             placeholder="ช่วงงาน"
                           />
                         </label>
                         <label className="block md:col-span-2">
-                          <span className="text-xs font-black text-gray-500">หัวข้อเอกสาร</span>
+                          <span className="text-xs font-black text-slate-500">หัวข้อเอกสาร</span>
                           <input
                             data-qc-field="title"
                             defaultValue={selected.title || ""}
                             onBlur={(event) => updateChecklistMeta({ title: event.target.value })}
-                            className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-800 outline-none focus:ring-2 focus:ring-orange-200"
+                            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-orange-200"
                             placeholder="หัวข้อรายการตรวจ"
                           />
                         </label>
                         <label className="block">
-                          <span className="text-xs font-black text-gray-500">วันที่ตรวจ</span>
+                          <span className="text-xs font-black text-slate-500">วันที่ตรวจ</span>
                           <input
                             data-qc-field="inspection_date"
                             type="date"
                             defaultValue={selected.inspection_date || todayInputValue()}
                             onBlur={(event) => updateChecklistMeta({ inspection_date: event.target.value })}
-                            className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-800 outline-none focus:ring-2 focus:ring-orange-200"
+                            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-orange-200"
                           />
                         </label>
                         <label className="block">
-                          <span className="text-xs font-black text-gray-500">ผู้ตรวจ</span>
+                          <span className="text-xs font-black text-slate-500">ผู้ตรวจ</span>
                           <input
                             data-qc-field="inspected_by_name"
                             defaultValue={selected.inspected_by_name || ""}
                             onBlur={(event) => updateChecklistMeta({ inspected_by_name: event.target.value })}
-                            className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-800 outline-none focus:ring-2 focus:ring-orange-200"
+                            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-orange-200"
                             placeholder="ผู้ตรวจ/วิศวกร"
                           />
                         </label>
                         <label className="block md:col-span-2">
-                          <span className="text-xs font-black text-gray-500">โซน/รายละเอียดตรวจ</span>
+                          <span className="text-xs font-black text-slate-500">โซน/รายละเอียดตรวจ</span>
                           <input
                             data-qc-field="notes"
                             defaultValue={selected.notes || ""}
                             onBlur={(event) => updateChecklistMeta({ notes: event.target.value })}
-                            className="mt-1 w-full rounded-lg border border-gray-200 bg-white px-3 py-2 text-sm font-bold text-gray-800 outline-none focus:ring-2 focus:ring-orange-200"
+                            className="mt-1 w-full rounded-lg border border-slate-200 bg-white px-3 py-2 text-sm font-bold text-slate-800 outline-none focus:ring-2 focus:ring-orange-200"
                             placeholder="เช่น ชั้น 2 โซน A / ห้องน้ำ / แนวรั้วด้านหน้า"
                           />
                         </label>
@@ -523,11 +523,11 @@ export default function QcChecklistsWorkspace({
                       ) : null}
                     </div>
                     <div className="grid w-full grid-cols-2 gap-2 rounded-xl border border-slate-200 bg-slate-50/80 p-2 shadow-sm xl:w-[360px] [&>*]:h-10 [&>*]:min-w-0 [&>*]:justify-center [&>*]:whitespace-nowrap [&>*:nth-child(3)]:col-span-2 [&>*:nth-child(3)]:h-11 [&>*:nth-child(4)]:col-span-2">
-                      <button onClick={() => saveChecklist(readItemsDraft(), readMetaDraft())} disabled={Boolean(saving) || uploading} className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-3 text-sm font-bold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
+                      <button onClick={() => saveChecklist(readItemsDraft(), readMetaDraft())} disabled={Boolean(saving) || uploading} className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
                         {saving === "save" ? <Loader2 size={16} className="animate-spin" /> : <ClipboardCheck size={16} />}
                         บันทึก
                       </button>
-                      <button onClick={() => requestAfterSavingDraft({ action: "issue_pdf", qc_id: selected.qc_id }, "ออก PDF QC แล้ว")} disabled={Boolean(saving) || uploading} className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-3 text-sm font-bold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
+                      <button onClick={() => requestAfterSavingDraft({ action: "issue_pdf", qc_id: selected.qc_id }, "ออก PDF QC แล้ว")} disabled={Boolean(saving) || uploading} className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
                         <FileText size={16} />
                         ออก PDF
                       </button>
@@ -540,7 +540,7 @@ export default function QcChecklistsWorkspace({
                         ลูกค้าอนุมัติแล้ว
                       </button>
                       {selected.pdf_url ? (
-                        <a href={String(selected.pdf_url)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-gray-200 bg-white px-3 text-sm font-bold text-gray-700 hover:bg-gray-50">
+                        <a href={String(selected.pdf_url)} target="_blank" rel="noreferrer" className="inline-flex h-10 items-center justify-center gap-2 whitespace-nowrap rounded-lg border border-slate-200 bg-white px-3 text-sm font-bold text-slate-700 hover:bg-slate-50">
                           <ExternalLink size={16} />
                           เปิด PDF
                         </a>
@@ -553,17 +553,17 @@ export default function QcChecklistsWorkspace({
                   </div>
                 </div>
 
-                <div className="grid grid-cols-2 gap-3 border-y border-gray-100 bg-gray-50 p-3 sm:p-5 md:grid-cols-4">
+                <div className="grid grid-cols-2 gap-3 border-y border-slate-100 bg-slate-50 p-3 sm:p-5 md:grid-cols-4">
                   <Metric label="ทั้งหมด" value={stats.total} />
                   <Metric label="ผ่าน/จะส่ง" value={stats.approvalItemCount} tone="text-emerald-700" />
-                  <Metric label="ต้องแก้ไข/ไม่ผ่าน" value={stats.issue} tone={stats.issue ? "text-red-700" : "text-gray-900"} />
-                  <Metric label="ยังไม่ส่ง" value={stats.pending} tone={stats.pending ? "text-orange-700" : "text-gray-900"} />
+                  <Metric label="ต้องแก้ไข/ไม่ผ่าน" value={stats.issue} tone={stats.issue ? "text-red-700" : "text-slate-900"} />
+                  <Metric label="ยังไม่ส่ง" value={stats.pending} tone={stats.pending ? "text-orange-700" : "text-slate-900"} />
                 </div>
 
                 <div className="p-3 sm:p-5">
-                  <div className="max-w-full overflow-x-auto rounded-xl border border-gray-200">
+                  <div className="max-w-full overflow-x-auto rounded-xl border border-slate-200">
                     <table className="w-full min-w-[820px] table-fixed text-left text-sm lg:min-w-[960px] 2xl:min-w-[1120px]">
-                      <thead className="bg-gray-100 text-sm text-gray-700">
+                      <thead className="bg-slate-100 text-sm text-slate-700">
                         <tr>
                           <th className="px-4 py-3 font-black">หมวดตรวจ</th>
                           <th className="px-4 py-3 font-black">รายการตรวจ</th>
@@ -572,7 +572,7 @@ export default function QcChecklistsWorkspace({
                           <th className="px-4 py-3 font-black">หมายเหตุ</th>
                         </tr>
                       </thead>
-                      <tbody key={selected.qc_id} className="divide-y divide-gray-100">
+                      <tbody key={selected.qc_id} className="divide-y divide-slate-100">
                         {selectedItems.map((item) => (
                           <tr key={`${selected.qc_id}-${item.item_id}`} className="align-top">
                             <td className="px-4 py-3">
@@ -581,7 +581,7 @@ export default function QcChecklistsWorkspace({
                                 data-qc-item-id={item.item_id}
                                 defaultValue={item.section}
                                 onBlur={(event) => updateItem(item.item_id, { section: event.target.value })}
-                                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm font-bold text-gray-900 outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-orange-200"
                                 placeholder="หมวดตรวจ"
                               />
                             </td>
@@ -592,7 +592,7 @@ export default function QcChecklistsWorkspace({
                                 defaultValue={item.title}
                                 rows={2}
                                 onBlur={(event) => updateItem(item.item_id, { title: event.target.value })}
-                                className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2 text-sm font-extrabold text-gray-950 outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-sm font-extrabold text-slate-950 outline-none focus:ring-2 focus:ring-orange-200"
                                 placeholder="รายการตรวจ"
                               />
                             </td>
@@ -603,7 +603,7 @@ export default function QcChecklistsWorkspace({
                                 defaultValue={item.acceptance}
                                 rows={2}
                                 onBlur={(event) => updateItem(item.item_id, { acceptance: event.target.value })}
-                                className="w-full resize-y rounded-lg border border-gray-200 px-3 py-2 text-sm text-gray-700 outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-orange-200"
                                 placeholder="รายละเอียด/เกณฑ์ยอมรับ"
                               />
                             </td>
@@ -624,7 +624,7 @@ export default function QcChecklistsWorkspace({
                                 data-qc-item-id={item.item_id}
                                 defaultValue={item.notes || ""}
                                 onBlur={(event) => updateItem(item.item_id, { notes: event.target.value })}
-                                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200"
                                 placeholder="หมายเหตุ"
                               />
                             </td>
@@ -636,11 +636,11 @@ export default function QcChecklistsWorkspace({
                 </div>
               </div>
 
-              <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+              <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
-                    <h3 className="font-bold text-gray-900">หลักฐานประกอบ</h3>
-                    <p className="text-sm text-gray-500">ไฟล์แนบแล้ว {parseEvidenceCount(selected.evidence_files_json)} ไฟล์</p>
+                    <h3 className="font-bold text-slate-900">หลักฐานประกอบ</h3>
+                    <p className="text-sm text-slate-500">ไฟล์แนบแล้ว {parseEvidenceCount(selected.evidence_files_json)} ไฟล์</p>
                   </div>
                   <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800">
                     <Upload size={16} />
@@ -669,10 +669,10 @@ export default function QcChecklistsWorkspace({
                 {files.length > 0 ? (
                   <div className="mt-4 grid gap-2">
                     {files.map((file, index) => (
-                      <div key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-gray-100 bg-gray-50 px-3 py-2 text-sm">
-                        <span className="truncate font-semibold text-gray-700">{file.name}</span>
-                        <span aria-live="polite" className="shrink-0 text-xs text-gray-600">{progress[index] || (uploading ? "รออัปโหลด" : "")}</span>
-                        <button type="button" disabled={uploading || Boolean(saving)} onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="rounded-lg p-1 text-gray-400 hover:bg-red-50 hover:text-red-600">
+                      <div key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-sm">
+                        <span className="truncate font-semibold text-slate-700">{file.name}</span>
+                        <span aria-live="polite" className="shrink-0 text-xs text-slate-600">{progress[index] || (uploading ? "รออัปโหลด" : "")}</span>
+                        <button type="button" disabled={uploading || Boolean(saving)} onClick={() => setFiles((current) => current.filter((_, itemIndex) => itemIndex !== index))} className="rounded-lg p-1 text-slate-400 hover:bg-red-50 hover:text-red-600">
                           <Trash2 size={14} />
                         </button>
                       </div>
@@ -691,11 +691,11 @@ export default function QcChecklistsWorkspace({
   );
 }
 
-function Metric({ label, value, tone = "text-gray-900" }: { label: string; value: string | number; tone?: string }) {
+function Metric({ label, value, tone = "text-slate-900" }: { label: string; value: string | number; tone?: string }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white px-4 py-3">
+    <div className="rounded-xl border border-slate-200 bg-white px-4 py-3">
       <div className={`text-2xl font-black ${tone}`}>{value}</div>
-      <div className="mt-1 text-xs font-semibold text-gray-500">{label}</div>
+      <div className="mt-1 text-xs font-semibold text-slate-500">{label}</div>
     </div>
   );
 }

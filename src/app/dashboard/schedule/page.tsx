@@ -34,7 +34,7 @@ export default async function SchedulePage() {
       )}
 
       {projects.length === 0 && !error ? (
-        <div className="p-12 text-center text-gray-500 bg-white rounded-2xl border border-gray-200 border-dashed">
+        <div className="p-12 text-center text-slate-500 bg-white rounded-2xl border border-slate-200 border-dashed">
           ยังไม่มีโครงการในระบบ กรุณาสร้างโครงการก่อน
         </div>
       ) : (

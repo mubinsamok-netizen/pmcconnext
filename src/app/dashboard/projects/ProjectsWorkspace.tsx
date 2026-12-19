@@ -422,8 +422,8 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
     <div className="space-y-4">
       <div className="flex items-start justify-between gap-3">
         <div className="min-w-0">
-          <h2 className="text-2xl font-bold text-gray-900">ไซต์งาน</h2>
-          <p className="hidden text-gray-500 sm:block">เลือกไซต์เพื่อดูภาพรวม แผนงาน รายงานประจำวัน และไฟล์ของโครงการ</p>
+          <h2 className="text-2xl font-bold text-slate-900">ไซต์งาน</h2>
+          <p className="hidden text-slate-500 sm:block">เลือกไซต์เพื่อดูภาพรวม แผนงาน รายงานประจำวัน และไฟล์ของโครงการ</p>
         </div>
         {!isForeman && (
           <Link
@@ -501,7 +501,7 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
         </div>
       </div>
 
-      <button type="button" aria-pressed={followUpFirst} onClick={() => setFollowUpFirst(value => !value)} className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm text-gray-700">{followUpFirst ? "✓ " : ""}ต้องติดตามก่อน (กำหนดการไซต์)</button>
+      <button type="button" aria-pressed={followUpFirst} onClick={() => setFollowUpFirst(value => !value)} className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm text-slate-700">{followUpFirst ? "✓ " : ""}ต้องติดตามก่อน (กำหนดการไซต์)</button>
       <PaginationControls
         page={pagination.page}
         pageSize={pagination.pageSize}

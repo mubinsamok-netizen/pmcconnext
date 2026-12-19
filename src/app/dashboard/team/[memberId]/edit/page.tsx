@@ -110,7 +110,7 @@ export default function EditTeamPage() {
 
   if (sessionStatus === "loading" || !isAdmin) {
     return (
-      <div className="max-w-2xl mx-auto rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500">
+      <div className="max-w-2xl mx-auto rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
         กำลังตรวจสอบสิทธิ์...
       </div>
     );
@@ -118,7 +118,7 @@ export default function EditTeamPage() {
 
   if (teamLoading) {
     return (
-      <div className="max-w-2xl mx-auto rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500">
+      <div className="max-w-2xl mx-auto rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
         <span className="inline-block animate-spin text-xl">↻</span>
         <span className="ml-2">กำลังโหลดข้อมูลพนักงาน...</span>
       </div>
@@ -132,7 +132,7 @@ export default function EditTeamPage() {
           <ArrowLeft size={16} />
           กลับไปหน้าพนักงาน
         </Link>
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
           ไม่พบพนักงานคนนี้ใน Master Sheet
         </div>
       </div>
@@ -142,16 +142,16 @@ export default function EditTeamPage() {
   return (
     <div className="max-w-2xl mx-auto space-y-6">
       <div className="flex items-center gap-4">
-        <Link href="/dashboard/team" className="p-2 bg-white rounded-xl border border-gray-200 text-gray-500 hover:text-gray-900 transition">
+        <Link href="/dashboard/team" className="p-2 bg-white rounded-xl border border-slate-200 text-slate-500 hover:text-slate-900 transition">
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">แก้ไขพนักงาน</h2>
-          <p className="text-gray-500">อัปเดตข้อมูลพนักงานและสิทธิ์เข้าไซต์งานใน Master Sheet</p>
+          <h2 className="text-2xl font-bold text-slate-900">แก้ไขพนักงาน</h2>
+          <p className="text-slate-500">อัปเดตข้อมูลพนักงานและสิทธิ์เข้าไซต์งานใน Master Sheet</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
         <form onSubmit={handleSubmit} className="space-y-6">
           {error && (
             <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100">
@@ -196,19 +196,19 @@ export default function EditTeamPage() {
             </div>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 p-4">
+          <div className="rounded-2xl border border-slate-200 p-4">
             <div className="mb-3">
-              <h3 className="font-semibold text-gray-900">สิทธิ์เข้าถึงไซต์งาน</h3>
-              <p className="text-sm text-gray-500">เลือกไซต์ที่พนักงานคนนี้รับผิดชอบ</p>
+              <h3 className="font-semibold text-slate-900">สิทธิ์เข้าถึงไซต์งาน</h3>
+              <p className="text-sm text-slate-500">เลือกไซต์ที่พนักงานคนนี้รับผิดชอบ</p>
             </div>
             {getAppRole(role || member.role) === "Admin" ? (
               <div className="rounded-xl border border-emerald-100 bg-emerald-50 p-4 text-sm font-semibold text-emerald-700">
                 Admin เข้าได้ทุกไซต์โดยอัตโนมัติ ไม่ต้องเลือก project_ids
               </div>
             ) : projectsLoading ? (
-              <div className="text-sm text-gray-500">กำลังโหลดไซต์งาน...</div>
+              <div className="text-sm text-slate-500">กำลังโหลดไซต์งาน...</div>
             ) : projects.length === 0 ? (
-              <div className="text-sm text-gray-400">ยังไม่มีไซต์งานใน Master Sheet</div>
+              <div className="text-sm text-slate-400">ยังไม่มีไซต์งานใน Master Sheet</div>
             ) : (
               <div className="space-y-3">
                 <div className="text-xs font-semibold text-orange-700">
@@ -233,7 +233,7 @@ export default function EditTeamPage() {
                         className={`flex cursor-pointer items-center gap-2 rounded-xl border px-3 py-2 text-sm transition ${
                           selected
                             ? "border-orange-300 bg-orange-50"
-                            : "border-gray-200 hover:border-orange-200"
+                            : "border-slate-200 hover:border-orange-200"
                         }`}
                       >
                         <input
@@ -245,8 +245,8 @@ export default function EditTeamPage() {
                           className="h-4 w-4 accent-orange-600"
                         />
                         <span className="min-w-0">
-                          <span className="block font-medium text-gray-800 truncate">{project.name}</span>
-                          <span className="block text-xs text-gray-400">{project.project_id}</span>
+                          <span className="block font-medium text-slate-800 truncate">{project.name}</span>
+                          <span className="block text-xs text-slate-400">{project.project_id}</span>
                         </span>
                       </label>
                     );
@@ -256,7 +256,7 @@ export default function EditTeamPage() {
             )}
           </div>
 
-          <div className="pt-6 border-t border-gray-100 flex justify-end">
+          <div className="pt-6 border-t border-slate-100 flex justify-end">
             <button
               disabled={loading}
               type="submit"
@@ -275,7 +275,7 @@ export default function EditTeamPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="space-y-2 block">
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
     </label>
   );

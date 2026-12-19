@@ -24,7 +24,7 @@ export default function CustomerContactHistory({ customerId, count }: { customer
     fetchHistory,
   );
 
-  if (!count) return <span className="text-sm text-gray-500">ยังไม่มีประวัติ</span>;
+  if (!count) return <span className="text-sm text-slate-500">ยังไม่มีประวัติ</span>;
 
   return (
     <div className="space-y-2">
@@ -32,7 +32,7 @@ export default function CustomerContactHistory({ customerId, count }: { customer
         type="button"
         aria-expanded={open}
         onClick={() => setOpen(!open)}
-        className="rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 hover:bg-gray-50"
+        className="rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
       >
         {open ? "ซ่อนประวัติ" : "ดูประวัติการติดต่อ"} ({count})
       </button>
@@ -43,12 +43,12 @@ export default function CustomerContactHistory({ customerId, count }: { customer
           </button>
         ) : data ? (
           data.slice().reverse().map((log) => (
-            <div key={`${log.round}-${log.created_at}`} className="rounded-lg bg-gray-50 px-3 py-2">
+            <div key={`${log.round}-${log.created_at}`} className="rounded-lg bg-slate-50 px-3 py-2">
               <div className="flex items-center justify-between gap-2">
-                <span className="font-semibold text-gray-900">ครั้งที่ {log.round}</span>
-                <span className="text-xs text-gray-500">{log.date}</span>
+                <span className="font-semibold text-slate-900">ครั้งที่ {log.round}</span>
+                <span className="text-xs text-slate-500">{log.date}</span>
               </div>
-              <div className="mt-1 whitespace-pre-line text-gray-600">{log.note}</div>
+              <div className="mt-1 whitespace-pre-line text-slate-600">{log.note}</div>
             </div>
           ))
         ) : (

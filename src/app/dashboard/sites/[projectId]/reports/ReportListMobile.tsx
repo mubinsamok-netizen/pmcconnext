@@ -8,9 +8,9 @@ export default function ReportListMobile({ reports, formatDate, photosUrl, lineS
   pdfStatus: (report: Report) => ReactNode;
 }) {
   return <div className="md:hidden">
-    {!reports.length ? <DataState state="empty" title="ยังไม่มีรายงาน" description="เริ่มบันทึกงานวันนี้ได้จากปุ่มกรอกรายงานวันนี้" /> : <ul className="divide-y divide-gray-100">{reports.map(report => <li key={String(report.report_id)} className="flex items-center justify-between gap-3 py-3">
-      <div className="min-w-0"><p className="text-sm font-bold text-gray-950">{formatDate(report.date)}</p><p className="truncate text-xs text-gray-500">{report.document_no || report.report_id}</p><p className="text-xs text-gray-500">{lineStatus(report.line_status)}</p></div>
-      <div className="flex shrink-0 items-center gap-2">{report.pdf_url ? <a href={String(report.pdf_url)} target="_blank" rel="noreferrer" className="rounded-xl border border-orange-200 px-3 py-3 text-xs font-bold text-orange-700">PDF</a> : pdfStatus(report)}{photosUrl(report) ? <a href={photosUrl(report)} target="_blank" rel="noreferrer" className="rounded-xl border border-gray-200 px-3 py-3 text-xs font-bold text-gray-700">รูป</a> : null}</div>
+    {!reports.length ? <DataState state="empty" title="ยังไม่มีรายงาน" description="เริ่มบันทึกงานวันนี้ได้จากปุ่มกรอกรายงานวันนี้" /> : <ul className="divide-y divide-slate-100">{reports.map(report => <li key={String(report.report_id)} className="flex items-center justify-between gap-3 py-3">
+      <div className="min-w-0"><p className="text-sm font-bold text-slate-950">{formatDate(report.date)}</p><p className="truncate text-xs text-slate-500">{report.document_no || report.report_id}</p><p className="text-xs text-slate-500">{lineStatus(report.line_status)}</p></div>
+      <div className="flex shrink-0 items-center gap-2">{report.pdf_url ? <a href={String(report.pdf_url)} target="_blank" rel="noreferrer" className="rounded-xl border border-orange-200 px-3 py-3 text-xs font-bold text-orange-700">PDF</a> : pdfStatus(report)}{photosUrl(report) ? <a href={photosUrl(report)} target="_blank" rel="noreferrer" className="rounded-xl border border-slate-200 px-3 py-3 text-xs font-bold text-slate-700">รูป</a> : null}</div>
     </li>)}</ul>}
   </div>;
 }

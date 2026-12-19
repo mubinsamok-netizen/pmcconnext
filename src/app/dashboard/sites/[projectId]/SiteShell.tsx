@@ -34,16 +34,16 @@ export function SiteShell({
             <Icon size={20} />
           </span>
           <div className="min-w-0">
-            <h2 className="text-xl font-bold text-gray-900 sm:text-2xl">{title}</h2>
-            <p className="hidden text-sm text-gray-500 sm:block">{description}</p>
+            <h2 className="text-xl font-bold text-ink sm:text-2xl">{title}</h2>
+            <p className="hidden text-sm text-ink-muted sm:block">{description}</p>
           </div>
         </div>
       )}
 
       {children || (
-        <div className="schedule-screen-only bg-white rounded-2xl border border-dashed border-gray-200 p-10 text-center">
-          <h3 className="font-bold text-gray-900">โครงหน้านี้พร้อมต่อรายละเอียด</h3>
-          <p className="text-sm text-gray-500 mt-2">ตอนนี้เป็น placeholder เพื่อจัด navigation และ context ของไซต์ให้ครบก่อน</p>
+        <div className="schedule-screen-only bg-surface rounded-2xl border border-dashed border-line p-10 text-center">
+          <h3 className="font-bold text-ink">โครงหน้านี้พร้อมต่อรายละเอียด</h3>
+          <p className="text-sm text-ink-muted mt-2">ตอนนี้เป็น placeholder เพื่อจัด navigation และ context ของไซต์ให้ครบก่อน</p>
         </div>
       )}
     </div>

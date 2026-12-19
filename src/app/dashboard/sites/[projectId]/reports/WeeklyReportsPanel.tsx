@@ -104,13 +104,13 @@ export function WeeklyReportsPanel({ project }: { project: MasterProject }) {
       {message && <Alert tone="success">{message}</Alert>}
       {error && <Alert tone="error">{error}</Alert>}
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         <div className="mb-5 flex flex-wrap items-center justify-between gap-3">
-          <div className="flex items-center gap-2 font-bold text-gray-900">
+          <div className="flex items-center gap-2 font-bold text-slate-900">
             <BarChart3 size={20} className="text-orange-600" />
             Weekly Report Dashboard
           </div>
-          <div className="text-sm text-gray-500">สร้างจาก Daily Reports และ Tasks ตามช่วงวันที่</div>
+          <div className="text-sm text-slate-500">สร้างจาก Daily Reports และ Tasks ตามช่วงวันที่</div>
         </div>
 
         <div className="grid grid-cols-1 gap-4 md:grid-cols-4">
@@ -125,9 +125,9 @@ export function WeeklyReportsPanel({ project }: { project: MasterProject }) {
             <input type="date" value={weekStart} onChange={(event) => setWeekStart(event.target.value)} className="form-input" />
           </Field>
           <Field label="วันสิ้นสุดสัปดาห์">
-            <input type="date" value={weekEnd} readOnly className="form-input bg-gray-50 text-gray-500" />
+            <input type="date" value={weekEnd} readOnly className="form-input bg-slate-50 text-slate-500" />
           </Field>
-          <button onClick={loadPreview} disabled={loadingSummary} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-5 py-3 font-semibold text-gray-700 hover:bg-gray-50 disabled:cursor-wait disabled:opacity-70">
+          <button onClick={loadPreview} disabled={loadingSummary} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-5 py-3 font-semibold text-slate-700 hover:bg-slate-50 disabled:cursor-wait disabled:opacity-70">
             {loadingSummary ? <Loader2 size={18} className="animate-spin" /> : <RefreshCcw size={18} />}
             Preview
           </button>
@@ -139,8 +139,8 @@ export function WeeklyReportsPanel({ project }: { project: MasterProject }) {
       </section>
 
       {summary && (
-        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-          <div className="mb-4 flex items-center gap-2 font-bold text-gray-900">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+          <div className="mb-4 flex items-center gap-2 font-bold text-slate-900">
             <FileSpreadsheet size={20} className="text-orange-600" />
             Preview รายงานประจำสัปดาห์
           </div>
@@ -159,29 +159,29 @@ export function WeeklyReportsPanel({ project }: { project: MasterProject }) {
         </section>
       )}
 
-      <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
-        <div className="mb-4 font-bold text-gray-900">ประวัติรายงานประจำสัปดาห์</div>
-        <div className="overflow-x-auto rounded-xl border border-gray-200">
+      <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+        <div className="mb-4 font-bold text-slate-900">ประวัติรายงานประจำสัปดาห์</div>
+        <div className="overflow-x-auto rounded-xl border border-slate-200">
           <table className="w-full min-w-[640px] text-left text-sm">
-            <thead className="bg-gray-50 text-xs text-gray-500">
+            <thead className="bg-slate-50 text-xs text-slate-500">
               <tr>
                 <th className="px-4 py-3">ช่วงสัปดาห์</th>
                 <th className="px-4 py-3">เลขที่เอกสาร</th>
                 <th className="px-4 py-3 text-right">ไฟล์</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100">
+            <tbody className="divide-y divide-slate-100">
               {reports.map((report) => (
                 <tr key={String(report.report_id)}>
                   <td className="px-4 py-3">{formatDate(report.week_start)} - {formatDate(report.week_end)}</td>
-                  <td className="px-4 py-3 font-semibold text-gray-900">{report.document_no}</td>
+                  <td className="px-4 py-3 font-semibold text-slate-900">{report.document_no}</td>
                   <td className="px-4 py-3 text-right">
                     {report.pdf_url ? <a href={String(report.pdf_url)} target="_blank" rel="noreferrer" className="font-semibold text-orange-600 hover:underline">PDF</a> : "-"}
                   </td>
                 </tr>
               ))}
               {reports.length === 0 && !isLoading && (
-                <tr><td colSpan={3} className="px-4 py-10 text-center text-gray-500">ยังไม่มีรายงานประจำสัปดาห์</td></tr>
+                <tr><td colSpan={3} className="px-4 py-10 text-center text-slate-500">ยังไม่มีรายงานประจำสัปดาห์</td></tr>
               )}
               {isLoading && (
                 <tr><td colSpan={3}><DataSkeleton /></td></tr>
@@ -204,9 +204,9 @@ function Alert({ tone, children }: { tone: "success" | "error"; children: React.
 
 function Info({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 p-3">
-      <div className="text-xs font-semibold text-gray-500">{label}</div>
-      <div className="mt-1 text-sm font-semibold text-gray-900">{value}</div>
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-3">
+      <div className="text-xs font-semibold text-slate-500">{label}</div>
+      <div className="mt-1 text-sm font-semibold text-slate-900">{value}</div>
     </div>
   );
 }
@@ -214,7 +214,7 @@ function Info({ label, value }: { label: string; value: string }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
     </label>
   );
@@ -223,19 +223,19 @@ function Field({ label, children }: { label: string; children: React.ReactNode }
 function PreviewTable({ title, rows, columns }: { title: string; rows: Row[]; columns: string[] }) {
   return (
     <div className="mb-5">
-      <div className="mb-2 text-sm font-bold text-gray-900">{title}</div>
-      <div className="overflow-x-auto rounded-xl border border-gray-200">
+      <div className="mb-2 text-sm font-bold text-slate-900">{title}</div>
+      <div className="overflow-x-auto rounded-xl border border-slate-200">
         <table className="w-full min-w-[640px] text-left text-xs">
-          <thead className="bg-gray-50 text-gray-500">
+          <thead className="bg-slate-50 text-slate-500">
             <tr>{columns.map((column) => <th key={column} className="px-3 py-2">{column}</th>)}</tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {rows.map((row, index) => (
               <tr key={index}>
-                {columns.map((column) => <td key={column} className="px-3 py-2 align-top text-gray-700">{row[column] || "-"}</td>)}
+                {columns.map((column) => <td key={column} className="px-3 py-2 align-top text-slate-700">{row[column] || "-"}</td>)}
               </tr>
             ))}
-            {rows.length === 0 && <tr><td colSpan={columns.length} className="px-3 py-6 text-center text-gray-500">ไม่มีข้อมูลในช่วงนี้</td></tr>}
+            {rows.length === 0 && <tr><td colSpan={columns.length} className="px-3 py-6 text-center text-slate-500">ไม่มีข้อมูลในช่วงนี้</td></tr>}
           </tbody>
         </table>
       </div>

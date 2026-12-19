@@ -11,7 +11,7 @@ export default async function OverviewProgress({ rows, projectId }: { rows: Prom
   const tasks = (data.Tasks || []).filter((task) => belongs(task) && stringValue(task.task_type) !== "heading");
   const percent = tasks.length ? Math.round(tasks.reduce((sum, task) => sum + clampPercent(task.percent_done), 0) / tasks.length) : 0;
   return <div className="mt-4">
-    <div className="mb-2 flex items-center justify-between text-xs font-bold text-gray-500"><span>ความคืบหน้าจากแผนงาน</span><span>{percent}%</span></div>
-    <div className="h-2 overflow-hidden rounded-full bg-gray-100"><div className="h-full rounded-full bg-orange-600" style={{ width: `${Math.min(percent, 100)}%` }} /></div>
+    <div className="mb-2 flex items-center justify-between text-xs font-bold text-slate-500"><span>ความคืบหน้าจากแผนงาน</span><span>{percent}%</span></div>
+    <div className="h-2 overflow-hidden rounded-full bg-slate-100"><div className="h-full rounded-full bg-orange-600" style={{ width: `${Math.min(percent, 100)}%` }} /></div>
   </div>;
 }

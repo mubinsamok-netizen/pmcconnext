@@ -78,7 +78,7 @@ const sourceClass = {
   วัสดุ: "bg-lime-50 text-lime-700",
   Memo: "bg-amber-50 text-amber-700",
   บันทึก: "bg-slate-100 text-slate-700",
-  รายงาน: "bg-gray-100 text-gray-700",
+  รายงาน: "bg-slate-100 text-slate-700",
   เอกสาร: "bg-sky-50 text-sky-700",
   Lifecycle: "bg-teal-50 text-teal-700",
   ประกัน: "bg-fuchsia-50 text-fuchsia-700",
@@ -193,16 +193,16 @@ export default function SiteCalendarPanel({
   };
 
   return (
-    <section className={`overflow-hidden rounded-3xl border border-gray-200 bg-white shadow-sm ${className}`}>
-      <div className="border-b border-gray-100 bg-gradient-to-r from-white via-white to-emerald-50/70 p-4 lg:p-5">
+    <section className={`overflow-hidden rounded-3xl border border-slate-200 bg-white shadow-sm ${className}`}>
+      <div className="border-b border-slate-100 bg-gradient-to-r from-white via-white to-emerald-50/70 p-4 lg:p-5">
         <div className="flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
           <div className="flex items-start gap-3">
             <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-2xl bg-emerald-50 text-emerald-700 ring-1 ring-emerald-100">
               <CalendarDays size={22} />
             </span>
             <div>
-              <h3 className="text-xl font-extrabold text-gray-950">ปฏิทินภาพรวมไซต์</h3>
-              <p className="mt-1 text-sm font-semibold text-gray-500">งาน, เอกสาร, การอนุมัติ และกำหนดติดตามจากข้อมูลในระบบ</p>
+              <h3 className="text-xl font-extrabold text-slate-950">ปฏิทินภาพรวมไซต์</h3>
+              <p className="mt-1 text-sm font-semibold text-slate-500">งาน, เอกสาร, การอนุมัติ และกำหนดติดตามจากข้อมูลในระบบ</p>
             </div>
           </div>
 
@@ -210,7 +210,7 @@ export default function SiteCalendarPanel({
             <button
               type="button"
               onClick={() => move(-1)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 text-gray-600 transition hover:bg-gray-50"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50"
               aria-label="ก่อนหน้า"
             >
               <ChevronLeft size={18} />
@@ -218,26 +218,26 @@ export default function SiteCalendarPanel({
             <button
               type="button"
               onClick={() => setCursorDay(initialDate)}
-              className="h-9 rounded-xl border border-gray-200 px-3 text-sm font-extrabold text-gray-700 transition hover:bg-gray-50"
+              className="h-9 rounded-xl border border-slate-200 px-3 text-sm font-extrabold text-slate-700 transition hover:bg-slate-50"
             >
               วันนี้
             </button>
             <button
               type="button"
               onClick={() => move(1)}
-              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-gray-200 text-gray-600 transition hover:bg-gray-50"
+              className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 text-slate-600 transition hover:bg-slate-50"
               aria-label="ถัดไป"
             >
               <ChevronRight size={18} />
             </button>
-            <div className="ml-0 rounded-2xl bg-gray-100 p-1 lg:ml-2">
+            <div className="ml-0 rounded-2xl bg-slate-100 p-1 lg:ml-2">
               {modeLabels.map((item) => (
                 <button
                   key={item.value}
                   type="button"
                   onClick={() => setMode(item.value)}
                   className={`h-8 rounded-xl px-3 text-sm font-extrabold transition ${
-                    mode === item.value ? "bg-white text-emerald-700 shadow-sm" : "text-gray-500 hover:text-gray-800"
+                    mode === item.value ? "bg-white text-emerald-700 shadow-sm" : "text-slate-500 hover:text-slate-800"
                   }`}
                 >
                   {item.label}
@@ -258,10 +258,10 @@ export default function SiteCalendarPanel({
         <div className="min-w-0 p-4 lg:p-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
-              <p className="text-xs font-extrabold uppercase tracking-wide text-gray-400">{projectId}</p>
-              <h4 className="mt-1 text-2xl font-extrabold tracking-tight text-gray-950">{formatMonth(selectedDate)}</h4>
+              <p className="text-xs font-extrabold uppercase tracking-wide text-slate-400">{projectId}</p>
+              <h4 className="mt-1 text-2xl font-extrabold tracking-tight text-slate-950">{formatMonth(selectedDate)}</h4>
             </div>
-            <div className="hidden items-center gap-2 text-xs font-bold text-gray-500 md:flex">
+            <div className="hidden items-center gap-2 text-xs font-bold text-slate-500 md:flex">
               <LegendDot tone="blue" label="แผนงาน" />
               <LegendDot tone="orange" label="รออนุมัติ" />
               <LegendDot tone="red" label="เลยกำหนด" />
@@ -291,28 +291,28 @@ export default function SiteCalendarPanel({
           )}
         </div>
 
-        <aside className="border-t border-gray-100 bg-gray-50 p-4 xl:border-l xl:border-t-0 lg:p-5">
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+        <aside className="border-t border-slate-100 bg-slate-50 p-4 xl:border-l xl:border-t-0 lg:p-5">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="flex items-start justify-between gap-3">
               <div>
                 <p className="text-xs font-extrabold uppercase tracking-wide text-emerald-600">Selected Day</p>
-                <h4 className="mt-1 text-lg font-extrabold text-gray-950">{formatShortDate(selectedDate)}</h4>
+                <h4 className="mt-1 text-lg font-extrabold text-slate-950">{formatShortDate(selectedDate)}</h4>
               </div>
-              <span className="rounded-full bg-gray-100 px-3 py-1 text-xs font-extrabold text-gray-600">{selectedEvents.length} รายการ</span>
+              <span className="rounded-full bg-slate-100 px-3 py-1 text-xs font-extrabold text-slate-600">{selectedEvents.length} รายการ</span>
             </div>
             <div className="mt-4 space-y-2">
               {selectedEvents.length > 0 ? (
                 selectedEvents.map((event) => <EventLink key={event.id} event={event} />)
               ) : (
-                <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-4 text-sm font-semibold text-gray-500">
+                <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-4 text-sm font-semibold text-slate-500">
                   ไม่มีรายการในวันนี้
                 </div>
               )}
             </div>
           </div>
 
-          <div className="mt-4 rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
-            <div className="flex items-center gap-2 text-sm font-extrabold text-gray-950">
+          <div className="mt-4 rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
+            <div className="flex items-center gap-2 text-sm font-extrabold text-slate-950">
               <CheckCircle2 size={18} className="text-emerald-600" />
               รายการถัดไป
             </div>
@@ -324,7 +324,7 @@ export default function SiteCalendarPanel({
                   <EventLink key={`upcoming-${event.id}`} event={event} compact />
                 ))}
               {summary.upcoming === 0 ? (
-                <div className="rounded-xl bg-gray-50 p-3 text-xs font-semibold text-gray-500">ยังไม่มีรายการถัดไปจากข้อมูลในระบบ</div>
+                <div className="rounded-xl bg-slate-50 p-3 text-xs font-semibold text-slate-500">ยังไม่มีรายการถัดไปจากข้อมูลในระบบ</div>
               ) : null}
             </div>
           </div>
@@ -345,7 +345,7 @@ function CalendarStat({
   value: string;
   tone?: "gray" | "orange" | "green";
 }) {
-  const toneClass = tone === "orange" ? "bg-orange-50 text-orange-800" : tone === "green" ? "bg-emerald-50 text-emerald-800" : "bg-gray-50 text-gray-800";
+  const toneClass = tone === "orange" ? "bg-orange-50 text-orange-800" : tone === "green" ? "bg-emerald-50 text-emerald-800" : "bg-slate-50 text-slate-800";
   return (
     <div className={`flex items-center gap-3 rounded-2xl px-3 py-2 ${toneClass}`}>
       <Icon size={17} className="shrink-0 opacity-70" />
@@ -373,10 +373,10 @@ function MonthGrid({
   onSelect: (day: string) => void;
 }) {
   return (
-    <div className="overflow-hidden rounded-2xl border border-gray-200">
-      <div className="grid grid-cols-7 border-b border-gray-200 bg-gray-50">
+    <div className="overflow-hidden rounded-2xl border border-slate-200">
+      <div className="grid grid-cols-7 border-b border-slate-200 bg-slate-50">
         {dayLabels.map((day) => (
-          <div key={day} className="px-2 py-2 text-center text-xs font-extrabold text-gray-500">
+          <div key={day} className="px-2 py-2 text-center text-xs font-extrabold text-slate-500">
             {day}
           </div>
         ))}
@@ -393,8 +393,8 @@ function MonthGrid({
               key={dayKey}
               type="button"
               onClick={() => onSelect(dayKey)}
-              className={`min-h-[112px] border-b border-r border-gray-100 p-2 text-left transition last:border-r-0 hover:bg-emerald-50/40 ${
-                muted ? "bg-slate-50/70 text-gray-300" : "bg-white text-gray-700"
+              className={`min-h-[112px] border-b border-r border-slate-100 p-2 text-left transition last:border-r-0 hover:bg-emerald-50/40 ${
+                muted ? "bg-slate-50/70 text-slate-300" : "bg-white text-slate-700"
               } ${isSelected ? "ring-2 ring-inset ring-emerald-400" : ""}`}
             >
               <span className={`inline-flex h-7 min-w-7 items-center justify-center rounded-full px-2 text-xs font-extrabold ${isToday ? "bg-red-500 text-white" : ""}`}>
@@ -407,7 +407,7 @@ function MonthGrid({
                   </span>
                 ))}
                 {list.length > 3 ? (
-                  <span className="block rounded-md bg-gray-100 px-2 py-1 text-xs font-extrabold text-gray-500">+{list.length - 3} เพิ่มเติม</span>
+                  <span className="block rounded-md bg-slate-100 px-2 py-1 text-xs font-extrabold text-slate-500">+{list.length - 3} เพิ่มเติม</span>
                 ) : null}
               </div>
             </button>
@@ -442,18 +442,18 @@ function WeekGrid({
             type="button"
             onClick={() => onSelect(dayKey)}
             className={`min-h-[220px] rounded-2xl border p-3 text-left transition hover:border-emerald-200 hover:bg-emerald-50/30 ${
-              dayKey === selectedKey ? "border-emerald-300 bg-emerald-50/50" : "border-gray-200 bg-white"
+              dayKey === selectedKey ? "border-emerald-300 bg-emerald-50/50" : "border-slate-200 bg-white"
             }`}
           >
             <div className="flex items-center justify-between gap-2">
-              <span className="text-xs font-extrabold text-gray-400">{dayLabels[day.getDay()]}</span>
-              <span className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-sm font-extrabold ${dayKey === todayKey ? "bg-red-500 text-white" : "bg-gray-100 text-gray-700"}`}>
+              <span className="text-xs font-extrabold text-slate-400">{dayLabels[day.getDay()]}</span>
+              <span className={`inline-flex h-8 min-w-8 items-center justify-center rounded-full px-2 text-sm font-extrabold ${dayKey === todayKey ? "bg-red-500 text-white" : "bg-slate-100 text-slate-700"}`}>
                 {day.getDate()}
               </span>
             </div>
             <div className="mt-3 space-y-2">
               {list.length > 0 ? list.map((event) => <EventChip key={event.id} event={event} />) : (
-                <p className="rounded-xl border border-dashed border-gray-200 p-3 text-xs font-semibold text-gray-400">ว่าง</p>
+                <p className="rounded-xl border border-dashed border-slate-200 p-3 text-xs font-semibold text-slate-400">ว่าง</p>
               )}
             </div>
           </button>
@@ -465,17 +465,17 @@ function WeekGrid({
 
 function DayAgenda({ date, events, emptyText }: { date: Date; events: SiteCalendarEvent[]; emptyText: string }) {
   return (
-    <div className="rounded-2xl border border-gray-200 bg-gray-50 p-4">
+    <div className="rounded-2xl border border-slate-200 bg-slate-50 p-4">
       <div className="mb-4 flex items-center justify-between gap-3">
         <div>
-          <p className="text-xs font-extrabold uppercase tracking-wide text-gray-400">Day View</p>
-          <h4 className="mt-1 text-xl font-extrabold text-gray-950">{formatShortDate(date)}</h4>
+          <p className="text-xs font-extrabold uppercase tracking-wide text-slate-400">Day View</p>
+          <h4 className="mt-1 text-xl font-extrabold text-slate-950">{formatShortDate(date)}</h4>
         </div>
-        <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-gray-600 shadow-sm">{events.length} รายการ</span>
+        <span className="rounded-full bg-white px-3 py-1 text-xs font-extrabold text-slate-600 shadow-sm">{events.length} รายการ</span>
       </div>
       <div className="grid gap-2 md:grid-cols-2">
         {events.length > 0 ? events.map((event) => <EventLink key={event.id} event={event} />) : (
-          <div className="rounded-2xl border border-dashed border-gray-200 bg-white p-5 text-sm font-semibold text-gray-500">{emptyText}</div>
+          <div className="rounded-2xl border border-dashed border-slate-200 bg-white p-5 text-sm font-semibold text-slate-500">{emptyText}</div>
         )}
       </div>
     </div>
@@ -501,12 +501,12 @@ function EventLink({ event, compact = false }: { event: SiteCalendarEvent; compa
       <span className="min-w-0 flex-1">
         <span className="flex flex-wrap items-center gap-1.5">
           <span className={`rounded-full px-2 py-0.5 text-xs font-extrabold ${sourceClass[event.source]}`}>{event.source}</span>
-          {event.time ? <span className="text-xs font-bold text-gray-400">{event.time}</span> : null}
+          {event.time ? <span className="text-xs font-bold text-slate-400">{event.time}</span> : null}
         </span>
-        <span className={`mt-1 block font-extrabold text-gray-950 ${compact ? "truncate text-sm" : "text-sm leading-snug"}`}>{event.title}</span>
-        <span className="mt-0.5 block truncate text-xs font-semibold text-gray-500">{event.detail}</span>
+        <span className={`mt-1 block font-extrabold text-slate-950 ${compact ? "truncate text-sm" : "text-sm leading-snug"}`}>{event.title}</span>
+        <span className="mt-0.5 block truncate text-xs font-semibold text-slate-500">{event.detail}</span>
       </span>
-      <ExternalLink size={14} className="mt-1 shrink-0 text-gray-300 transition group-hover:text-emerald-600" />
+      <ExternalLink size={14} className="mt-1 shrink-0 text-slate-300 transition group-hover:text-emerald-600" />
     </Link>
   );
 }

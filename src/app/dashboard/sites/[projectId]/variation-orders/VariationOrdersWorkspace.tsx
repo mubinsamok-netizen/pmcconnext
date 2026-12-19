@@ -3,7 +3,6 @@
 import DataSkeleton from "@/components/DataSkeleton";
 import { fetchWithAttachmentLimit } from "@/lib/attachmentUpload";
 import { useEffect, useMemo, useState } from "react";
-import type { ReactNode } from "react";
 import Image from "next/image";
 import {
   Banknote,
@@ -32,7 +31,6 @@ import { fetcher } from "@/lib/fetcher";
 import { hasPermission } from "@/lib/permissions";
 import {
   VO_STATUS_LABELS,
-  VO_STATUS_STYLES,
   VO_TYPE_LABELS,
   asVoItemChangeType,
   asVoItemRowType,
@@ -50,6 +48,7 @@ import {
   type VoRecord,
 } from "@/lib/variationOrders";
 import { parseVoSpreadsheetRows, type VoSpreadsheetParseResult } from "@/lib/variationOrderSpreadsheet";
+import { Metric, VoStatusSteps, StatusBadge, Field, Alert, EmptyText, InfoRow, HistoryTable } from "./VariationOrdersUi";
 
 type Project = {
   project_id: string;
@@ -559,7 +558,7 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
     <div className="space-y-5 pb-16 md:pb-0">
       {permissions.create && activeTab !== "create" ? <button type="button" onClick={() => setActiveTab("create")} className="fixed inset-x-4 bottom-20 z-30 rounded-xl bg-orange-600 px-4 py-3 text-sm font-bold text-white shadow-lg md:hidden">สร้างงานเพิ่ม–ลด</button> : null}
       {activeTab !== "create" ? (
-        <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+        <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
           <div className="pmc-stat-scroll grid gap-3 md:grid-cols-2 xl:grid-cols-5">
             <Metric label="ยอดเงินงานเพิ่มรวม" value={`${formatMoney(stats.addAmount)} บาท`} tone="green" />
             <Metric label="ยอดเงินงานลดรวม" value={`${formatMoney(stats.deductAmount)} บาท`} tone="red" />
@@ -579,7 +578,7 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
               key={tab.key}
               type="button"
               onClick={() => setActiveTab(tab.key)}
-              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${active ? "bg-orange-600 text-white shadow-sm" : "border border-gray-200 bg-white text-gray-600 hover:bg-gray-50"}`}
+              className={`inline-flex items-center gap-2 rounded-xl px-4 py-2 text-sm font-bold transition ${active ? "bg-orange-600 text-white shadow-sm" : "border border-slate-200 bg-white text-slate-600 hover:bg-slate-50"}`}
             >
               <Icon size={16} />
               {tab.label}
@@ -613,17 +612,17 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
             />
           )}
           {activeTab === "plan" && (planTasksLoading ? (
-            <div role="status" aria-label="กำลังเตรียมตัวเลือกแผนงาน" className="space-y-4 rounded-2xl border border-gray-200 bg-white p-5">
+            <div role="status" aria-label="กำลังเตรียมตัวเลือกแผนงาน" className="space-y-4 rounded-2xl border border-slate-200 bg-white p-5">
               <div aria-hidden="true" className="space-y-4 motion-safe:animate-pulse">
-                <div className="h-4 w-36 rounded bg-gray-200" />
+                <div className="h-4 w-36 rounded bg-slate-200" />
                 <div className="grid gap-4 sm:grid-cols-2">
-                  <div className="h-10 rounded bg-gray-100" />
-                  <div className="h-10 rounded bg-gray-100" />
+                  <div className="h-10 rounded bg-slate-100" />
+                  <div className="h-10 rounded bg-slate-100" />
                 </div>
               </div>
             </div>
           ) : planTasksError ? (
-            <div className="rounded-2xl border border-gray-200 bg-white p-5">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5">
               <button type="button" onClick={() => reloadPlanTasks()} className="font-semibold text-red-700">
                 โหลดตัวเลือกงานไม่สำเร็จ ลองอีกครั้ง
               </button>
@@ -670,9 +669,9 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
             onCreateRevision={createRevisionFromApprovedItems}
             onEdit={editVo}
           />
-          <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <div className="text-sm font-extrabold text-gray-900">หลักการใช้งาน</div>
-            <div className="mt-3 space-y-2 text-sm leading-6 text-gray-600">
+          <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <div className="text-sm font-extrabold text-slate-900">หลักการใช้งาน</div>
+            <div className="mt-3 space-y-2 text-sm leading-6 text-slate-600">
               {isClient ? (
                 <>
                   <p>1. ตรวจตารางงานและยอดรวมของแต่ละรายการก่อนตัดสินใจ</p>
@@ -731,16 +730,16 @@ export default function VariationOrdersWorkspace({ project, userRole }: { projec
       {printDialogOpen && (
         <div className="variation-orders-print-dialog fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4">
           <div className="mx-auto max-w-6xl rounded-2xl bg-white shadow-2xl">
-            <div className="variation-orders-print-controls flex items-center justify-between border-b border-gray-100 p-5">
+            <div className="variation-orders-print-controls flex items-center justify-between border-b border-slate-100 p-5">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Print Preview</h3>
-                <p className="text-sm text-gray-500">ตัวอย่างเอกสารทะเบียนงานเพิ่ม-ลดก่อนพิมพ์</p>
+                <h3 className="text-xl font-bold text-slate-900">Print Preview</h3>
+                <p className="text-sm text-slate-500">ตัวอย่างเอกสารทะเบียนงานเพิ่ม-ลดก่อนพิมพ์</p>
               </div>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setPrintDialogOpen(false)}
-                  className="rounded-xl border border-gray-200 px-4 py-2 font-semibold text-gray-700 transition hover:bg-gray-50"
+                  className="rounded-xl border border-slate-200 px-4 py-2 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   ปิด
                 </button>
@@ -780,23 +779,23 @@ function PipelineSection({
   canPrintAll: boolean;
 }) {
   return (
-    <section className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
-      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-gray-100 px-5 py-4">
+    <section className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
+      <div className="flex flex-wrap items-center justify-between gap-4 border-b border-slate-100 px-5 py-4">
         <div>
-          <h3 className="text-lg font-extrabold text-gray-900">รายการงานเพิ่ม-ลด</h3>
-          <p className="text-sm text-gray-500">ติดตามสถานะตั้งแต่ร่าง อนุมัติ วางบิล จนถึงรับชำระ</p>
+          <h3 className="text-lg font-extrabold text-slate-900">รายการงานเพิ่ม-ลด</h3>
+          <p className="text-sm text-slate-500">ติดตามสถานะตั้งแต่ร่าง อนุมัติ วางบิล จนถึงรับชำระ</p>
         </div>
         <button
           type="button"
           onClick={onPrintAll}
           disabled={!canPrintAll || printing}
-          className="inline-flex h-10 items-center gap-2 rounded-md border border-gray-200 bg-white px-4 text-sm font-bold text-gray-700 hover:bg-gray-50 disabled:cursor-not-allowed disabled:opacity-60"
+          className="inline-flex h-10 items-center gap-2 rounded-md border border-slate-200 bg-white px-4 text-sm font-bold text-slate-700 hover:bg-slate-50 disabled:cursor-not-allowed disabled:opacity-60"
         >
           {printing ? <Loader2 size={17} className="animate-spin" /> : <Printer size={17} />}
           Print ทั้งหมด
         </button>
       </div>
-      <ul className="divide-y divide-gray-100 md:hidden">
+      <ul className="divide-y divide-slate-100 md:hidden">
         {vos.map((vo) => {
           const status = asVoStatus(String(vo.status || ""));
           const type = asVoType(String(vo.vo_type || ""));
@@ -804,23 +803,23 @@ function PipelineSection({
             <li key={vo.vo_id}>
               <button type="button" onClick={() => onSelect(vo.vo_id)} className={`block w-full px-4 py-3 text-left ${selectedVoId === vo.vo_id ? "bg-orange-50/60" : ""}`}>
                 <div className="flex items-center gap-2">
-                  <span className="text-xs text-gray-500">{VO_TYPE_LABELS[type]}</span>
+                  <span className="text-xs text-slate-500">{VO_TYPE_LABELS[type]}</span>
                   <StatusBadge status={status} />
-                  <span className="ml-auto text-sm font-bold text-gray-900">{formatMoney(vo.grand_total)} ฿</span>
+                  <span className="ml-auto text-sm font-bold text-slate-900">{formatMoney(vo.grand_total)} ฿</span>
                 </div>
-                <div className="mt-1 font-bold text-gray-900">{vo.title}</div>
-                <div className="text-xs text-gray-500">{vo.vo_id} · {formatThaiDate(String(vo.created_at || "").slice(0, 10))}</div>
+                <div className="mt-1 font-bold text-slate-900">{vo.title}</div>
+                <div className="text-xs text-slate-500">{vo.vo_id} · {formatThaiDate(String(vo.created_at || "").slice(0, 10))}</div>
                 <VoStatusSteps status={status} showLabels />
               </button>
             </li>
           );
         })}
-        {vos.length === 0 && !isLoading && <li className="px-4 py-10 text-center text-gray-500">ยังไม่มีรายการงานเพิ่ม-ลด</li>}
+        {vos.length === 0 && !isLoading && <li className="px-4 py-10 text-center text-slate-500">ยังไม่มีรายการงานเพิ่ม-ลด</li>}
         {isLoading && <li><DataSkeleton /></li>}
       </ul>
       <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[900px] text-left text-sm">
-          <thead className="bg-gray-50 text-xs font-bold text-gray-500">
+          <thead className="bg-slate-50 text-xs font-bold text-slate-500">
             <tr>
               <th className="px-4 py-3">VO No.</th>
               <th className="px-4 py-3">ประเภท</th>
@@ -833,18 +832,18 @@ function PipelineSection({
               <th className="w-16 px-4 py-3 text-center">ดู</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {vos.map((vo) => {
               const status = asVoStatus(String(vo.status || ""));
               const type = asVoType(String(vo.vo_type || ""));
               const selected = selectedVoId === vo.vo_id;
               return (
                 <tr key={vo.vo_id} onClick={() => onSelect(vo.vo_id)} className={`cursor-pointer transition hover:bg-orange-50/40 ${selected ? "bg-orange-50/60" : ""}`}>
-                  <td className="px-4 py-3 font-extrabold text-gray-900">{vo.vo_id}</td>
+                  <td className="px-4 py-3 font-extrabold text-slate-900">{vo.vo_id}</td>
                   <td className="px-4 py-3">{VO_TYPE_LABELS[type]}</td>
                   <td className="px-4 py-3">
-                    <div className="font-bold text-gray-900">{vo.title}</div>
-                    <div className="text-xs text-gray-500">{vo.client_name || "-"}</div>
+                    <div className="font-bold text-slate-900">{vo.title}</div>
+                    <div className="text-xs text-slate-500">{vo.client_name || "-"}</div>
                   </td>
                   <td className="px-4 py-3 text-right font-bold">{formatMoney(vo.grand_total)}</td>
                   <td className="px-4 py-3"><StatusBadge status={status} /><VoStatusSteps status={status} /></td>
@@ -852,7 +851,7 @@ function PipelineSection({
                   <td className="px-4 py-3">{vo.task_plan_status === "planned" ? "เพิ่มเข้าแผนแล้ว" : status === "approved" ? "รอเพิ่มเข้าแผน" : "-"}</td>
                   <td className="px-4 py-3">{formatThaiDate(String(vo.created_at || "").slice(0, 10))}</td>
                   <td className="px-4 py-3 text-center">
-                    <button type="button" title="เปิดรายละเอียด" aria-label={`เปิดรายละเอียด ${vo.vo_id}`} onClick={(event) => { event.stopPropagation(); onSelect(vo.vo_id); }} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-gray-400 hover:bg-orange-50 hover:text-orange-700">
+                    <button type="button" title="เปิดรายละเอียด" aria-label={`เปิดรายละเอียด ${vo.vo_id}`} onClick={(event) => { event.stopPropagation(); onSelect(vo.vo_id); }} className="inline-flex h-8 w-8 items-center justify-center rounded-md text-slate-400 hover:bg-orange-50 hover:text-orange-700">
                       <Eye size={16} />
                     </button>
                   </td>
@@ -860,7 +859,7 @@ function PipelineSection({
               );
             })}
             {vos.length === 0 && !isLoading && (
-              <tr><td colSpan={9} className="px-4 py-10 text-center text-gray-500">ยังไม่มีรายการงานเพิ่ม-ลด</td></tr>
+              <tr><td colSpan={9} className="px-4 py-10 text-center text-slate-500">ยังไม่มีรายการงานเพิ่ม-ลด</td></tr>
             )}
             {isLoading && (
               <tr><td colSpan={9}><DataSkeleton /></td></tr>
@@ -1052,15 +1051,15 @@ function CreateSection({
   return (
     <section className={workspaceExpanded
       ? "fixed inset-0 z-[70] flex min-w-0 flex-col overflow-hidden border-t-4 border-t-orange-600 bg-white shadow-2xl"
-      : "min-w-0 overflow-hidden rounded-md border border-gray-200 border-t-4 border-t-orange-600 bg-white shadow-sm"}>
-      <div className="flex flex-col gap-3 border-b border-gray-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
+      : "min-w-0 overflow-hidden rounded-md border border-slate-200 border-t-4 border-t-orange-600 bg-white shadow-sm"}>
+      <div className="flex flex-col gap-3 border-b border-slate-200 bg-white px-4 py-3 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex min-w-0 items-center gap-3">
             <div className="flex h-9 w-9 shrink-0 items-center justify-center rounded-md bg-orange-600 text-white">
               <FileSpreadsheet size={18} />
             </div>
             <div className="min-w-0">
-              <h3 className="truncate text-base font-extrabold text-gray-950">{editingVoId ? `แก้ไข ${editingVoId}` : "ใบงานเพิ่ม-ลดฉบับใหม่"}</h3>
-              <p className="text-xs font-semibold text-gray-500">{groupCount} หมวดงาน · {detailCount} รายการย่อย</p>
+              <h3 className="truncate text-base font-extrabold text-slate-950">{editingVoId ? `แก้ไข ${editingVoId}` : "ใบงานเพิ่ม-ลดฉบับใหม่"}</h3>
+              <p className="text-xs font-semibold text-slate-500">{groupCount} หมวดงาน · {detailCount} รายการย่อย</p>
             </div>
           </div>
           <div className="flex items-center gap-2">
@@ -1069,13 +1068,13 @@ function CreateSection({
               onClick={() => setWorkspaceExpanded((current) => !current)}
               title={workspaceExpanded ? "ย่อหน้าจอ" : "ขยายพื้นที่ทำงาน"}
               aria-label={workspaceExpanded ? "ย่อพื้นที่ทำงานตาราง" : "ขยายพื้นที่ทำงานตาราง"}
-              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-gray-200 bg-white px-3 text-xs font-bold text-gray-700 hover:bg-gray-100"
+              className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-100"
             >
               {workspaceExpanded ? <Minimize2 size={16} /> : <Maximize2 size={16} />}
               <span className="hidden sm:inline">{workspaceExpanded ? "ย่อหน้าจอ" : "ขยายตาราง"}</span>
             </button>
             {editingVoId && onCancelEdit ? (
-              <button type="button" onClick={onCancelEdit} className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-gray-200 bg-white px-3 text-xs font-bold text-gray-700 hover:bg-gray-100">
+              <button type="button" onClick={onCancelEdit} className="inline-flex h-9 items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-3 text-xs font-bold text-slate-700 hover:bg-slate-100">
                 <XCircle size={16} />
                 ยกเลิกแก้ไข
               </button>
@@ -1126,28 +1125,28 @@ function CreateSection({
         </div>
         <div className="order-2 xl:order-none">
           <Field label="สถานะ">
-            <div className="grid h-10 grid-cols-2 overflow-hidden rounded-md border border-gray-200 bg-gray-100 p-0.5">
-              <button type="button" onClick={() => setForm({ ...form, status: "pending_approval" })} className={`rounded px-2 text-xs font-extrabold ${form.status === "pending_approval" ? "bg-white text-orange-700 shadow-sm" : "text-gray-500 hover:text-gray-800"}`}>รอยืนยัน</button>
-              <button type="button" onClick={() => setForm({ ...form, status: "draft" })} className={`rounded px-2 text-xs font-extrabold ${form.status === "draft" ? "bg-white text-gray-900 shadow-sm" : "text-gray-500 hover:text-gray-800"}`}>ฉบับร่าง</button>
+            <div className="grid h-10 grid-cols-2 overflow-hidden rounded-md border border-slate-200 bg-slate-100 p-0.5">
+              <button type="button" onClick={() => setForm({ ...form, status: "pending_approval" })} className={`rounded px-2 text-xs font-extrabold ${form.status === "pending_approval" ? "bg-white text-orange-700 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>รอยืนยัน</button>
+              <button type="button" onClick={() => setForm({ ...form, status: "draft" })} className={`rounded px-2 text-xs font-extrabold ${form.status === "draft" ? "bg-white text-slate-900 shadow-sm" : "text-slate-500 hover:text-slate-800"}`}>ฉบับร่าง</button>
             </div>
           </Field>
         </div>
       </div>
-      <div className={`border-t border-gray-200 ${workspaceExpanded ? "flex min-h-0 flex-1 flex-col" : ""}`}>
+      <div className={`border-t border-slate-200 ${workspaceExpanded ? "flex min-h-0 flex-1 flex-col" : ""}`}>
         <div className="flex flex-wrap items-center justify-between gap-3 bg-slate-50 px-4 py-2.5">
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => addItemRow("group")} className="inline-flex h-9 items-center gap-2 rounded-md bg-gray-900 px-3 text-xs font-extrabold text-white hover:bg-black">
+            <button type="button" onClick={() => addItemRow("group")} className="inline-flex h-9 items-center gap-2 rounded-md bg-slate-900 px-3 text-xs font-extrabold text-white hover:bg-black">
               <Plus size={15} /> รายการหลัก
             </button>
-            <button type="button" onClick={() => addItemRow("detail")} className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-300 bg-white px-3 text-xs font-extrabold text-gray-700 hover:bg-gray-50">
+            <button type="button" onClick={() => addItemRow("detail")} className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-xs font-extrabold text-slate-700 hover:bg-slate-50">
               <Plus size={15} /> รายละเอียดย่อย
             </button>
-            <button type="button" onClick={() => addItemRow("note")} className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-300 bg-white px-3 text-xs font-extrabold text-gray-700 hover:bg-gray-50">
+            <button type="button" onClick={() => addItemRow("note")} className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-xs font-extrabold text-slate-700 hover:bg-slate-50">
               <Plus size={15} /> หมายเหตุ
             </button>
           </div>
           <div className="flex flex-wrap items-center gap-2">
-            <button type="button" onClick={() => setPasteOpen((current) => !current)} className="inline-flex h-9 items-center gap-2 rounded-md border border-gray-300 bg-white px-3 text-xs font-extrabold text-gray-700 hover:bg-gray-50">
+            <button type="button" onClick={() => setPasteOpen((current) => !current)} className="inline-flex h-9 items-center gap-2 rounded-md border border-slate-300 bg-white px-3 text-xs font-extrabold text-slate-700 hover:bg-slate-50">
               <ClipboardPaste size={15} /> วาง Excel
             </button>
             <label className={`inline-flex h-9 cursor-pointer items-center gap-2 rounded-md border border-blue-200 bg-blue-50 px-3 text-xs font-extrabold text-blue-800 hover:bg-blue-100 ${importingSpreadsheet ? "pointer-events-none opacity-60" : ""}`}>
@@ -1169,19 +1168,19 @@ function CreateSection({
           </div>
         </div>
         {pasteOpen ? (
-          <div className="mt-3 grid gap-3 rounded-lg border border-gray-200 bg-gray-50 p-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
+          <div className="mt-3 grid gap-3 rounded-lg border border-slate-200 bg-slate-50 p-3 lg:grid-cols-[minmax(0,1fr)_auto] lg:items-end">
             <label className="block min-w-0">
-              <span className="text-xs font-extrabold text-gray-700">ข้อมูลจาก Excel</span>
+              <span className="text-xs font-extrabold text-slate-700">ข้อมูลจาก Excel</span>
               <textarea
                 value={pasteText}
                 onChange={(event) => setPasteText(event.target.value)}
                 rows={4}
-                className="mt-1 w-full resize-y rounded-md border border-gray-200 bg-white px-3 py-2 font-mono text-xs outline-none focus:ring-2 focus:ring-blue-100"
+                className="mt-1 w-full resize-y rounded-md border border-slate-200 bg-white px-3 py-2 font-mono text-xs outline-none focus:ring-2 focus:ring-blue-100"
                 placeholder="วางตารางที่คัดลอกจาก Excel"
               />
             </label>
             <div className="flex gap-2">
-              <button type="button" onClick={() => { setPasteOpen(false); setPasteText(""); }} className="inline-flex min-h-10 items-center justify-center rounded-md border border-gray-200 bg-white px-4 text-xs font-extrabold text-gray-700 hover:bg-gray-100">ยกเลิก</button>
+              <button type="button" onClick={() => { setPasteOpen(false); setPasteText(""); }} className="inline-flex min-h-10 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-xs font-extrabold text-slate-700 hover:bg-slate-100">ยกเลิก</button>
               <button type="button" onClick={previewPastedRows} disabled={!pasteText.trim()} className="inline-flex min-h-10 items-center justify-center rounded-md bg-blue-700 px-4 text-xs font-extrabold text-white hover:bg-blue-800 disabled:opacity-40">ตรวจข้อมูล</button>
             </div>
           </div>
@@ -1195,11 +1194,11 @@ function CreateSection({
           <div className={`mt-3 rounded-lg border p-4 ${importPreview.errors.length > 0 ? "border-red-200 bg-red-50" : "border-emerald-200 bg-emerald-50"}`}>
             <div className="flex flex-col gap-3 lg:flex-row lg:items-start lg:justify-between">
               <div className="min-w-0">
-                <div className="flex items-center gap-2 text-sm font-extrabold text-gray-900">
+                <div className="flex items-center gap-2 text-sm font-extrabold text-slate-900">
                   <FileSpreadsheet size={17} />
                   <span className="truncate">{importSourceName}</span>
                 </div>
-                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-gray-700">
+                <div className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-xs font-bold text-slate-700">
                   <span>รายการหลัก {importPreview.counts.group}</span>
                   <span>รายการย่อย {importPreview.counts.detail}</span>
                   <span>หมายเหตุ {importPreview.counts.note}</span>
@@ -1217,7 +1216,7 @@ function CreateSection({
                 ) : null}
               </div>
               <div className="flex shrink-0 flex-wrap gap-2">
-                <button type="button" onClick={() => { setImportPreview(null); setImportSourceName(""); }} className="inline-flex min-h-10 items-center justify-center rounded-md border border-gray-200 bg-white px-4 text-xs font-extrabold text-gray-700 hover:bg-gray-100">ยกเลิก</button>
+                <button type="button" onClick={() => { setImportPreview(null); setImportSourceName(""); }} className="inline-flex min-h-10 items-center justify-center rounded-md border border-slate-200 bg-white px-4 text-xs font-extrabold text-slate-700 hover:bg-slate-100">ยกเลิก</button>
                 <button type="button" onClick={() => applyImportedItems("append")} disabled={importPreview.errors.length > 0 || importPreview.items.length === 0} className="inline-flex min-h-10 items-center justify-center rounded-md border border-blue-200 bg-white px-4 text-xs font-extrabold text-blue-800 hover:bg-blue-50 disabled:opacity-40">เพิ่มต่อท้าย</button>
                 <button type="button" onClick={() => applyImportedItems("replace")} disabled={importPreview.errors.length > 0 || importPreview.items.length === 0} className="inline-flex min-h-10 items-center justify-center gap-2 rounded-md bg-emerald-700 px-4 text-xs font-extrabold text-white hover:bg-emerald-800 disabled:opacity-40">
                   <CheckCircle2 size={15} /> ใช้รายการนี้
@@ -1227,8 +1226,8 @@ function CreateSection({
           </div>
         ) : null}
         <div className={workspaceExpanded
-          ? "min-h-0 flex-1 overflow-auto border-y border-gray-300 bg-white"
-          : "max-h-[calc(100vh-330px)] min-h-[280px] overflow-auto border-y border-gray-300 bg-white"}>
+          ? "min-h-0 flex-1 overflow-auto border-y border-slate-300 bg-white"
+          : "max-h-[calc(100vh-330px)] min-h-[280px] overflow-auto border-y border-slate-300 bg-white"}>
           <table className="w-full min-w-[1320px] table-fixed border-collapse text-xs">
             <thead className="sticky top-0 z-30 text-white shadow-sm">
               <tr>
@@ -1349,14 +1348,14 @@ function CreateSection({
           </table>
         </div>
       </div>
-      <div className={`${workspaceExpanded ? "shrink-0" : "sticky bottom-0"} z-40 flex flex-col gap-3 border-t border-gray-300 bg-white/95 px-4 py-3 shadow-[0_-10px_24px_rgba(15,23,42,0.08)] backdrop-blur sm:flex-row sm:items-center sm:justify-between`}>
+      <div className={`${workspaceExpanded ? "shrink-0" : "sticky bottom-0"} z-40 flex flex-col gap-3 border-t border-slate-300 bg-white/95 px-4 py-3 shadow-[0_-10px_24px_rgba(15,23,42,0.08)] backdrop-blur sm:flex-row sm:items-center sm:justify-between`}>
         <div className="flex flex-wrap items-center gap-x-7 gap-y-2 text-xs">
-          <div><span className="font-bold text-gray-500">รวมงานเพิ่ม</span><span className="ml-2 font-black tabular-nums text-blue-700">+{formatMoney(itemCalculation.increase_total)} บาท</span></div>
-          <div><span className="font-bold text-gray-500">รวมงานลด</span><span className="ml-2 font-black tabular-nums text-red-700">−{formatMoney(itemCalculation.decrease_total)} บาท</span></div>
-          <div><span className="font-bold text-gray-500">ยอดสุทธิ</span><span className={`ml-2 text-xl font-black tabular-nums ${itemsTotal < 0 ? "text-red-700" : "text-gray-950"}`}>{itemsTotal > 0 ? "+" : itemsTotal < 0 ? "−" : ""}{formatMoney(Math.abs(itemsTotal))} บาท</span></div>
-          <div><span className="font-bold text-gray-500">วันเพิ่ม</span><span className="ml-2 font-extrabold tabular-nums text-sky-700">{formatMoney(form.extension_days)} วัน</span></div>
-          <div><span className="font-bold text-gray-500">หมวดงาน</span><span className="ml-2 font-extrabold text-gray-800">{groupCount}</span></div>
-          <div><span className="font-bold text-gray-500">รายการย่อย</span><span className="ml-2 font-extrabold text-gray-800">{detailCount}</span></div>
+          <div><span className="font-bold text-slate-500">รวมงานเพิ่ม</span><span className="ml-2 font-black tabular-nums text-blue-700">+{formatMoney(itemCalculation.increase_total)} บาท</span></div>
+          <div><span className="font-bold text-slate-500">รวมงานลด</span><span className="ml-2 font-black tabular-nums text-red-700">−{formatMoney(itemCalculation.decrease_total)} บาท</span></div>
+          <div><span className="font-bold text-slate-500">ยอดสุทธิ</span><span className={`ml-2 text-xl font-black tabular-nums ${itemsTotal < 0 ? "text-red-700" : "text-slate-950"}`}>{itemsTotal > 0 ? "+" : itemsTotal < 0 ? "−" : ""}{formatMoney(Math.abs(itemsTotal))} บาท</span></div>
+          <div><span className="font-bold text-slate-500">วันเพิ่ม</span><span className="ml-2 font-extrabold tabular-nums text-sky-700">{formatMoney(form.extension_days)} วัน</span></div>
+          <div><span className="font-bold text-slate-500">หมวดงาน</span><span className="ml-2 font-extrabold text-slate-800">{groupCount}</span></div>
+          <div><span className="font-bold text-slate-500">รายการย่อย</span><span className="ml-2 font-extrabold text-slate-800">{detailCount}</span></div>
         </div>
         <button type="button" onClick={onSubmit} disabled={loading} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-orange-600 px-6 text-sm font-extrabold text-white shadow-sm hover:bg-orange-700 disabled:cursor-wait disabled:opacity-70">
           {loading ? <Loader2 size={17} className="animate-spin" /> : <Save size={17} />}
@@ -1408,8 +1407,8 @@ function ApprovalSection({
   const isClient = userRole === "client";
   if (isClient) {
     return (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-        <h3 className="text-lg font-extrabold text-gray-900">อนุมัติงานเพิ่ม-ลด</h3>
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+        <h3 className="text-lg font-extrabold text-slate-900">อนุมัติงานเพิ่ม-ลด</h3>
         {!vo ? <EmptyText text="เลือก VO ก่อน" /> : (
           <div className="mt-4 space-y-4">
             <div className="grid gap-3 lg:grid-cols-3">
@@ -1417,8 +1416,8 @@ function ApprovalSection({
               <Metric label="มูลค่า" value={`${formatMoney(vo.grand_total)} บาท`} tone="orange" />
               <Metric label="กำหนดตอบ" value={formatThaiDate(vo.approval_deadline)} tone={vo.status === "pending_approval" ? "amber" : "gray"} />
             </div>
-            <div className="rounded-xl border border-gray-200 bg-gray-50 p-4 text-sm leading-6 text-gray-700">
-              <div className="font-extrabold text-gray-900">{vo.title || "-"}</div>
+            <div className="rounded-xl border border-slate-200 bg-slate-50 p-4 text-sm leading-6 text-slate-700">
+              <div className="font-extrabold text-slate-900">{vo.title || "-"}</div>
               <div className="mt-1 whitespace-pre-wrap">{vo.description || "-"}</div>
             </div>
             <Field label="หมายเหตุถึงทีมงาน (ถ้ามี)">
@@ -1464,8 +1463,8 @@ function ApprovalSection({
   }
 
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h3 className="text-lg font-extrabold text-gray-900">บันทึกหลักฐานจากลูกค้า</h3>
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 className="text-lg font-extrabold text-slate-900">บันทึกหลักฐานจากลูกค้า</h3>
       {!vo ? <EmptyText text="เลือก VO ก่อน" /> : (
         <>
           <div className="mt-4 rounded-xl border border-orange-100 bg-orange-50 px-4 py-3 text-sm font-semibold text-orange-800">
@@ -1500,8 +1499,8 @@ function ApprovalSection({
               <input value={evidence.evidence_filename} onChange={(event) => setEvidence({ ...evidence, evidence_filename: event.target.value })} className="form-input" />
             </Field>
             <Field label="แนบไฟล์หลักฐาน">
-              <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-4">
-                <label className="flex cursor-pointer items-center gap-3 text-sm font-bold text-gray-700">
+              <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4">
+                <label className="flex cursor-pointer items-center gap-3 text-sm font-bold text-slate-700">
                   <Paperclip size={18} className="text-orange-600" />
                   <span>{evidenceFile ? evidenceFile.name : "เลือกไฟล์ภาพ/PDF หลักฐาน"}</span>
                   <input
@@ -1527,11 +1526,11 @@ function ApprovalSection({
               บันทึกอนุมัติแทนลูกค้า
             </button>
           </div>
-          <div className="mt-5 rounded-xl border border-gray-200 bg-gray-50 p-4">
+          <div className="mt-5 rounded-xl border border-slate-200 bg-slate-50 p-4">
             <div className="flex flex-wrap items-start justify-between gap-3">
               <div>
-                <div className="font-extrabold text-gray-900">จัดการรายการที่ค้าง</div>
-                <div className="text-sm text-gray-500">ใช้เมื่อ VO หมดอายุ หรือจำเป็นต้องยกเลิกก่อนวางบิล</div>
+                <div className="font-extrabold text-slate-900">จัดการรายการที่ค้าง</div>
+                <div className="text-sm text-slate-500">ใช้เมื่อ VO หมดอายุ หรือจำเป็นต้องยกเลิกก่อนวางบิล</div>
               </div>
               <button type="button" onClick={onExpiryCheck} disabled={loadingAction === "expiry_check" || !permissions.expiryCheck} className="inline-flex items-center gap-2 rounded-xl border border-amber-200 bg-white px-4 py-2 text-sm font-bold text-amber-700 hover:bg-amber-50 disabled:cursor-wait disabled:opacity-60">
                 {loadingAction === "expiry_check" ? <Loader2 size={16} className="animate-spin" /> : <FileText size={16} />}
@@ -1587,8 +1586,8 @@ function PlanSection({
   const canSubmitPlan = canAddToPlan && canPlanSelectedVo && hasPlanTarget;
   const headingMap = useMemo(() => new Map(headings.map((task) => [task.task_id, task])), [headings]);
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-      <h3 className="text-lg font-extrabold text-gray-900">เพิ่มเข้าแผนงาน</h3>
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+      <h3 className="text-lg font-extrabold text-slate-900">เพิ่มเข้าแผนงาน</h3>
       {!vo ? <EmptyText text="เลือก VO ก่อน" /> : (
         <div className="mt-4 space-y-4">
           {!canPlanSelectedVo ? (
@@ -1690,11 +1689,11 @@ function FinanceSection({
   canRunOverdueCheck: boolean;
 }) {
   return (
-    <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+    <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
         <div>
-          <h3 className="text-lg font-extrabold text-gray-900">วางบิล/รับชำระ</h3>
-          <p className="text-sm text-gray-500">ติดตาม invoice, receipt, ยอดคงเหลือ และรายการบัญชีของ VO ที่เลือก</p>
+          <h3 className="text-lg font-extrabold text-slate-900">วางบิล/รับชำระ</h3>
+          <p className="text-sm text-slate-500">ติดตาม invoice, receipt, ยอดคงเหลือ และรายการบัญชีของ VO ที่เลือก</p>
         </div>
         <button type="button" onClick={onOverdueCheck} disabled={loadingAction === "overdue_check" || !canRunOverdueCheck} className="inline-flex items-center gap-2 rounded-xl border border-red-100 bg-red-50 px-4 py-2 text-sm font-bold text-red-700 hover:bg-red-100 disabled:cursor-wait disabled:opacity-60">
           {loadingAction === "overdue_check" ? <Loader2 size={16} className="animate-spin" /> : <Banknote size={16} />}
@@ -1711,8 +1710,8 @@ function FinanceSection({
           </div>
 
           <div className="grid gap-5 lg:grid-cols-2">
-            <div className="rounded-xl border border-gray-200 p-4">
-            <div className="mb-3 font-extrabold text-gray-900">ออกใบแจ้งหนี้</div>
+            <div className="rounded-xl border border-slate-200 p-4">
+            <div className="mb-3 font-extrabold text-slate-900">ออกใบแจ้งหนี้</div>
             <div className="space-y-3">
               <Field label="เลข Invoice">
                 <input value={invoice.invoice_no} onChange={(event) => setInvoice({ ...invoice, invoice_no: event.target.value })} placeholder={`INV-${vo.vo_id}`} className="form-input" />
@@ -1726,8 +1725,8 @@ function FinanceSection({
               </button>
             </div>
           </div>
-          <div className="rounded-xl border border-gray-200 p-4">
-            <div className="mb-3 font-extrabold text-gray-900">บันทึกชำระเงิน</div>
+          <div className="rounded-xl border border-slate-200 p-4">
+            <div className="mb-3 font-extrabold text-slate-900">บันทึกชำระเงิน</div>
             <div className="space-y-3">
               <Field label="จำนวนเงินที่ได้รับ">
                 <input value={payment.amount_paid} onChange={(event) => setPayment({ ...payment, amount_paid: event.target.value })} className="form-input" inputMode="decimal" />
@@ -1736,8 +1735,8 @@ function FinanceSection({
                 <input type="date" value={payment.paid_date} onChange={(event) => setPayment({ ...payment, paid_date: event.target.value })} className="form-input" />
               </Field>
               <Field label="แนบหลักฐานการชำระเงิน">
-                <div className="rounded-xl border border-dashed border-gray-200 bg-gray-50 p-4">
-                  <label className="flex cursor-pointer items-center gap-3 text-sm font-bold text-gray-700">
+                <div className="rounded-xl border border-dashed border-slate-200 bg-slate-50 p-4">
+                  <label className="flex cursor-pointer items-center gap-3 text-sm font-bold text-slate-700">
                     <Paperclip size={18} className="text-orange-600" />
                     <span className="min-w-0 flex-1 truncate">{paymentEvidenceFile ? paymentEvidenceFile.name : "เลือกไฟล์สลิป/หลักฐาน"}</span>
                     <input
@@ -1765,7 +1764,7 @@ function FinanceSection({
                   )}
                 </div>
               </Field>
-              <button type="button" onClick={onRecordPayment} disabled={loadingAction === "record_payment" || !canRecordPayment || !["billed", "partial_payment", "overdue"].includes(String(vo.status || ""))} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-gray-900 px-4 py-2.5 font-bold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50">
+              <button type="button" onClick={onRecordPayment} disabled={loadingAction === "record_payment" || !canRecordPayment || !["billed", "partial_payment", "overdue"].includes(String(vo.status || ""))} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-900 px-4 py-2.5 font-bold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50">
                 {loadingAction === "record_payment" ? <Loader2 size={17} className="animate-spin" /> : <CheckCircle2 size={17} />}
                 บันทึกชำระ
               </button>
@@ -1875,18 +1874,18 @@ function VariationOrdersPrintDocument({
   const outstanding = financialVos.reduce((sum, vo) => sum + numberValue(vo.balance), 0);
 
   return (
-    <div className="variation-orders-print-document bg-white p-8 text-gray-950">
-      <div className="mb-6 flex items-center gap-5 border-b-2 border-gray-950 pb-5">
+    <div className="variation-orders-print-document bg-white p-8 text-slate-950">
+      <div className="mb-6 flex items-center gap-5 border-b-2 border-slate-950 pb-5">
         <Image src="/logo.png" alt="Pichayamongkol Construction" width={180} height={56} className="h-14 w-auto object-contain" />
         <div className="min-w-0">
-          <h1 className="text-2xl font-black leading-tight text-gray-950">Variation Order Register Report</h1>
-          <p className="mt-1 text-sm text-gray-600">Pichayamongkol Construction Co., Ltd.</p>
-          <p className="text-sm text-gray-600">รายงานทะเบียนงานเพิ่ม-ลด | พิมพ์วันที่ {printedAt}</p>
+          <h1 className="text-2xl font-black leading-tight text-slate-950">Variation Order Register Report</h1>
+          <p className="mt-1 text-sm text-slate-600">Pichayamongkol Construction Co., Ltd.</p>
+          <p className="text-sm text-slate-600">รายงานทะเบียนงานเพิ่ม-ลด | พิมพ์วันที่ {printedAt}</p>
         </div>
-        <div className="ml-auto rounded-xl border border-gray-200 px-4 py-3 text-right">
-          <div className="text-xs font-semibold text-gray-500">โครงการ</div>
-          <div className="font-bold text-gray-950">{project.name || project.project_id}</div>
-          <div className="text-xs font-semibold text-gray-500">{project.client || "-"}</div>
+        <div className="ml-auto rounded-xl border border-slate-200 px-4 py-3 text-right">
+          <div className="text-xs font-semibold text-slate-500">โครงการ</div>
+          <div className="font-bold text-slate-950">{project.name || project.project_id}</div>
+          <div className="text-xs font-semibold text-slate-500">{project.client || "-"}</div>
         </div>
       </div>
 
@@ -1902,38 +1901,38 @@ function VariationOrdersPrintDocument({
       </div>
 
       <div className="mb-5 grid grid-cols-3 gap-3 text-xs">
-        <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-          <div className="font-bold text-gray-500">เลขที่โครงการ</div>
-          <div className="mt-1 font-extrabold text-gray-950">{project.project_id}</div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="font-bold text-slate-500">เลขที่โครงการ</div>
+          <div className="mt-1 font-extrabold text-slate-950">{project.project_id}</div>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-          <div className="font-bold text-gray-500">เลขที่สัญญา</div>
-          <div className="mt-1 font-extrabold text-gray-950">{project.contract_no || "-"}</div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="font-bold text-slate-500">เลขที่สัญญา</div>
+          <div className="mt-1 font-extrabold text-slate-950">{project.contract_no || "-"}</div>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-gray-50 p-3">
-          <div className="font-bold text-gray-500">รับชำระแล้ว</div>
-          <div className="mt-1 font-extrabold text-gray-950">{formatMoney(paid)} บาท</div>
+        <div className="rounded-lg border border-slate-200 bg-slate-50 p-3">
+          <div className="font-bold text-slate-500">รับชำระแล้ว</div>
+          <div className="mt-1 font-extrabold text-slate-950">{formatMoney(paid)} บาท</div>
         </div>
       </div>
 
       <table className="w-full border-collapse text-[11px]">
         <thead>
-          <tr className="bg-gray-950 text-white">
-            <th className="w-10 border border-gray-300 px-2 py-2 text-left">#</th>
-            <th className="w-40 border border-gray-300 px-2 py-2 text-left">VO No.</th>
-            <th className="w-24 border border-gray-300 px-2 py-2 text-left">ประเภท</th>
-            <th className="border border-gray-300 px-2 py-2 text-left">ชื่องาน / รายละเอียด</th>
-            <th className="w-28 border border-gray-300 px-2 py-2 text-right">มูลค่าเสนอ</th>
-            <th className="w-28 border border-gray-300 px-2 py-2 text-left">สถานะ</th>
-            <th className="w-24 border border-gray-300 px-2 py-2 text-right">วันเพิ่ม</th>
-            <th className="w-32 border border-gray-300 px-2 py-2 text-left">แผนงาน</th>
-            <th className="w-28 border border-gray-300 px-2 py-2 text-left">วันที่บันทึก</th>
+          <tr className="bg-slate-950 text-white">
+            <th className="w-10 border border-slate-300 px-2 py-2 text-left">#</th>
+            <th className="w-40 border border-slate-300 px-2 py-2 text-left">VO No.</th>
+            <th className="w-24 border border-slate-300 px-2 py-2 text-left">ประเภท</th>
+            <th className="border border-slate-300 px-2 py-2 text-left">ชื่องาน / รายละเอียด</th>
+            <th className="w-28 border border-slate-300 px-2 py-2 text-right">มูลค่าเสนอ</th>
+            <th className="w-28 border border-slate-300 px-2 py-2 text-left">สถานะ</th>
+            <th className="w-24 border border-slate-300 px-2 py-2 text-right">วันเพิ่ม</th>
+            <th className="w-32 border border-slate-300 px-2 py-2 text-left">แผนงาน</th>
+            <th className="w-28 border border-slate-300 px-2 py-2 text-left">วันที่บันทึก</th>
           </tr>
         </thead>
         <tbody>
           {vos.length === 0 ? (
             <tr>
-              <td colSpan={9} className="border border-gray-300 px-3 py-8 text-center text-gray-500">ยังไม่มีรายการงานเพิ่ม-ลด</td>
+              <td colSpan={9} className="border border-slate-300 px-3 py-8 text-center text-slate-500">ยังไม่มีรายการงานเพิ่ม-ลด</td>
             </tr>
           ) : (
             vos.map((vo, index) => {
@@ -1943,24 +1942,24 @@ function VariationOrdersPrintDocument({
 
               return (
                 <tr key={vo.vo_id} className="break-inside-avoid">
-                  <td className="border border-gray-300 px-2 py-2 align-top font-bold">{index + 1}</td>
-                  <td className="border border-gray-300 px-2 py-2 align-top">
-                    <div className="font-bold text-gray-950">{vo.vo_id}</div>
-                    <div className="text-gray-500">{String(vo.source_ref_id || "-")}</div>
+                  <td className="border border-slate-300 px-2 py-2 align-top font-bold">{index + 1}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top">
+                    <div className="font-bold text-slate-950">{vo.vo_id}</div>
+                    <div className="text-slate-500">{String(vo.source_ref_id || "-")}</div>
                   </td>
-                  <td className="border border-gray-300 px-2 py-2 align-top font-bold">{VO_TYPE_LABELS[type]}</td>
-                  <td className="whitespace-pre-line border border-gray-300 px-2 py-2 align-top">
-                    <div className="font-bold text-gray-950">{vo.title || "-"}</div>
-                    {vo.description ? <div className="mt-1 text-gray-600">{vo.description}</div> : null}
-                    {vo.customer_approved_by ? <div className="mt-1 text-gray-500">ผู้อนุมัติ: {vo.customer_approved_by}</div> : null}
+                  <td className="border border-slate-300 px-2 py-2 align-top font-bold">{VO_TYPE_LABELS[type]}</td>
+                  <td className="whitespace-pre-line border border-slate-300 px-2 py-2 align-top">
+                    <div className="font-bold text-slate-950">{vo.title || "-"}</div>
+                    {vo.description ? <div className="mt-1 text-slate-600">{vo.description}</div> : null}
+                    {vo.customer_approved_by ? <div className="mt-1 text-slate-500">ผู้อนุมัติ: {vo.customer_approved_by}</div> : null}
                   </td>
-                  <td className="border border-gray-300 px-2 py-2 text-right align-top font-bold">{formatMoney(vo.grand_total)}</td>
-                  <td className="border border-gray-300 px-2 py-2 align-top font-bold">{VO_STATUS_LABELS[status]}</td>
-                  <td className="border border-gray-300 px-2 py-2 text-right align-top font-bold">{formatMoney(vo.extension_days)}</td>
-                  <td className="border border-gray-300 px-2 py-2 align-top">
+                  <td className="border border-slate-300 px-2 py-2 text-right align-top font-bold">{formatMoney(vo.grand_total)}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top font-bold">{VO_STATUS_LABELS[status]}</td>
+                  <td className="border border-slate-300 px-2 py-2 text-right align-top font-bold">{formatMoney(vo.extension_days)}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top">
                     {vo.task_plan_status === "planned" ? "เพิ่มเข้าแผนแล้ว" : "ยังไม่เพิ่มเข้าแผน"}
                   </td>
-                  <td className="border border-gray-300 px-2 py-2 align-top">{formatThaiDate(createdAt)}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top">{formatThaiDate(createdAt)}</td>
                 </tr>
               );
             })
@@ -1968,17 +1967,17 @@ function VariationOrdersPrintDocument({
         </tbody>
       </table>
 
-      <div className="mt-8 grid grid-cols-3 gap-8 text-center text-xs text-gray-600">
+      <div className="mt-8 grid grid-cols-3 gap-8 text-center text-xs text-slate-600">
         <div>
-          <div className="mb-8 border-b border-gray-400" />
+          <div className="mb-8 border-b border-slate-400" />
           ผู้จัดทำ
         </div>
         <div>
-          <div className="mb-8 border-b border-gray-400" />
+          <div className="mb-8 border-b border-slate-400" />
           Project Manager
         </div>
         <div>
-          <div className="mb-8 border-b border-gray-400" />
+          <div className="mb-8 border-b border-slate-400" />
           ผู้อนุมัติ
         </div>
       </div>
@@ -1988,9 +1987,9 @@ function VariationOrdersPrintDocument({
 
 function VoPrintMetric({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
-      <div className="text-base font-black text-gray-950">{value}</div>
-      <div className="text-[10px] font-semibold text-gray-500">{label}</div>
+    <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+      <div className="text-base font-black text-slate-950">{value}</div>
+      <div className="text-[10px] font-semibold text-slate-500">{label}</div>
     </div>
   );
 }
@@ -2000,11 +1999,11 @@ function Bar({ label, value, max, className }: { label: string; value: number; m
   const width = Math.max(2, Math.round((value / max) * 100));
   return (
     <div className="flex items-center gap-2">
-      <span className="w-10 text-[11px] font-bold text-gray-400">{label}</span>
-      <div className="h-5 flex-1 overflow-hidden rounded-md bg-gray-100">
+      <span className="w-10 text-[11px] font-bold text-slate-400">{label}</span>
+      <div className="h-5 flex-1 overflow-hidden rounded-md bg-slate-100">
         <div className={`h-full rounded-md ${className}`} style={{ width: `${width}%` }} />
       </div>
-      <span className="w-24 text-right text-xs font-bold text-gray-600">{formatMoney(value)}</span>
+      <span className="w-24 text-right text-xs font-bold text-slate-600">{formatMoney(value)}</span>
     </div>
   );
 }
@@ -2036,7 +2035,7 @@ function SelectedVoPanel({
 }) {
   if (!vo) {
     return (
-      <section className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+      <section className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
         <EmptyText text="ยังไม่ได้เลือก VO" />
       </section>
     );
@@ -2054,12 +2053,12 @@ function SelectedVoPanel({
   const requiresRecall = status === "pending_approval" && Boolean(vo.approval_token || vo.sent_to_customer_at);
   const canCreateRevision = canEdit && status === "rejected" && approvedDecisions.length > 0;
   return (
-    <section className={expanded ? "bg-white" : "rounded-2xl border border-gray-200 bg-white p-5 shadow-sm"}>
+    <section className={expanded ? "bg-white" : "rounded-2xl border border-slate-200 bg-white p-5 shadow-sm"}>
       <div className="flex items-start justify-between gap-3">
         <div>
           <div className="text-xs font-extrabold uppercase text-orange-600">ข้อมูลใบงาน</div>
-          <h3 className="mt-1 text-xl font-black text-gray-950">{vo.title || vo.vo_id}</h3>
-          <div className="mt-1 text-xs font-bold text-gray-500">{vo.vo_id}</div>
+          <h3 className="mt-1 text-xl font-black text-slate-950">{vo.title || vo.vo_id}</h3>
+          <div className="mt-1 text-xs font-bold text-slate-500">{vo.vo_id}</div>
         </div>
         <StatusBadge status={status} />
       </div>
@@ -2077,14 +2076,14 @@ function SelectedVoPanel({
         {status === "rejected" ? <InfoRow label="เหตุผลที่ลูกค้าไม่อนุมัติ" value={rejectionReason || String(vo.description || "-")} /> : null}
       </div>
       {voItems.length > 0 ? (
-        <div className="mt-5 border-t border-gray-100 pt-4">
+        <div className="mt-5 border-t border-slate-100 pt-4">
           <div className="flex flex-col gap-2 sm:flex-row sm:items-end sm:justify-between">
             <div>
-              <div className="text-sm font-extrabold text-gray-900">รายการใน VO</div>
-              <div className="mt-0.5 text-xs font-semibold text-gray-500">แสดงหมวดงาน รายการย่อย ราคา และผลพิจารณาในตารางเดียว</div>
+              <div className="text-sm font-extrabold text-slate-900">รายการใน VO</div>
+              <div className="mt-0.5 text-xs font-semibold text-slate-500">แสดงหมวดงาน รายการย่อย ราคา และผลพิจารณาในตารางเดียว</div>
             </div>
             <div className="flex flex-wrap items-center gap-2 text-xs font-bold">
-              <span className="text-gray-500">{voItems.length} แถว</span>
+              <span className="text-slate-500">{voItems.length} แถว</span>
               {itemDecisions.length > 0 ? (
                 <>
                   <span className="bg-emerald-50 px-2 py-1 text-emerald-700">อนุมัติ {approvedDecisions.length}</span>
@@ -2120,13 +2119,13 @@ function SelectedVoPanel({
           ใบงานนี้ส่งให้ลูกค้าแล้ว หากต้องแก้ไข ระบบจะยกเลิกลิงก์เดิมและเปลี่ยนใบงานกลับเป็นฉบับร่าง หลังบันทึกต้องส่ง LINE ฉบับใหม่
         </div>
       ) : null}
-      <div className={`mt-5 gap-2 border-t border-gray-100 pt-4 ${expanded ? "grid sm:grid-cols-2 xl:grid-cols-3" : "space-y-2"}`}>
+      <div className={`mt-5 gap-2 border-t border-slate-100 pt-4 ${expanded ? "grid sm:grid-cols-2 xl:grid-cols-3" : "space-y-2"}`}>
         {status === "rejected" ? (
           <button
             type="button"
             onClick={onCreateRevision}
             disabled={revisionLoading || !canCreateRevision}
-            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-gray-900 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
+            className="inline-flex w-full items-center justify-center gap-2 rounded-md bg-slate-900 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-black disabled:cursor-not-allowed disabled:opacity-50"
           >
             {revisionLoading ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
             สร้างฉบับแก้ไขจากรายการที่อนุมัติ
@@ -2151,14 +2150,14 @@ function SelectedVoPanel({
           ส่ง LINE ให้ลูกค้าอนุมัติ
         </button>
         {vo.approval_url ? (
-          <a href={String(vo.approval_url)} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-gray-200 bg-white px-4 py-2.5 text-sm font-extrabold text-gray-700 hover:bg-gray-50">
+          <a href={String(vo.approval_url)} target="_blank" rel="noreferrer" className="inline-flex w-full items-center justify-center gap-2 rounded-md border border-slate-200 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-700 hover:bg-slate-50">
             <ExternalLink size={15} />
             เปิดลิงก์อนุมัติ
           </a>
         ) : null}
       </div>
-      <div className="mt-5 border-t border-gray-100 pt-4">
-        <div className="text-sm font-extrabold text-gray-900">เอกสาร</div>
+      <div className="mt-5 border-t border-slate-100 pt-4">
+        <div className="text-sm font-extrabold text-slate-900">เอกสาร</div>
         <div className={`mt-3 gap-2 ${expanded ? "grid sm:grid-cols-2" : "space-y-2"}`}>
           {documents.map((document) => (
             <a
@@ -2166,13 +2165,13 @@ function SelectedVoPanel({
               href={String(document.pdf_url || "#")}
               target="_blank"
               rel="noreferrer"
-              className={`flex min-w-0 items-center justify-between gap-3 rounded-lg border border-gray-100 px-3 py-2 text-sm ${document.pdf_url ? "bg-white text-gray-700 hover:border-orange-200 hover:text-orange-700" : "bg-gray-50 text-gray-400"}`}
+              className={`flex min-w-0 items-center justify-between gap-3 rounded-lg border border-slate-100 px-3 py-2 text-sm ${document.pdf_url ? "bg-white text-slate-700 hover:border-orange-200 hover:text-orange-700" : "bg-slate-50 text-slate-400"}`}
             >
               <span className="min-w-0 truncate font-bold">{document.title || document.document_type || "Document"}</span>
               {document.pdf_url ? <ExternalLink size={15} /> : <span className="text-xs">HTML only</span>}
             </a>
           ))}
-          {documents.length === 0 && <div className="rounded-lg border border-dashed border-gray-200 p-3 text-center text-xs font-semibold text-gray-400">ยังไม่มีเอกสาร</div>}
+          {documents.length === 0 && <div className="rounded-lg border border-dashed border-slate-200 p-3 text-center text-xs font-semibold text-slate-400">ยังไม่มีเอกสาร</div>}
         </div>
       </div>
     </section>
@@ -2318,136 +2317,5 @@ function VoDecisionCell({ decision }: { decision?: CustomerItemDecision }) {
         {approved ? "อนุมัติ" : rejected ? "ไม่อนุมัติ" : "รอพิจารณา"}
       </span>
     </td>
-  );
-}
-
-function Metric({ label, value, tone = "gray" }: { label: string; value: string; tone?: "gray" | "amber" | "sky" | "orange" | "green" | "red" }) {
-  const tones = {
-    gray: "border-gray-100 bg-gray-50 text-gray-900",
-    amber: "border-amber-100 bg-amber-50 text-amber-800",
-    sky: "border-sky-100 bg-sky-50 text-sky-800",
-    orange: "border-orange-100 bg-orange-50 text-orange-800",
-    green: "border-green-100 bg-green-50 text-green-800",
-    red: "border-red-100 bg-red-50 text-red-800",
-  };
-  return (
-    <div className={`rounded-xl border p-4 ${tones[tone]}`}>
-      <div className="text-xs font-extrabold uppercase tracking-wide opacity-70">{label}</div>
-      <div className="mt-2 text-xl font-extrabold">{value}</div>
-    </div>
-  );
-}
-
-// Display-only progress for the normal VO path; statuses outside it (rejected/expired/cancelled) show no steps.
-const VO_STEP_LABELS = ["ร่าง", "รออนุมัติ", "อนุมัติ", "วางบิล", "ชำระครบ"];
-const VO_STEP_INDEX: Partial<Record<keyof typeof VO_STATUS_LABELS, number>> = {
-  draft: 0,
-  pending_approval: 1,
-  approved: 2,
-  work_unlocked: 2,
-  billed: 3,
-  partial_payment: 3,
-  overdue: 3,
-  paid: 4,
-};
-
-function VoStatusSteps({ status, showLabels = false }: { status: keyof typeof VO_STATUS_LABELS; showLabels?: boolean }) {
-  const current = VO_STEP_INDEX[status];
-  if (current === undefined) return null;
-  return (
-    <div aria-label={`ขั้นตอน: ${VO_STEP_LABELS[current]}`} className="mt-1.5">
-      <div className="flex items-center gap-1">
-        {VO_STEP_LABELS.map((label, index) => (
-          <span key={label} title={label} className={`h-1.5 flex-1 rounded-full ${index <= current ? "bg-orange-500" : "bg-gray-200"}`} />
-        ))}
-      </div>
-      {showLabels ? (
-        <div className="mt-1 flex justify-between text-xs text-gray-500">
-          {VO_STEP_LABELS.map((label, index) => <span key={label} className={index === current ? "font-bold text-gray-900" : ""}>{label}</span>)}
-        </div>
-      ) : null}
-    </div>
-  );
-}
-
-function formatHistoryValue(key: string, value: string | number | undefined) {
-  const text = String(value ?? "");
-  if ((key === "timestamp" || key.endsWith("_at")) && /^\d{4}-\d{2}-\d{2}T/.test(text)) {
-    const date = new Date(text);
-    if (!Number.isNaN(date.getTime())) {
-      return new Intl.DateTimeFormat("th-TH", { dateStyle: "medium", timeStyle: "short", timeZone: "Asia/Bangkok" }).format(date);
-    }
-  }
-  return text || "-";
-}
-
-function StatusBadge({ status }: { status: keyof typeof VO_STATUS_LABELS }) {
-  return <span className={`inline-flex rounded-full px-2.5 py-1 text-xs font-extrabold ${VO_STATUS_STYLES[status]}`}>{VO_STATUS_LABELS[status]}</span>;
-}
-
-function Field({ label, children }: { label: string; children: ReactNode }) {
-  return (
-    <label className="block space-y-2">
-      <span className="text-sm font-bold text-gray-700">{label}</span>
-      {children}
-    </label>
-  );
-}
-
-function Alert({ tone, children }: { tone: "success" | "error"; children: ReactNode }) {
-  return (
-    <div className={`rounded-xl border p-4 text-sm font-bold ${tone === "success" ? "border-green-100 bg-green-50 text-green-700" : "border-red-100 bg-red-50 text-red-700"}`}>
-      {children}
-    </div>
-  );
-}
-
-function EmptyText({ text }: { text: string }) {
-  return <div className="rounded-xl border border-dashed border-gray-200 p-8 text-center text-sm font-semibold text-gray-500">{text}</div>;
-}
-
-function InfoRow({ label, value }: { label: string; value: string }) {
-  return (
-    <div className="flex items-start justify-between gap-4 border-b border-gray-100 pb-2 last:border-0 last:pb-0">
-      <span className="text-gray-500">{label}</span>
-      <span className="max-w-[220px] text-right font-bold text-gray-900">{value}</span>
-    </div>
-  );
-}
-
-function HistoryTable({
-  title,
-  rows,
-  columns,
-}: {
-  title: string;
-  rows: Array<Record<string, string | number | undefined>>;
-  columns: Array<[string, string]>;
-}) {
-  return (
-    <div className="overflow-hidden rounded-xl border border-gray-200">
-      <div className="border-b border-gray-100 bg-gray-50 px-4 py-3 text-sm font-extrabold text-gray-900">{title}</div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[640px] text-left text-sm">
-          <thead className="bg-white text-xs font-bold text-gray-500">
-            <tr>{columns.map(([, label]) => <th key={label} className="px-4 py-3">{label}</th>)}</tr>
-          </thead>
-          <tbody className="divide-y divide-gray-100">
-            {rows.map((row, index) => (
-              <tr key={`${title}-${index}`}>
-                {columns.map(([key]) => (
-                  <td key={key} className="px-4 py-3 text-gray-700">
-                    {["amount_paid", "debit", "credit", "balance"].includes(key) ? formatMoney(row[key]) : formatHistoryValue(key, row[key])}
-                  </td>
-                ))}
-              </tr>
-            ))}
-            {rows.length === 0 && (
-              <tr><td colSpan={columns.length} className="px-4 py-8 text-center text-gray-400">ยังไม่มีข้อมูล</td></tr>
-            )}
-          </tbody>
-        </table>
-      </div>
-    </div>
   );
 }

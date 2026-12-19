@@ -28,6 +28,7 @@ import {
 import { fetcher } from "@/lib/fetcher";
 import LaborRatesPanel from "./LaborRatesPanel";
 import { confirmAction } from "@/lib/uiDialogs";
+import ModalFrame from "@/components/ui/ModalFrame";
 
 type Contractor = {
   _rowIndex?: number;
@@ -299,8 +300,8 @@ export default function ContractorsWorkspace() {
             <div className="mb-0.5 flex items-center gap-2 text-xs font-extrabold uppercase tracking-[0.16em] text-orange-600">
               <Database size={12} /> Master Data
             </div>
-            <h2 className="text-2xl font-extrabold tracking-tight text-gray-950">ฐานข้อมูลช่าง</h2>
-            <p className="mt-0.5 text-sm text-gray-500">สมุดรายชื่อช่างและทีมช่างส่วนกลางของบริษัท</p>
+            <h2 className="text-2xl font-extrabold tracking-tight text-slate-950">ฐานข้อมูลช่าง</h2>
+            <p className="mt-0.5 text-sm text-slate-500">สมุดรายชื่อช่างและทีมช่างส่วนกลางของบริษัท</p>
           </div>
         </div>
         {activeTab === "contractors" && (
@@ -310,7 +311,7 @@ export default function ContractorsWorkspace() {
         )}
       </header>
 
-      <nav className="inline-flex w-full gap-1 rounded-2xl border border-gray-200 bg-gray-100/80 p-1 sm:w-auto" aria-label="หมวดฐานข้อมูลช่าง">
+      <nav className="inline-flex w-full gap-1 rounded-2xl border border-slate-200 bg-slate-100/80 p-1 sm:w-auto" aria-label="หมวดฐานข้อมูลช่าง">
         <button
           type="button"
           onClick={() => {
@@ -318,11 +319,11 @@ export default function ContractorsWorkspace() {
             setSelectedContractor(null);
             setModalOpen(false);
           }}
-          className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition sm:min-w-44 ${activeTab === "contractors" ? "bg-white text-orange-700 shadow-sm ring-1 ring-gray-200/70" : "text-gray-500 hover:bg-white/60 hover:text-gray-800"}`}
+          className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition sm:min-w-44 ${activeTab === "contractors" ? "bg-white text-orange-700 shadow-sm ring-1 ring-slate-200/70" : "text-slate-500 hover:bg-white/60 hover:text-slate-800"}`}
           aria-current={activeTab === "contractors" ? "page" : undefined}
         >
           <UsersRound size={17} /> รายชื่อช่าง
-          <span className={`rounded-full px-2 py-0.5 text-xs ${activeTab === "contractors" ? "bg-orange-50 text-orange-700" : "bg-gray-200 text-gray-500"}`}>{contractors.length}</span>
+          <span className={`rounded-full px-2 py-0.5 text-xs ${activeTab === "contractors" ? "bg-orange-50 text-orange-700" : "bg-slate-200 text-slate-500"}`}>{contractors.length}</span>
         </button>
         <button
           type="button"
@@ -331,7 +332,7 @@ export default function ContractorsWorkspace() {
             setSelectedContractor(null);
             setModalOpen(false);
           }}
-          className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition sm:min-w-48 ${activeTab === "labor-rates" ? "bg-white text-orange-700 shadow-sm ring-1 ring-gray-200/70" : "text-gray-500 hover:bg-white/60 hover:text-gray-800"}`}
+          className={`inline-flex min-h-11 flex-1 items-center justify-center gap-2 rounded-xl px-4 text-sm font-extrabold transition sm:min-w-48 ${activeTab === "labor-rates" ? "bg-white text-orange-700 shadow-sm ring-1 ring-slate-200/70" : "text-slate-500 hover:bg-white/60 hover:text-slate-800"}`}
           aria-current={activeTab === "labor-rates" ? "page" : undefined}
         >
           <Banknote size={17} /> ฐานข้อมูลค่าแรง
@@ -340,7 +341,7 @@ export default function ContractorsWorkspace() {
 
       {activeTab === "contractors" ? (
         <>
-          <div className="grid gap-3 sm:grid-cols-3">
+          <div className="pmc-stat-scroll grid gap-3 sm:grid-cols-3">
         <StatCard icon={UsersRound} label="รายชื่อทั้งหมด" detail="ช่างและทีมช่าง" value={stats.total} tone="orange" />
         <StatCard icon={UserRoundCheck} label="พร้อมรับงาน" detail="ติดต่อรับงานได้" value={stats.available} tone="green" />
         <StatCard icon={BriefcaseBusiness} label="หมวดงาน" detail="ประเภทงานที่รวบรวม" value={stats.categories} tone="blue" />
@@ -352,49 +353,49 @@ export default function ContractorsWorkspace() {
         </div>
       )}
 
-      <section className="overflow-hidden rounded-[22px] border border-gray-200/90 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
-        <div className="border-b border-gray-100 px-4 py-4 sm:px-5">
+      <section className="overflow-hidden rounded-[22px] border border-slate-200/90 bg-white shadow-[0_8px_30px_rgba(15,23,42,0.05)]">
+        <div className="border-b border-slate-100 px-4 py-4 sm:px-5">
           <div className="mb-4 flex items-center justify-between gap-3">
             <div>
               <div className="flex items-center gap-2">
-                <h3 className="font-extrabold text-gray-900">รายชื่อช่าง</h3>
+                <h3 className="font-extrabold text-slate-900">รายชื่อช่าง</h3>
                 <span className="rounded-full bg-orange-50 px-2.5 py-0.5 text-xs font-extrabold text-orange-700">{filtered.length}</span>
               </div>
-              <p className="mt-0.5 text-xs text-gray-400">ค้นหาและคัดกรองข้อมูลที่ต้องการได้ทันที</p>
+              <p className="mt-0.5 text-xs text-slate-400">ค้นหาและคัดกรองข้อมูลที่ต้องการได้ทันที</p>
             </div>
             {hasActiveFilters && (
-              <button type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold text-gray-500 transition hover:bg-gray-100 hover:text-gray-800">
+              <button type="button" onClick={resetFilters} className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-2 text-xs font-bold text-slate-500 transition hover:bg-slate-100 hover:text-slate-800">
                 <RotateCcw size={14} /> ล้างตัวกรอง
               </button>
             )}
           </div>
           <div className="grid gap-2.5 lg:grid-cols-[minmax(320px,1fr)_230px_180px]">
             <label className="group relative">
-              <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400 transition group-focus-within:text-orange-600" />
-              <input value={query} onChange={(event) => setQuery(event.target.value)} className="h-11 w-full rounded-xl border border-gray-200 bg-gray-50/70 pl-10 pr-4 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 hover:border-gray-300 focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-50" placeholder="ค้นหาชื่อ เบอร์โทร พื้นที่ หรือประเภทงาน" />
+              <Search size={17} className="absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 transition group-focus-within:text-orange-600" />
+              <input value={query} onChange={(event) => setQuery(event.target.value)} className="h-11 w-full rounded-xl border border-slate-200 bg-slate-50/70 pl-10 pr-4 text-sm text-slate-800 outline-none transition placeholder:text-slate-400 hover:border-slate-300 focus:border-orange-300 focus:bg-white focus:ring-4 focus:ring-orange-50" placeholder="ค้นหาชื่อ เบอร์โทร พื้นที่ หรือประเภทงาน" />
             </label>
             <label className="relative">
-              <Filter size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-gray-400" />
-              <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white pl-10 pr-9 text-sm font-semibold text-gray-700 outline-none transition hover:border-gray-300 focus:border-orange-300 focus:ring-4 focus:ring-orange-50">
+              <Filter size={15} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400" />
+              <select value={categoryFilter} onChange={(event) => setCategoryFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-10 pr-9 text-sm font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-orange-300 focus:ring-4 focus:ring-orange-50">
                 <option value="all">ทุกหมวดงาน</option>
                 {availableCategories.map((category) => <option key={category} value={category}>{category}</option>)}
               </select>
-              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-gray-400">▼</span>
+              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">▼</span>
             </label>
             <label className="relative">
               <span className="pointer-events-none absolute left-3.5 top-1/2 h-2 w-2 -translate-y-1/2 rounded-full bg-emerald-500" />
-              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-gray-200 bg-white pl-8 pr-9 text-sm font-semibold text-gray-700 outline-none transition hover:border-gray-300 focus:border-orange-300 focus:ring-4 focus:ring-orange-50">
+              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-11 w-full appearance-none rounded-xl border border-slate-200 bg-white pl-8 pr-9 text-sm font-semibold text-slate-700 outline-none transition hover:border-slate-300 focus:border-orange-300 focus:ring-4 focus:ring-orange-50">
                 <option value="all">ทุกสถานะ</option>
                 {Object.entries(statusLabels).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
-              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-gray-400">▼</span>
+              <span className="pointer-events-none absolute right-3.5 top-1/2 -translate-y-1/2 text-xs text-slate-400">▼</span>
             </label>
           </div>
         </div>
 
         <div className="hidden overflow-x-auto lg:block">
           <table className="w-full min-w-[920px] text-left">
-            <thead className="border-b border-gray-100 bg-slate-50/80 text-xs font-extrabold tracking-wide text-gray-500">
+            <thead className="border-b border-slate-100 bg-slate-50/80 text-xs font-extrabold tracking-wide text-slate-500">
               <tr>
                 <th className="px-5 py-3.5">ช่าง / ทีมช่าง</th>
                 <th className="px-4 py-3.5">หมวดงาน</th>
@@ -405,7 +406,7 @@ export default function ContractorsWorkspace() {
                 <th className="w-32 px-4 py-3.5 text-center">จัดการ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-sm">
+            <tbody className="divide-y divide-slate-100 text-sm">
               {filtered.map((contractor) => {
                 const categories = parseCategories(contractor.work_categories);
                 const status = contractor.status || "available";
@@ -415,9 +416,9 @@ export default function ContractorsWorkspace() {
                       <div className="flex items-center gap-3">
                         <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-gradient-to-br from-orange-50 to-orange-100 font-extrabold text-orange-700 ring-1 ring-orange-200/60 transition group-hover:scale-105">{contractor.name?.charAt(0) || <HardHat size={18} />}</span>
                         <div className="min-w-0">
-                          <div className="font-bold text-gray-900">{contractor.name}</div>
-                          <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-gray-400">
-                            {contractor.nickname && <><span>{contractor.nickname}</span><span className="h-1 w-1 rounded-full bg-gray-300" /></>}
+                          <div className="font-bold text-slate-900">{contractor.name}</div>
+                          <div className="mt-1 flex items-center gap-1.5 text-xs font-medium text-slate-400">
+                            {contractor.nickname && <><span>{contractor.nickname}</span><span className="h-1 w-1 rounded-full bg-slate-300" /></>}
                             <span>{Number(contractor.team_size) > 0 ? `ทีม ${contractor.team_size} คน` : contractor.contractor_id}</span>
                           </div>
                         </div>
@@ -425,24 +426,24 @@ export default function ContractorsWorkspace() {
                     </td>
                     <td className="max-w-[300px] px-4 py-4">
                       <div className="flex flex-wrap gap-1.5">
-                        {categories.length ? categories.map((category) => <span key={category} className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100">{category}</span>) : <span className="text-gray-400">ยังไม่ระบุ</span>}
+                        {categories.length ? categories.map((category) => <span key={category} className="rounded-lg bg-blue-50 px-2.5 py-1 text-xs font-bold text-blue-700 ring-1 ring-blue-100">{category}</span>) : <span className="text-slate-400">ยังไม่ระบุ</span>}
                       </div>
                     </td>
-                    <td className="px-4 py-4 text-gray-600">
-                      <a href={`tel:${contractor.phone}`} className="flex items-center gap-2 font-bold text-gray-700 transition hover:text-orange-600"><span className="grid h-7 w-7 place-items-center rounded-lg bg-gray-100 text-gray-400"><Phone size={13} /></span>{contractor.phone}</a>
-                      {contractor.line_id && <div className="mt-1.5 flex items-center gap-1.5 pl-1 text-xs text-gray-400"><MessageCircle size={12} />LINE: {contractor.line_id}</div>}
+                    <td className="px-4 py-4 text-slate-600">
+                      <a href={`tel:${contractor.phone}`} className="flex items-center gap-2 font-bold text-slate-700 transition hover:text-orange-600"><span className="grid h-7 w-7 place-items-center rounded-lg bg-slate-100 text-slate-400"><Phone size={13} /></span>{contractor.phone}</a>
+                      {contractor.line_id && <div className="mt-1.5 flex items-center gap-1.5 pl-1 text-xs text-slate-400"><MessageCircle size={12} />LINE: {contractor.line_id}</div>}
                     </td>
-                    <td className="px-4 py-4 text-gray-600"><div className="flex items-start gap-2"><MapPin size={14} className="mt-0.5 shrink-0 text-gray-400" /><span className="max-w-48 leading-5">{contractor.service_area || "ยังไม่ระบุ"}</span></div></td>
-                    <td className="px-4 py-4 text-gray-600">
-                      <div className="font-semibold text-gray-700">{employmentLabels[contractor.employment_type || "unspecified"] || "ยังไม่ระบุ"}</div>
-                      {contractor.rate_note && <div className="mt-1 text-xs text-gray-400">{contractor.rate_note}</div>}
+                    <td className="px-4 py-4 text-slate-600"><div className="flex items-start gap-2"><MapPin size={14} className="mt-0.5 shrink-0 text-slate-400" /><span className="max-w-48 leading-5">{contractor.service_area || "ยังไม่ระบุ"}</span></div></td>
+                    <td className="px-4 py-4 text-slate-600">
+                      <div className="font-semibold text-slate-700">{employmentLabels[contractor.employment_type || "unspecified"] || "ยังไม่ระบุ"}</div>
+                      {contractor.rate_note && <div className="mt-1 text-xs text-slate-400">{contractor.rate_note}</div>}
                     </td>
                     <td className="px-4 py-4"><StatusBadge status={status} /></td>
                     <td className="px-4 py-4">
                       <div className="flex justify-center gap-1">
-                        <button type="button" onClick={() => openDetails(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-transparent text-gray-400 transition hover:border-blue-200 hover:bg-white hover:text-blue-600 hover:shadow-sm" title="ดูรายละเอียด" aria-label={`ดูรายละเอียด ${contractor.name}`}><Eye size={16} /></button>
-                        <button type="button" onClick={() => openEdit(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-transparent text-gray-400 transition hover:border-orange-200 hover:bg-white hover:text-orange-600 hover:shadow-sm" title="แก้ไข"><Edit3 size={15} /></button>
-                        <button type="button" disabled={deletingId === contractor.contractor_id} onClick={() => handleDelete(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-transparent text-gray-300 transition hover:border-red-100 hover:bg-white hover:text-red-500 hover:shadow-sm disabled:opacity-50" title="ลบ">{deletingId === contractor.contractor_id ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}</button>
+                        <button type="button" onClick={() => openDetails(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-transparent text-slate-400 transition hover:border-blue-200 hover:bg-white hover:text-blue-600 hover:shadow-sm" title="ดูรายละเอียด" aria-label={`ดูรายละเอียด ${contractor.name}`}><Eye size={16} /></button>
+                        <button type="button" onClick={() => openEdit(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-transparent text-slate-400 transition hover:border-orange-200 hover:bg-white hover:text-orange-600 hover:shadow-sm" title="แก้ไข"><Edit3 size={15} /></button>
+                        <button type="button" disabled={deletingId === contractor.contractor_id} onClick={() => handleDelete(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-transparent text-slate-300 transition hover:border-red-100 hover:bg-white hover:text-red-500 hover:shadow-sm disabled:opacity-50" title="ลบ">{deletingId === contractor.contractor_id ? <Loader2 size={15} className="animate-spin" /> : <Trash2 size={15} />}</button>
                       </div>
                     </td>
                   </tr>
@@ -455,7 +456,7 @@ export default function ContractorsWorkspace() {
           </table>
         </div>
 
-        <div className="divide-y divide-gray-100 lg:hidden">
+        <div className="divide-y divide-slate-100 lg:hidden">
           {filtered.map((contractor) => {
             const categories = parseCategories(contractor.work_categories);
             const status = contractor.status || "available";
@@ -464,18 +465,18 @@ export default function ContractorsWorkspace() {
                 <div className="flex items-start justify-between gap-3">
                   <div className="flex min-w-0 items-center gap-3">
                     <span className="grid h-11 w-11 shrink-0 place-items-center rounded-2xl bg-orange-100 font-extrabold text-orange-700">{contractor.name?.charAt(0) || <HardHat size={18} />}</span>
-                    <div className="min-w-0"><h4 className="truncate font-extrabold text-gray-900">{contractor.name}</h4><p className="mt-0.5 truncate text-xs text-gray-400">{contractor.nickname || contractor.contractor_id}</p></div>
+                    <div className="min-w-0"><h4 className="truncate font-extrabold text-slate-900">{contractor.name}</h4><p className="mt-0.5 truncate text-xs text-slate-400">{contractor.nickname || contractor.contractor_id}</p></div>
                   </div>
                   <StatusBadge status={status} />
                 </div>
-                <div className="mt-3 flex flex-wrap gap-1.5">{categories.length ? categories.map((category) => <span key={category} className="rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold text-blue-700">{category}</span>) : <span className="text-xs text-gray-400">ยังไม่ระบุหมวดงาน</span>}</div>
-                <div className="mt-4 grid gap-2 rounded-xl bg-gray-50 p-3 text-xs text-gray-600 sm:grid-cols-2">
-                  <div className="flex items-center gap-2"><Phone size={13} className="text-gray-400" /><span className="font-semibold">{contractor.phone}</span></div>
-                  <div className="flex items-center gap-2"><MapPin size={13} className="text-gray-400" /><span className="truncate">{contractor.service_area || "ยังไม่ระบุพื้นที่"}</span></div>
+                <div className="mt-3 flex flex-wrap gap-1.5">{categories.length ? categories.map((category) => <span key={category} className="rounded-lg bg-blue-50 px-2 py-1 text-xs font-bold text-blue-700">{category}</span>) : <span className="text-xs text-slate-400">ยังไม่ระบุหมวดงาน</span>}</div>
+                <div className="mt-4 grid gap-2 rounded-xl bg-slate-50 p-3 text-xs text-slate-600 sm:grid-cols-2">
+                  <div className="flex items-center gap-2"><Phone size={13} className="text-slate-400" /><span className="font-semibold">{contractor.phone}</span></div>
+                  <div className="flex items-center gap-2"><MapPin size={13} className="text-slate-400" /><span className="truncate">{contractor.service_area || "ยังไม่ระบุพื้นที่"}</span></div>
                 </div>
                 <div className="mt-3 flex items-center justify-end gap-2">
                   <button type="button" onClick={() => openDetails(contractor)} className="inline-flex h-9 items-center gap-1.5 rounded-xl border border-orange-200 bg-orange-50 px-3 text-xs font-bold text-orange-700"><Eye size={14} />ดูรายละเอียด</button>
-                  <button type="button" onClick={() => openEdit(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-gray-200 bg-white text-gray-500" title="แก้ไข" aria-label={`แก้ไข ${contractor.name}`}><Edit3 size={14} /></button>
+                  <button type="button" onClick={() => openEdit(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-slate-200 bg-white text-slate-500" title="แก้ไข" aria-label={`แก้ไข ${contractor.name}`}><Edit3 size={14} /></button>
                   <button type="button" disabled={deletingId === contractor.contractor_id} onClick={() => handleDelete(contractor)} className="grid h-9 w-9 place-items-center rounded-xl border border-red-100 bg-red-50 text-red-500">{deletingId === contractor.contractor_id ? <Loader2 size={14} className="animate-spin" /> : <Trash2 size={14} />}</button>
                 </div>
               </article>
@@ -486,7 +487,7 @@ export default function ContractorsWorkspace() {
           {!isLoading && !error && filtered.length === 0 && <TableState icon={<HardHat size={24} />} text={contractors.length ? "ไม่พบข้อมูลที่ตรงกับตัวกรอง" : "ยังไม่มีข้อมูลช่าง เริ่มต้นโดยกด “เพิ่มข้อมูลช่าง”"} />}
         </div>
 
-        {!isLoading && !error && contractors.length > 0 && <div className="flex items-center justify-between border-t border-gray-100 bg-gray-50/50 px-5 py-3 text-xs font-semibold text-gray-400"><span>ข้อมูลช่างทั้งหมด {contractors.length} รายการ</span><span>แสดง {filtered.length} รายการ</span></div>}
+        {!isLoading && !error && contractors.length > 0 && <div className="flex items-center justify-between border-t border-slate-100 bg-slate-50/50 px-5 py-3 text-xs font-semibold text-slate-400"><span>ข้อมูลช่างทั้งหมด {contractors.length} รายการ</span><span>แสดง {filtered.length} รายการ</span></div>}
           </section>
         </>
       ) : (
@@ -502,11 +503,10 @@ export default function ContractorsWorkspace() {
       )}
 
       {modalOpen && (
-        <div className="fixed inset-0 z-50 flex items-start justify-center overflow-y-auto bg-gray-950/45 p-3 backdrop-blur-sm sm:p-6">
-          <div className="my-auto w-full max-w-3xl overflow-hidden rounded-[26px] bg-white shadow-2xl">
-            <div className="flex items-center justify-between border-b border-gray-100 bg-gradient-to-r from-orange-50/80 to-white px-5 py-4 sm:px-6">
-              <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-600 text-white shadow-md shadow-orange-200"><HardHat size={19} /></span><div><h3 className="text-lg font-extrabold text-gray-950">{form.contractor_id ? "แก้ไขข้อมูลช่าง" : "เพิ่มข้อมูลช่าง"}</h3><p className="text-xs text-gray-400">ข้อมูลสำหรับสมุดรายชื่อช่างส่วนกลางของบริษัท</p></div></div>
-              <button type="button" onClick={() => setModalOpen(false)} className="grid h-9 w-9 place-items-center rounded-xl text-gray-400 hover:bg-gray-100 hover:text-gray-700" aria-label="ปิด"><X size={19} /></button>
+        <ModalFrame label="ข้อมูลช่าง" width="max-w-3xl">
+            <div className="flex items-center justify-between border-b border-slate-100 bg-gradient-to-r from-orange-50/80 to-white px-5 py-4 sm:px-6">
+              <div className="flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-600 text-white shadow-md shadow-orange-200"><HardHat size={19} /></span><div><h3 className="text-lg font-extrabold text-slate-950">{form.contractor_id ? "แก้ไขข้อมูลช่าง" : "เพิ่มข้อมูลช่าง"}</h3><p className="text-xs text-slate-400">ข้อมูลสำหรับสมุดรายชื่อช่างส่วนกลางของบริษัท</p></div></div>
+              <button type="button" onClick={() => setModalOpen(false)} className="grid h-9 w-9 place-items-center rounded-xl text-slate-400 hover:bg-slate-100 hover:text-slate-700" aria-label="ปิด"><X size={19} /></button>
             </div>
             <form onSubmit={handleSubmit}>
               <div className="max-h-[calc(100vh-190px)] space-y-5 overflow-y-auto p-5 sm:p-6">
@@ -519,11 +519,11 @@ export default function ContractorsWorkspace() {
                 </div>
 
                 <div className="space-y-2">
-                  <span className="block text-sm font-bold text-gray-700">หมวดงานที่รับทำ</span>
-                  <div className="flex flex-wrap gap-2 rounded-2xl border border-gray-200 p-3">
+                  <span className="block text-sm font-bold text-slate-700">หมวดงานที่รับทำ</span>
+                  <div className="flex flex-wrap gap-2 rounded-2xl border border-slate-200 p-3">
                     {workCategories.map((category) => {
                       const selected = form.work_categories.includes(category);
-                      return <button key={category} type="button" onClick={() => toggleCategory(category)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${selected ? "border-orange-300 bg-orange-50 text-orange-700" : "border-gray-200 bg-white text-gray-500 hover:border-orange-200"}`}>{category}</button>;
+                      return <button key={category} type="button" onClick={() => toggleCategory(category)} className={`rounded-full border px-3 py-1.5 text-xs font-semibold transition ${selected ? "border-orange-300 bg-orange-50 text-orange-700" : "border-slate-200 bg-white text-slate-500 hover:border-orange-200"}`}>{category}</button>;
                     })}
                   </div>
                 </div>
@@ -539,13 +539,12 @@ export default function ContractorsWorkspace() {
                 </div>
                 <Field label="หมายเหตุ"><textarea rows={3} value={form.notes} onChange={(event) => setField("notes", event.target.value)} className="form-input resize-none" placeholder="ข้อมูลเพิ่มเติม เช่น ความถนัด หรือช่วงเวลาที่สะดวกติดต่อ" /></Field>
               </div>
-              <div className="flex justify-end gap-2 border-t border-gray-100 bg-gray-50/80 px-5 py-4 sm:px-6">
-                <button type="button" onClick={() => setModalOpen(false)} className="rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-bold text-gray-600 hover:bg-gray-50">ยกเลิก</button>
+              <div className="flex justify-end gap-2 border-t border-slate-100 bg-slate-50/80 px-5 py-4 sm:px-6">
+                <button type="button" onClick={() => setModalOpen(false)} className="rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-600 hover:bg-slate-50">ยกเลิก</button>
                 <button disabled={saving} type="submit" className="inline-flex min-w-28 items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-700 disabled:cursor-wait disabled:opacity-60">{saving && <Loader2 size={16} className="animate-spin" />}{saving ? "กำลังบันทึก" : "บันทึกข้อมูล"}</button>
               </div>
             </form>
-          </div>
-        </div>
+          </ModalFrame>
       )}
     </div>
   );
@@ -601,27 +600,27 @@ function ContractorDetailsDialog({
             <div className="mt-2.5 flex min-h-12 flex-wrap items-center gap-2 rounded-2xl border border-blue-100 bg-blue-50/60 p-3">
               {categories.length ? categories.map((category) => (
                 <span key={category} className="rounded-xl bg-white px-3 py-1.5 text-xs font-extrabold text-blue-700 shadow-sm ring-1 ring-blue-100">{category}</span>
-              )) : <span className="text-sm text-gray-400">ยังไม่ได้ระบุหมวดงาน</span>}
+              )) : <span className="text-sm text-slate-400">ยังไม่ได้ระบุหมวดงาน</span>}
             </div>
           </section>
 
           <section>
             <SectionLabel icon={<Phone size={14} />} label="ข้อมูลติดต่อ" />
             <div className="mt-2.5 grid gap-3 sm:grid-cols-2">
-              <a href={`tel:${contractor.phone}`} className="group flex items-center gap-3 rounded-2xl border border-gray-200 p-3.5 transition hover:border-orange-200 hover:bg-orange-50/50">
+              <a href={`tel:${contractor.phone}`} className="group flex items-center gap-3 rounded-2xl border border-slate-200 p-3.5 transition hover:border-orange-200 hover:bg-orange-50/50">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600 transition group-hover:bg-orange-600 group-hover:text-white"><Phone size={17} /></span>
-                <span className="min-w-0"><span className="block text-xs font-bold text-gray-400">เบอร์โทรศัพท์</span><span className="mt-0.5 block truncate text-sm font-extrabold text-gray-900">{contractor.phone || "ยังไม่ระบุ"}</span></span>
+                <span className="min-w-0"><span className="block text-xs font-bold text-slate-400">เบอร์โทรศัพท์</span><span className="mt-0.5 block truncate text-sm font-extrabold text-slate-900">{contractor.phone || "ยังไม่ระบุ"}</span></span>
               </a>
-              <div className="flex items-center gap-3 rounded-2xl border border-gray-200 p-3.5">
+              <div className="flex items-center gap-3 rounded-2xl border border-slate-200 p-3.5">
                 <span className="grid h-10 w-10 shrink-0 place-items-center rounded-xl bg-emerald-50 text-emerald-600"><MessageCircle size={17} /></span>
-                <span className="min-w-0"><span className="block text-xs font-bold text-gray-400">LINE ID</span><span className="mt-0.5 block truncate text-sm font-extrabold text-gray-900">{contractor.line_id || "ยังไม่ระบุ"}</span></span>
+                <span className="min-w-0"><span className="block text-xs font-bold text-slate-400">LINE ID</span><span className="mt-0.5 block truncate text-sm font-extrabold text-slate-900">{contractor.line_id || "ยังไม่ระบุ"}</span></span>
               </div>
             </div>
           </section>
 
           <section>
             <SectionLabel icon={<NotebookText size={14} />} label="รายละเอียดการรับงาน" />
-            <div className="mt-2.5 grid overflow-hidden rounded-2xl border border-gray-200 sm:grid-cols-2">
+            <div className="mt-2.5 grid overflow-hidden rounded-2xl border border-slate-200 sm:grid-cols-2">
               <DetailItem icon={<MapPin size={16} />} label="พื้นที่รับงาน" value={contractor.service_area || "ยังไม่ระบุ"} />
               <DetailItem icon={<BriefcaseBusiness size={16} />} label="รูปแบบรับงาน" value={employmentLabels[contractor.employment_type || "unspecified"] || "ยังไม่ระบุ"} />
               <DetailItem icon={<UsersRound size={16} />} label="ขนาดทีม" value={teamSize > 0 ? `${teamSize} คน` : "ยังไม่ระบุ"} />
@@ -632,19 +631,19 @@ function ContractorDetailsDialog({
           <div className="grid gap-3 sm:grid-cols-2">
             <section className="rounded-2xl border border-orange-100 bg-gradient-to-br from-orange-50 to-amber-50/40 p-4">
               <SectionLabel icon={<Banknote size={14} />} label="ราคา / เงื่อนไขเบื้องต้น" tone="orange" />
-              <p className="mt-2 text-sm font-bold leading-6 text-gray-800">{contractor.rate_note || "ยังไม่ได้ระบุราคา"}</p>
+              <p className="mt-2 text-sm font-bold leading-6 text-slate-800">{contractor.rate_note || "ยังไม่ได้ระบุราคา"}</p>
             </section>
-            <section className="rounded-2xl border border-gray-200 bg-gray-50/70 p-4">
+            <section className="rounded-2xl border border-slate-200 bg-slate-50/70 p-4">
               <SectionLabel icon={<NotebookText size={14} />} label="หมายเหตุ" />
-              <p className="mt-2 whitespace-pre-wrap text-sm font-medium leading-6 text-gray-600">{contractor.notes || "ไม่มีหมายเหตุเพิ่มเติม"}</p>
+              <p className="mt-2 whitespace-pre-wrap text-sm font-medium leading-6 text-slate-600">{contractor.notes || "ไม่มีหมายเหตุเพิ่มเติม"}</p>
             </section>
           </div>
         </div>
 
-        <div className="flex flex-col-reverse gap-2 border-t border-gray-100 bg-gray-50/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
-          <span className="hidden text-xs font-semibold text-gray-400 sm:block">ข้อมูลจากฐานข้อมูลช่างส่วนกลาง</span>
+        <div className="flex flex-col-reverse gap-2 border-t border-slate-100 bg-slate-50/80 px-5 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-7">
+          <span className="hidden text-xs font-semibold text-slate-400 sm:block">ข้อมูลจากฐานข้อมูลช่างส่วนกลาง</span>
           <div className="flex gap-2">
-            <button type="button" onClick={onClose} className="h-10 flex-1 rounded-xl border border-gray-200 bg-white px-4 text-sm font-bold text-gray-600 transition hover:bg-gray-100 sm:flex-none">ปิด</button>
+            <button type="button" onClick={onClose} className="h-10 flex-1 rounded-xl border border-slate-200 bg-white px-4 text-sm font-bold text-slate-600 transition hover:bg-slate-100 sm:flex-none">ปิด</button>
             <button type="button" onClick={onEdit} className="inline-flex h-10 flex-1 items-center justify-center gap-2 rounded-xl bg-orange-600 px-4 text-sm font-bold text-white shadow-md shadow-orange-200 transition hover:bg-orange-700 sm:flex-none"><Edit3 size={15} />แก้ไขข้อมูล</button>
           </div>
         </div>
@@ -654,27 +653,27 @@ function ContractorDetailsDialog({
 }
 
 function SectionLabel({ icon, label, tone = "gray" }: { icon: React.ReactNode; label: string; tone?: "gray" | "orange" }) {
-  return <div className={`flex items-center gap-1.5 text-xs font-extrabold ${tone === "orange" ? "text-orange-700" : "text-gray-700"}`}>{icon}{label}</div>;
+  return <div className={`flex items-center gap-1.5 text-xs font-extrabold ${tone === "orange" ? "text-orange-700" : "text-slate-700"}`}>{icon}{label}</div>;
 }
 
 function DetailItem({ icon, label, value }: { icon: React.ReactNode; label: string; value: string }) {
   return (
-    <div className="flex min-h-20 items-start gap-3 border-b border-gray-100 p-4 last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0">
-      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-gray-100 text-gray-500">{icon}</span>
-      <div className="min-w-0"><div className="text-xs font-bold text-gray-400">{label}</div><div className="mt-1 break-words text-sm font-bold leading-5 text-gray-800">{value}</div></div>
+    <div className="flex min-h-20 items-start gap-3 border-b border-slate-100 p-4 last:border-b-0 sm:[&:nth-child(odd)]:border-r sm:[&:nth-last-child(-n+2)]:border-b-0">
+      <span className="grid h-9 w-9 shrink-0 place-items-center rounded-xl bg-slate-100 text-slate-500">{icon}</span>
+      <div className="min-w-0"><div className="text-xs font-bold text-slate-400">{label}</div><div className="mt-1 break-words text-sm font-bold leading-5 text-slate-800">{value}</div></div>
     </div>
   );
 }
 
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
-  return <label className="block space-y-2"><span className="text-sm font-bold text-gray-700">{label}</span>{children}</label>;
+  return <label className="block space-y-2"><span className="text-sm font-bold text-slate-700">{label}</span>{children}</label>;
 }
 
 function StatusBadge({ status }: { status: string }) {
   const styles: Record<string, string> = {
     available: "bg-emerald-50 text-emerald-700 ring-emerald-200",
     reserve: "bg-amber-50 text-amber-700 ring-amber-200",
-    inactive: "bg-gray-100 text-gray-600 ring-gray-200",
+    inactive: "bg-slate-100 text-slate-600 ring-slate-200",
   };
   return <span className={`inline-flex items-center gap-1.5 whitespace-nowrap rounded-full px-2.5 py-1 text-xs font-extrabold ring-1 ${styles[status] || styles.available}`}><span className="h-1.5 w-1.5 rounded-full bg-current opacity-70" />{statusLabels[status] || statusLabels.available}</span>;
 }
@@ -686,13 +685,13 @@ function StatCard({ icon: Icon, label, detail, value, tone }: { icon: typeof Use
     blue: { icon: "bg-blue-50 text-blue-600 ring-blue-100", glow: "bg-blue-100" },
   };
   return (
-    <div className="group relative isolate overflow-hidden rounded-2xl border border-gray-200/90 bg-white p-4 shadow-[0_5px_20px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-gray-300 hover:shadow-lg">
+    <div className="group relative isolate overflow-hidden rounded-2xl border border-slate-200/90 bg-white p-4 shadow-[0_5px_20px_rgba(15,23,42,0.04)] transition hover:-translate-y-0.5 hover:border-slate-300 hover:shadow-lg">
       <span className={`absolute -right-6 -top-8 -z-10 h-24 w-24 rounded-full opacity-30 blur-2xl ${styles[tone].glow}`} />
       <div className="flex items-center gap-3.5">
         <span className={`grid h-11 w-11 shrink-0 place-items-center rounded-xl ring-1 transition group-hover:scale-105 ${styles[tone].icon}`}><Icon size={20} strokeWidth={2.1} /></span>
         <div className="min-w-0 flex-1">
-          <div className="flex items-baseline justify-between gap-3"><div className="text-sm font-extrabold text-gray-800">{label}</div><div className="text-2xl font-black tracking-tight text-gray-950">{value}</div></div>
-          <div className="mt-0.5 text-xs font-medium text-gray-400">{detail}</div>
+          <div className="flex items-baseline justify-between gap-3"><div className="text-sm font-extrabold text-slate-800">{label}</div><div className="text-2xl font-black tracking-tight text-slate-950">{value}</div></div>
+          <div className="mt-0.5 text-xs font-medium text-slate-400">{detail}</div>
         </div>
       </div>
     </div>
@@ -701,8 +700,8 @@ function StatCard({ icon: Icon, label, detail, value, tone }: { icon: typeof Use
 
 function TableState({ icon, text, tone = "default" }: { icon: React.ReactNode; text: string; tone?: "default" | "error" }) {
   return (
-    <div className={`flex min-h-44 flex-col items-center justify-center px-6 py-10 text-center text-sm font-semibold ${tone === "error" ? "text-red-600" : "text-gray-400"}`}>
-      <span className={`mb-3 grid h-12 w-12 place-items-center rounded-2xl ${tone === "error" ? "bg-red-50" : "bg-gray-50 text-gray-300"}`}>{icon}</span>
+    <div className={`flex min-h-44 flex-col items-center justify-center px-6 py-10 text-center text-sm font-semibold ${tone === "error" ? "text-red-600" : "text-slate-400"}`}>
+      <span className={`mb-3 grid h-12 w-12 place-items-center rounded-2xl ${tone === "error" ? "bg-red-50" : "bg-slate-50 text-slate-300"}`}>{icon}</span>
       {text}
     </div>
   );

@@ -23,9 +23,9 @@ export function NoteUploadProgress({ tasks, retry }: { tasks: NoteUploadTask[]; 
           failed: task.error || "อัปโหลดไม่สำเร็จ",
         };
         return (
-          <li key={task.id} className="rounded-lg border border-gray-200 p-2 text-xs">
+          <li key={task.id} className="rounded-lg border border-slate-200 p-2 text-xs">
             <span className="block break-all font-semibold">{task.file.name}</span>
-            <span className={task.status === "failed" ? "text-red-700" : "text-gray-600"}>{labels[task.status]}</span>
+            <span className={task.status === "failed" ? "text-red-700" : "text-slate-600"}>{labels[task.status]}</span>
             {task.status === "uploading" && (
               <progress className="block w-full" max={100} value={task.percent} aria-label={task.file.name} />
             )}

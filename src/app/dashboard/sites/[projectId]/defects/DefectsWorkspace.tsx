@@ -195,8 +195,8 @@ function SectionHeader({
         <Icon size={19} />
       </span>
       <div>
-        <h3 className="text-lg font-bold text-gray-900">{title}</h3>
-        <p className="mt-1 text-sm text-gray-500">{description}</p>
+        <h3 className="text-lg font-bold text-slate-900">{title}</h3>
+        <p className="mt-1 text-sm text-slate-500">{description}</p>
       </div>
     </div>
   );
@@ -204,9 +204,9 @@ function SectionHeader({
 
 function EmptyState({ title, description }: { title: string; description: string }) {
   return (
-    <div className="rounded-lg border border-dashed border-gray-200 bg-gray-50 px-4 py-8 text-center">
-      <div className="font-bold text-gray-900">{title}</div>
-      <p className="mt-1 text-sm text-gray-500">{description}</p>
+    <div className="rounded-lg border border-dashed border-slate-200 bg-slate-50 px-4 py-8 text-center">
+      <div className="font-bold text-slate-900">{title}</div>
+      <p className="mt-1 text-sm text-slate-500">{description}</p>
     </div>
   );
 }
@@ -479,27 +479,27 @@ export function DefectsWorkspace({
   return (
     <div className="space-y-5">
       <div className="pmc-stat-scroll grid gap-3 md:grid-cols-4">
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
-          <div className="text-xs font-semibold text-gray-500">รอบตรวจทั้งหมด</div>
-          <div className="mt-2 text-2xl font-bold text-gray-900">{rounds.length}</div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <div className="text-xs font-semibold text-slate-500">รอบตรวจทั้งหมด</div>
+          <div className="mt-2 text-2xl font-bold text-slate-900">{rounds.length}</div>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
-          <div className="text-xs font-semibold text-gray-500">รายการในรอบนี้</div>
-          <div className="mt-2 text-2xl font-bold text-gray-900">{roundItems.length}</div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <div className="text-xs font-semibold text-slate-500">รายการในรอบนี้</div>
+          <div className="mt-2 text-2xl font-bold text-slate-900">{roundItems.length}</div>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
-          <div className="text-xs font-semibold text-gray-500">คงค้าง</div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <div className="text-xs font-semibold text-slate-500">คงค้าง</div>
           <div className="mt-2 text-2xl font-bold text-red-600">{openItems.length}</div>
         </div>
-        <div className="rounded-lg border border-gray-200 bg-white p-4">
-          <div className="text-xs font-semibold text-gray-500">หลักฐานรับทราบ</div>
+        <div className="rounded-lg border border-slate-200 bg-white p-4">
+          <div className="text-xs font-semibold text-slate-500">หลักฐานรับทราบ</div>
           <div className="mt-2 text-2xl font-bold text-emerald-700">{roundEvidence.length}</div>
         </div>
       </div>
 
       {isPending && (
-        <div role="status" aria-label="กำลังดำเนินการ" className="rounded-lg border border-gray-200 bg-white px-4 py-3">
-          <div aria-hidden="true" className="h-4 w-48 max-w-full rounded bg-gray-200 motion-safe:animate-pulse" />
+        <div role="status" aria-label="กำลังดำเนินการ" className="rounded-lg border border-slate-200 bg-white px-4 py-3">
+          <div aria-hidden="true" className="h-4 w-48 max-w-full rounded bg-slate-200 motion-safe:animate-pulse" />
         </div>
       )}
 
@@ -509,13 +509,13 @@ export function DefectsWorkspace({
         </div>
       )}
 
-      <div className="rounded-lg border border-gray-200 bg-white shadow-sm">
-        <div className="border-b border-gray-100 p-4">
+      <div className="rounded-lg border border-slate-200 bg-white shadow-sm">
+        <div className="border-b border-slate-100 p-4">
           <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
             <div className="min-w-0">
               <div className="text-xs font-semibold uppercase tracking-wide text-orange-600">Defect workflow</div>
-              <h3 className="mt-1 truncate text-xl font-bold text-gray-900">{selectedRound?.title || "ยังไม่ได้เลือกรอบตรวจ"}</h3>
-              <p className="mt-1 text-sm text-gray-500">{projectName} · ทำงานตามลำดับแท็บจากซ้ายไปขวา</p>
+              <h3 className="mt-1 truncate text-xl font-bold text-slate-900">{selectedRound?.title || "ยังไม่ได้เลือกรอบตรวจ"}</h3>
+              <p className="mt-1 text-sm text-slate-500">{projectName} · ทำงานตามลำดับแท็บจากซ้ายไปขวา</p>
             </div>
             <div className="flex flex-wrap items-center gap-2">
               {selectedRound ? (
@@ -527,7 +527,7 @@ export function DefectsWorkspace({
               <button
                 type="button"
                 onClick={() => mutate()}
-                className="inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 transition hover:bg-gray-50"
+                className="inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 transition hover:bg-slate-50"
               >
                 <RefreshCw size={16} />
                 รีเฟรช
@@ -536,7 +536,7 @@ export function DefectsWorkspace({
           </div>
         </div>
 
-        <div className="flex gap-1 overflow-x-auto border-b border-gray-100 bg-gray-50/70 p-2 [&>*]:shrink-0 md:grid md:grid-cols-5 md:[&>*]:shrink">
+        <div className="flex gap-1 overflow-x-auto border-b border-slate-100 bg-slate-50/70 p-2 [&>*]:shrink-0 md:grid md:grid-cols-5 md:[&>*]:shrink">
           {TABS.map((tab) => {
             const Icon = tab.icon;
             const state = stepState(tab.key, selectedRound, roundItems.length, roundEvidence.length);
@@ -551,8 +551,8 @@ export function DefectsWorkspace({
                   active
                     ? "bg-white text-orange-700 shadow-sm ring-1 ring-orange-200"
                     : state === "locked"
-                      ? "text-gray-400"
-                      : "text-gray-600 hover:bg-white hover:text-gray-900"
+                      ? "text-slate-400"
+                      : "text-slate-600 hover:bg-white hover:text-slate-900"
                 }`}
               >
                 <span className={`grid h-8 w-8 shrink-0 place-items-center rounded-lg ${
@@ -560,7 +560,7 @@ export function DefectsWorkspace({
                     ? "bg-emerald-50 text-emerald-600"
                     : active
                       ? "bg-orange-50 text-orange-600"
-                      : "bg-white text-gray-400"
+                      : "bg-white text-slate-400"
                 }`}>
                   {state === "done" ? <CheckCircle2 size={17} /> : state === "locked" ? <Lock size={15} /> : <Icon size={17} />}
                 </span>
@@ -576,23 +576,23 @@ export function DefectsWorkspace({
         <div className="p-4 lg:p-5">
           {activeTab === "rounds" && (
             <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
-              <form action={(formData) => run(createRound, formData)} className="rounded-lg border border-gray-200 p-4">
+              <form action={(formData) => run(createRound, formData)} className="rounded-lg border border-slate-200 p-4">
                 <SectionHeader icon={Plus} title="สร้างรอบตรวจส่งมอบ" description="เริ่มรอบใหม่เมื่อตรวจบ้านกับลูกค้า หรือเมื่อลูกค้าแจ้งเพิ่มหลังรับทราบรอบก่อนหน้า" />
                 <div className="mt-4 space-y-3">
-                  <input name="title" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="เช่น ตรวจส่งมอบครั้งที่ 1" />
-                  <input name="inspection_date" type="date" defaultValue={todayInputValue()} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" />
-                  <input name="extension_days" type="number" min="0" step="1" defaultValue="0" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="จำนวนวันที่ต้องบวกเพิ่ม" />
-                  <input name="inspector_name" className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้ตรวจ/วิศวกร" />
-                  <input name="client_name" defaultValue={clientName || ""} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="ชื่อลูกค้า/ผู้แทน" />
-                  <textarea name="notes" rows={3} className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="หมายเหตุรอบตรวจ" />
-                  <button disabled={isPending} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gray-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-gray-800 disabled:opacity-60">
+                  <input name="title" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="เช่น ตรวจส่งมอบครั้งที่ 1" />
+                  <input name="inspection_date" type="date" defaultValue={todayInputValue()} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" />
+                  <input name="extension_days" type="number" min="0" step="1" defaultValue="0" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="จำนวนวันที่ต้องบวกเพิ่ม" />
+                  <input name="inspector_name" className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้ตรวจ/วิศวกร" />
+                  <input name="client_name" defaultValue={clientName || ""} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="ชื่อลูกค้า/ผู้แทน" />
+                  <textarea name="notes" rows={3} className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="หมายเหตุรอบตรวจ" />
+                  <button disabled={isPending} className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-900 px-4 py-2 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60">
                     <Plus size={16} />
                     สร้างรอบตรวจ
                   </button>
                 </div>
               </form>
 
-              <div className="rounded-lg border border-gray-200 p-4">
+              <div className="rounded-lg border border-slate-200 p-4">
                 <SectionHeader icon={FileText} title="เลือกรอบตรวจ" description="เลือกเอกสารที่ต้องการเพิ่มรายการ ออก PDF หรือแนบหลักฐานรับทราบ" />
                 <div className="mt-4 space-y-3">
                   {rounds.length === 0 ? (
@@ -604,12 +604,12 @@ export function DefectsWorkspace({
                         key={round.round_id}
                         type="button"
                         onClick={() => setSelectedRoundId(round.round_id)}
-                        className={`w-full rounded-lg border p-3 text-left transition ${active ? "border-orange-300 bg-orange-50/50 ring-2 ring-orange-100" : "border-gray-200 hover:bg-gray-50"}`}
+                        className={`w-full rounded-lg border p-3 text-left transition ${active ? "border-orange-300 bg-orange-50/50 ring-2 ring-orange-100" : "border-slate-200 hover:bg-slate-50"}`}
                       >
                         <div className="flex items-center justify-between gap-3">
                           <div className="min-w-0">
-                            <div className="truncate font-bold text-gray-900">{round.document_no || round.round_id} - {round.title || "รอบตรวจ"}</div>
-                            <div className="mt-1 text-xs text-gray-500">{round.inspection_date || "-"} · {round.inspector_name || "ยังไม่ระบุผู้ตรวจ"}</div>
+                            <div className="truncate font-bold text-slate-900">{round.document_no || round.round_id} - {round.title || "รอบตรวจ"}</div>
+                            <div className="mt-1 text-xs text-slate-500">{round.inspection_date || "-"} · {round.inspector_name || "ยังไม่ระบุผู้ตรวจ"}</div>
                           </div>
                           <span className={`shrink-0 rounded-full border px-2 py-1 text-xs font-semibold ${statusClass(round.status)}`}>
                             {statusLabel(round.status)}
@@ -626,20 +626,20 @@ export function DefectsWorkspace({
           {activeTab === "items" && (
             <div className="grid gap-5 xl:grid-cols-[460px_minmax(0,1fr)]">
               {selectedRound && !locked ? (
-                <form onSubmit={(event) => void saveWithPhotos(event, "before")} data-no-global-loading="true" className="rounded-lg border border-gray-200 p-4">
+                <form onSubmit={(event) => void saveWithPhotos(event, "before")} data-no-global-loading="true" className="rounded-lg border border-slate-200 p-4">
                   <SectionHeader icon={Camera} title="เพิ่มจุดที่ลูกค้าชี้" description="กรอกหนึ่งรายการต่อหนึ่งจุด พร้อมรูปก่อนแก้เพื่อใช้ในรายงาน PDF" />
                   <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-1">
-                    <input name="zone" required className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="พื้นที่/โซน เช่น ห้องน้ำ - 1" />
-                    <select name="discipline" defaultValue="AR" className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200">
+                    <input name="zone" required className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="พื้นที่/โซน เช่น ห้องน้ำ - 1" />
+                    <select name="discipline" defaultValue="AR" className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200">
                       {DISCIPLINES.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                     </select>
-                    <input name="work_category" className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="งาน เช่น ผนัง, พื้น, หน้าต่าง" />
-                    <input name="owner" className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้แก้ไข/ทีมรับผิดชอบ" />
-                    <textarea name="description" required rows={3} className="md:col-span-2 xl:col-span-1 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="รายละเอียดรายการที่ต้องแก้ไข" />
-                    <textarea name="cause" rows={2} className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="สาเหตุ/ข้อมูลประกอบ" />
-                    <textarea name="remarks" rows={2} className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="หมายเหตุ" />
-                    <input name="due_date" type="date" className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" />
-                    <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50">
+                    <input name="work_category" className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="งาน เช่น ผนัง, พื้น, หน้าต่าง" />
+                    <input name="owner" className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้แก้ไข/ทีมรับผิดชอบ" />
+                    <textarea name="description" required rows={3} className="md:col-span-2 xl:col-span-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="รายละเอียดรายการที่ต้องแก้ไข" />
+                    <textarea name="cause" rows={2} className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="สาเหตุ/ข้อมูลประกอบ" />
+                    <textarea name="remarks" rows={2} className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" placeholder="หมายเหตุ" />
+                    <input name="due_date" type="date" className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200" />
+                    <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">
                       <Upload size={16} />
                       รูปก่อนแก้
                       <input name="before_photos" type="file" accept="image/*" multiple disabled={photoSaving} className="sr-only" onChange={() => { pendingPhotos.current = null; }} />
@@ -666,11 +666,11 @@ export function DefectsWorkspace({
 
           {activeTab === "document" && (
             <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
-              <div className="rounded-lg border border-gray-200 p-4">
+              <div className="rounded-lg border border-slate-200 p-4">
                 <SectionHeader icon={Printer} title="ออกเอกสารให้ลูกค้า" description="ระบบจะสร้าง PDF ทางการพร้อมโลโก้บริษัท และเปิด print dialog ให้ทันที" />
-                <div className="mt-4 space-y-3 text-sm text-gray-600">
-                  <div className="rounded-lg bg-gray-50 p-3">
-                    <div className="font-bold text-gray-900">{selectedRound?.document_no || "ยังไม่มีเลขเอกสาร"}</div>
+                <div className="mt-4 space-y-3 text-sm text-slate-600">
+                  <div className="rounded-lg bg-slate-50 p-3">
+                    <div className="font-bold text-slate-900">{selectedRound?.document_no || "ยังไม่มีเลขเอกสาร"}</div>
                     <div className="mt-1">{roundItems.length} รายการ · คงค้าง {openItems.length} รายการ</div>
                   </div>
                   {selectedRound?.pdf_url ? (
@@ -689,7 +689,7 @@ export function DefectsWorkspace({
                     ออก PDF / Print
                   </button>
                   {locked ? <p className="text-xs text-emerald-700">รอบนี้ล็อกแล้ว ไม่สามารถออกเอกสารทับได้</p> : null}
-                  {!selectedRound || roundItems.length === 0 ? <p className="text-xs text-gray-500">ต้องเลือกรอบตรวจและมีรายการ defect อย่างน้อย 1 รายการก่อน</p> : null}
+                  {!selectedRound || roundItems.length === 0 ? <p className="text-xs text-slate-500">ต้องเลือกรอบตรวจและมีรายการ defect อย่างน้อย 1 รายการก่อน</p> : null}
                 </div>
               </div>
               <DefectList items={roundItems} compact />
@@ -722,23 +722,23 @@ export function DefectsWorkspace({
                     {acknowledgementUrl ? <p className="mt-3 break-all text-xs font-semibold text-orange-800">{acknowledgementUrl}</p> : null}
                   </div>
 
-                  <form data-no-global-loading="true" onSubmit={(event) => void acknowledge(event)} className="rounded-lg border border-gray-200 p-4">
+                  <form data-no-global-loading="true" onSubmit={(event) => void acknowledge(event)} className="rounded-lg border border-slate-200 p-4">
                     <SectionHeader icon={ShieldCheck} title="แนบหลักฐานแทนลิงก์" description="ใช้กรณีลูกค้าตอบในแชทอยู่แล้ว แนบรูปแล้วระบบจะล็อกรอบตรวจนี้เหมือนกัน" />
                     <div className="mt-4 grid gap-3 md:grid-cols-2 xl:grid-cols-1">
-                      <select name="channel" defaultValue="LINE" className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200">
+                      <select name="channel" defaultValue="LINE" className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200">
                         <option value="LINE">LINE</option>
                         <option value="WhatsApp">WhatsApp</option>
                         <option value="Email">Email</option>
                         <option value="Other">อื่น ๆ</option>
                       </select>
-                      <input name="acknowledged_date" type="date" defaultValue={todayInputValue()} className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200" />
-                      <input name="acknowledged_by" defaultValue={clientName || ""} className="rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200" placeholder="ผู้ที่ตอบรับในแชท" />
-                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 px-3 py-2 text-sm font-semibold text-gray-600 hover:bg-gray-50">
+                      <input name="acknowledged_date" type="date" defaultValue={todayInputValue()} className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200" />
+                      <input name="acknowledged_by" defaultValue={clientName || ""} className="rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200" placeholder="ผู้ที่ตอบรับในแชท" />
+                      <label className="flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-slate-50">
                         <Upload size={16} />
                         แคปหน้าจอแชท
                         <input name="evidence" type="file" accept="image/*" multiple disabled={photoSaving} className="sr-only" onChange={event => prepareAcknowledgement(event.currentTarget)} />
                       </label>
-                      <textarea name="notes" rows={2} className="md:col-span-2 xl:col-span-1 rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200" placeholder="หมายเหตุ เช่น ลูกค้าตอบว่า รับทราบตามเอกสาร" />
+                      <textarea name="notes" rows={2} className="md:col-span-2 xl:col-span-1 rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-emerald-200" placeholder="หมายเหตุ เช่น ลูกค้าตอบว่า รับทราบตามเอกสาร" />
                     </div>
                     {photoTarget === "acknowledgement" && <div className="mt-3"><DefectPhotoProgress files={photoProgress} /></div>}
                     <button disabled={isPending || photoSaving} className="mt-4 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-emerald-600 px-4 py-2 text-sm font-semibold text-white transition hover:bg-emerald-700 disabled:opacity-60">
@@ -748,9 +748,9 @@ export function DefectsWorkspace({
                   </form>
                 </div>
               ) : (
-                <div className="rounded-lg border border-gray-200 p-4">
+                <div className="rounded-lg border border-slate-200 p-4">
                   <SectionHeader icon={ShieldCheck} title="หลักฐานรับทราบ" description="รอบที่ล็อกแล้วจะแสดงหลักฐานด้านขวา หากยังไม่มี PDF ให้ไปแท็บเอกสารก่อน" />
-                  <div className="mt-4 rounded-lg bg-gray-50 p-3 text-sm text-gray-600">
+                  <div className="mt-4 rounded-lg bg-slate-50 p-3 text-sm text-slate-600">
                     {locked ? "รอบตรวจนี้บันทึกการรับทราบแล้ว" : "ต้องออก PDF ก่อนจึงจะแนบหลักฐานรับทราบได้"}
                   </div>
                   {customerListAcknowledged && selectedRound?.acknowledged_by ? (
@@ -759,7 +759,7 @@ export function DefectsWorkspace({
                     </div>
                   ) : null}
                   {acknowledgementUrl ? (
-                    <a href={acknowledgementUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-bold text-gray-700 hover:bg-gray-50">
+                    <a href={acknowledgementUrl} target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-700 hover:bg-slate-50">
                       <FileText size={16} />
                       เปิดลิงก์รับทราบ
                     </a>
@@ -830,16 +830,16 @@ export function DefectsWorkspace({
 
 function DefectList({ items, compact = false }: { items: DefectItem[]; compact?: boolean }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white">
-      <div className="border-b border-gray-100 p-4">
-        <div className="flex items-center gap-2 text-sm font-bold text-gray-900">
+    <div className="rounded-lg border border-slate-200 bg-white">
+      <div className="border-b border-slate-100 p-4">
+        <div className="flex items-center gap-2 text-sm font-bold text-slate-900">
           <AlertCircle size={18} className="text-red-600" />
           รายการ defect ในรอบนี้
         </div>
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[720px] text-left text-sm">
-          <thead className="bg-gray-50 text-xs text-gray-500">
+          <thead className="bg-slate-50 text-xs text-slate-500">
             <tr>
               <th className="px-4 py-3 font-semibold">No.</th>
               <th className="px-4 py-3 font-semibold">พื้นที่ / รายการ</th>
@@ -848,18 +848,18 @@ function DefectList({ items, compact = false }: { items: DefectItem[]; compact?:
               <th className="px-4 py-3 font-semibold">สถานะ</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {items.map((item) => (
               <tr key={item.item_id} className="align-top">
-                <td className="px-4 py-4 font-semibold text-gray-500">{item.item_no}</td>
+                <td className="px-4 py-4 font-semibold text-slate-500">{item.item_no}</td>
                 <td className="px-4 py-4">
-                  <div className="font-bold text-gray-900">{item.zone || "-"}</div>
-                  <div className="mt-1 text-gray-700">{item.description || "-"}</div>
-                  {!compact && item.cause ? <div className="mt-1 text-xs text-gray-500">สาเหตุ: {item.cause}</div> : null}
-                  {!compact && item.remarks ? <div className="mt-1 text-xs text-gray-500">หมายเหตุ: {item.remarks}</div> : null}
+                  <div className="font-bold text-slate-900">{item.zone || "-"}</div>
+                  <div className="mt-1 text-slate-700">{item.description || "-"}</div>
+                  {!compact && item.cause ? <div className="mt-1 text-xs text-slate-500">สาเหตุ: {item.cause}</div> : null}
+                  {!compact && item.remarks ? <div className="mt-1 text-xs text-slate-500">หมายเหตุ: {item.remarks}</div> : null}
                 </td>
-                <td className="px-4 py-4 text-gray-600">{item.discipline || "-"}</td>
-                <td className="px-4 py-4 text-xs text-gray-500">
+                <td className="px-4 py-4 text-slate-600">{item.discipline || "-"}</td>
+                <td className="px-4 py-4 text-xs text-slate-500">
                   ก่อนแก้ {parsePhotoCount(item.before_photos_json)} รูป<br />
                   หลังแก้ {parsePhotoCount(item.after_photos_json)} รูป
                 </td>
@@ -886,15 +886,15 @@ function DefectList({ items, compact = false }: { items: DefectItem[]; compact?:
 
 function EvidenceList({ evidence }: { evidence: DefectEvidence[] }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white p-4">
+    <div className="rounded-lg border border-slate-200 bg-white p-4">
       <SectionHeader icon={ShieldCheck} title="หลักฐานที่แนบแล้ว" description="ใช้เป็นหลักฐานว่าฝั่งวิศวกรได้รับข้อความรับทราบจากลูกค้า" />
       <div className="mt-4 grid gap-2">
         {evidence.length === 0 ? (
           <EmptyState title="ยังไม่มีหลักฐานรับทราบ" description="แนบรูปแชทหลังออก PDF แล้ว" />
         ) : evidence.map((item) => (
-          <a key={item.evidence_id} href={String(item.file_url || "#")} target="_blank" rel="noreferrer" className="rounded-lg border border-gray-200 p-3 text-sm hover:bg-gray-50">
-            <div className="font-semibold text-gray-900">{item.file_name || "หลักฐาน"}</div>
-            <div className="mt-1 text-xs text-gray-500">{item.channel || "-"} · {item.acknowledged_by || "-"} · {item.acknowledged_date || "-"}</div>
+          <a key={item.evidence_id} href={String(item.file_url || "#")} target="_blank" rel="noreferrer" className="rounded-lg border border-slate-200 p-3 text-sm hover:bg-slate-50">
+            <div className="font-semibold text-slate-900">{item.file_name || "หลักฐาน"}</div>
+            <div className="mt-1 text-xs text-slate-500">{item.channel || "-"} · {item.acknowledged_by || "-"} · {item.acknowledged_date || "-"}</div>
           </a>
         ))}
       </div>
@@ -918,26 +918,26 @@ function TrackingList({
   photoProgress: PhotoProgress[];
 }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-white">
-      <div className="border-b border-gray-100 p-4">
+    <div className="rounded-lg border border-slate-200 bg-white">
+      <div className="border-b border-slate-100 p-4">
         <SectionHeader icon={CheckCircle2} title="ติดตามการแก้ไข" description="อัปเดตสถานะ ผู้รับผิดชอบ และแนบรูปหลังแก้เป็นหลักฐานปิดงาน" />
       </div>
       <div className="overflow-x-auto">
         <table className="w-full min-w-[980px] text-left text-sm">
-          <thead className="bg-gray-50 text-xs text-gray-500">
+          <thead className="bg-slate-50 text-xs text-slate-500">
             <tr>
               <th className="px-4 py-3 font-semibold">รายการ</th>
               <th className="px-4 py-3 font-semibold">สถานะปัจจุบัน</th>
               <th className="px-4 py-3 font-semibold">อัปเดตงานแก้ไข</th>
             </tr>
           </thead>
-          <tbody className="divide-y divide-gray-100">
+          <tbody className="divide-y divide-slate-100">
             {items.map((item) => (
               <tr key={item.item_id} className="align-top">
                 <td className="px-4 py-4">
-                  <div className="text-xs font-semibold text-gray-400">#{item.item_no} · {item.zone || "-"}</div>
-                  <div className="mt-1 font-bold text-gray-900">{item.description || "-"}</div>
-                  <div className="mt-1 text-xs text-gray-500">ผู้แก้ไข: {item.owner || "-"} · รูปหลังแก้ {parsePhotoCount(item.after_photos_json)} รูป</div>
+                  <div className="text-xs font-semibold text-slate-400">#{item.item_no} · {item.zone || "-"}</div>
+                  <div className="mt-1 font-bold text-slate-900">{item.description || "-"}</div>
+                  <div className="mt-1 text-xs text-slate-500">ผู้แก้ไข: {item.owner || "-"} · รูปหลังแก้ {parsePhotoCount(item.after_photos_json)} รูป</div>
                 </td>
                 <td className="px-4 py-4">
                   <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${statusClass(item.status)}`}>
@@ -948,20 +948,20 @@ function TrackingList({
                   <form onSubmit={onSubmit} data-no-global-loading="true" className="grid min-w-[360px] gap-2">
                     <input type="hidden" name="item_id" value={item.item_id} />
                     <div className="grid grid-cols-2 gap-2">
-                      <select name="status" defaultValue={String(item.status || "open")} className="rounded-lg border border-gray-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200">
+                      <select name="status" defaultValue={String(item.status || "open")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200">
                         {Object.entries(ITEM_STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                       </select>
-                      <input name="due_date" type="date" defaultValue={String(item.due_date || "")} className="rounded-lg border border-gray-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" />
+                      <input name="due_date" type="date" defaultValue={String(item.due_date || "")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" />
                     </div>
-                    <input name="owner" defaultValue={String(item.owner || "")} className="rounded-lg border border-gray-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้แก้ไข" />
-                    <input name="repair_note" defaultValue={String(item.repair_note || "")} className="rounded-lg border border-gray-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" placeholder="บันทึกการแก้ไข" />
-                    <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-gray-300 px-2 py-1.5 text-xs font-semibold text-gray-600 hover:bg-gray-50">
+                    <input name="owner" defaultValue={String(item.owner || "")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้แก้ไข" />
+                    <input name="repair_note" defaultValue={String(item.repair_note || "")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" placeholder="บันทึกการแก้ไข" />
+                    <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 px-2 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
                       <Upload size={14} />
                       รูปหลังแก้
                       <input name="after_photos" type="file" accept="image/*" multiple disabled={isPending} className="sr-only" onChange={onFilesChange} />
                     </label>
                     {photoTarget === item.item_id && <DefectPhotoProgress files={photoProgress} />}
-                    <button disabled={isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-gray-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-gray-800 disabled:opacity-60">
+                    <button disabled={isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60">
                       <CheckCircle2 size={14} />
                       บันทึก
                     </button>

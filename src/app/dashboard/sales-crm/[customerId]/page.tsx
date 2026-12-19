@@ -89,7 +89,7 @@ export default async function SalesCustomerDetailPage({ params }: { params: Prom
     <div className="mx-auto max-w-6xl space-y-6">
       <div className="flex flex-col gap-4 md:flex-row md:items-start md:justify-between">
         <div className="flex items-start gap-4">
-          <Link href="/dashboard/sales-crm" className="rounded-xl border border-gray-200 bg-white p-2 text-gray-500 transition hover:text-gray-900">
+          <Link href="/dashboard/sales-crm" className="rounded-xl border border-slate-200 bg-white p-2 text-slate-500 transition hover:text-slate-900">
             <ArrowLeft size={20} />
           </Link>
           <div>
@@ -97,8 +97,8 @@ export default async function SalesCustomerDetailPage({ params }: { params: Prom
               <UserRound size={16} />
               รายละเอียดลูกค้า Sales CRM
             </div>
-            <h2 className="mt-1 text-2xl font-bold text-gray-900">{displayName}</h2>
-            <p className="text-gray-500">ตรวจข้อมูลลูกค้าที่วางมัดจำ ก่อนเปิดหรือเข้าหน้าโครงการ</p>
+            <h2 className="mt-1 text-2xl font-bold text-slate-900">{displayName}</h2>
+            <p className="text-slate-500">ตรวจข้อมูลลูกค้าที่วางมัดจำ ก่อนเปิดหรือเข้าหน้าโครงการ</p>
           </div>
         </div>
 
@@ -111,7 +111,7 @@ export default async function SalesCustomerDetailPage({ params }: { params: Prom
           <Link
             href={isAdmin ? buildProjectCreateLink(customer) : "#"}
             aria-disabled={!isAdmin}
-            className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-bold text-white transition ${isAdmin ? "bg-orange-600 hover:bg-orange-700" : "pointer-events-none bg-gray-300"}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-xl px-5 py-2.5 font-bold text-white transition ${isAdmin ? "bg-orange-600 hover:bg-orange-700" : "pointer-events-none bg-slate-300"}`}
           >
             <Building2 size={18} />
             สร้างโครงการ
@@ -126,14 +126,14 @@ export default async function SalesCustomerDetailPage({ params }: { params: Prom
       )}
 
       <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.25fr_0.75fr]">
-        <section className="rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+        <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
           <div className="mb-5 flex items-center gap-3">
             <div className="grid h-11 w-11 place-items-center rounded-xl bg-orange-50 text-orange-600">
               <FileText size={22} />
             </div>
             <div>
-              <h3 className="font-bold text-gray-900">ข้อมูลลูกค้าและความต้องการ</h3>
-              <p className="text-sm text-gray-500">ข้อมูลจาก Sales Follow-up ก่อนส่งต่อโครงการ</p>
+              <h3 className="font-bold text-slate-900">ข้อมูลลูกค้าและความต้องการ</h3>
+              <p className="text-sm text-slate-500">ข้อมูลจาก Sales Follow-up ก่อนส่งต่อโครงการ</p>
             </div>
           </div>
 
@@ -152,43 +152,43 @@ export default async function SalesCustomerDetailPage({ params }: { params: Prom
         </section>
 
         <section className="space-y-5">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-4 flex items-center gap-3">
-              <div className="grid h-10 w-10 place-items-center rounded-xl bg-gray-100 text-gray-700">
+              <div className="grid h-10 w-10 place-items-center rounded-xl bg-slate-100 text-slate-700">
                 <Building2 size={20} />
               </div>
               <div>
-                <h3 className="font-bold text-gray-900">สถานะโครงการ</h3>
-                <p className="text-sm text-gray-500">{project ? "เปิดโครงการแล้ว" : "ยังไม่ได้สร้างโครงการ"}</p>
+                <h3 className="font-bold text-slate-900">สถานะโครงการ</h3>
+                <p className="text-sm text-slate-500">{project ? "เปิดโครงการแล้ว" : "ยังไม่ได้สร้างโครงการ"}</p>
               </div>
             </div>
             {project ? (
               <div className="rounded-xl bg-orange-50 p-4">
                 <div className="text-sm font-semibold text-orange-700">{project.project_id}</div>
-                <div className="mt-1 font-extrabold text-gray-900">{project.name || "-"}</div>
+                <div className="mt-1 font-extrabold text-slate-900">{project.name || "-"}</div>
                 <Link href={`/dashboard/sites/${encodeURIComponent(project.project_id)}/lifecycle`} className="mt-3 inline-flex items-center gap-2 text-sm font-bold text-orange-700 hover:text-orange-800">
                   <CalendarClock size={15} />
                   ไปที่รายละเอียดงานและประกัน
                 </Link>
               </div>
             ) : (
-              <div className="text-sm text-gray-500">Admin สามารถกดสร้างโครงการ แล้วให้พนักงานกรอกชื่อโครงการเองในหน้าถัดไป</div>
+              <div className="text-sm text-slate-500">Admin สามารถกดสร้างโครงการ แล้วให้พนักงานกรอกชื่อโครงการเองในหน้าถัดไป</div>
             )}
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <h3 className="font-bold text-gray-900">ประวัติการติดต่อ</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-bold text-slate-900">ประวัติการติดต่อ</h3>
             <div className="mt-4 space-y-3">
               {logs.length === 0 ? (
-                <div className="rounded-xl border border-dashed border-gray-200 p-4 text-sm text-gray-400">ยังไม่มีประวัติการติดต่อ</div>
+                <div className="rounded-xl border border-dashed border-slate-200 p-4 text-sm text-slate-400">ยังไม่มีประวัติการติดต่อ</div>
               ) : (
                 logs.map((log: Record<string, string | number>) => (
-                  <div key={`${log.round}-${log.created_at}`} className="rounded-xl bg-gray-50 p-3 text-sm">
+                  <div key={`${log.round}-${log.created_at}`} className="rounded-xl bg-slate-50 p-3 text-sm">
                     <div className="flex items-center justify-between gap-3">
-                      <span className="font-bold text-gray-900">ครั้งที่ {log.round}</span>
-                      <span className="text-xs font-semibold text-gray-400">{log.date}</span>
+                      <span className="font-bold text-slate-900">ครั้งที่ {log.round}</span>
+                      <span className="text-xs font-semibold text-slate-400">{log.date}</span>
                     </div>
-                    <p className="mt-2 whitespace-pre-line text-gray-600">{log.note}</p>
+                    <p className="mt-2 whitespace-pre-line text-slate-600">{log.note}</p>
                   </div>
                 ))
               )}
@@ -202,12 +202,12 @@ export default async function SalesCustomerDetailPage({ params }: { params: Prom
 
 function Info({ label, value, icon }: { label: string; value: string; icon?: ReactNode }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-      <div className="flex items-center gap-2 text-xs font-bold uppercase text-gray-400">
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+      <div className="flex items-center gap-2 text-xs font-bold uppercase text-slate-400">
         {icon}
         {label}
       </div>
-      <div className="mt-2 font-semibold text-gray-900">{value}</div>
+      <div className="mt-2 font-semibold text-slate-900">{value}</div>
     </div>
   );
 }
@@ -215,8 +215,8 @@ function Info({ label, value, icon }: { label: string; value: string; icon?: Rea
 function TextBlock({ label, value }: { label: string; value: string }) {
   return (
     <div>
-      <div className="text-sm font-bold text-gray-700">{label}</div>
-      <div className="mt-2 min-h-14 whitespace-pre-line rounded-xl border border-gray-100 bg-gray-50 p-4 text-sm text-gray-700">{value}</div>
+      <div className="text-sm font-bold text-slate-700">{label}</div>
+      <div className="mt-2 min-h-14 whitespace-pre-line rounded-xl border border-slate-100 bg-slate-50 p-4 text-sm text-slate-700">{value}</div>
     </div>
   );
 }

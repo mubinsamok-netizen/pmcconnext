@@ -37,8 +37,8 @@ export default async function SiteDetailsPage({ params }: { params: Promise<{ pr
       wide
     >
       <div className="grid grid-cols-1 xl:grid-cols-[1.4fr_0.8fr] gap-6">
-        <section className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
-          <div className="h-48 bg-gradient-to-br from-gray-100 to-gray-200 relative">
+        <section className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
+          <div className="h-48 bg-gradient-to-br from-slate-100 to-slate-200 relative">
             <ProjectDetailsCover key={JSON.stringify(coverSources)} sources={coverSources} name={project.name} />
             <div className="absolute right-5 top-5 rounded-full bg-white/90 px-3 py-1 text-sm font-bold text-orange-600 shadow-sm">
               {project.status || "Planning"}
@@ -47,8 +47,8 @@ export default async function SiteDetailsPage({ params }: { params: Promise<{ pr
 
           <div className="p-6 space-y-6">
             <div>
-              <h3 className="text-2xl font-extrabold text-gray-900">{project.name}</h3>
-              <p className="mt-2 text-gray-500">{project.description || "ยังไม่มีรายละเอียดเพิ่มเติม"}</p>
+              <h3 className="text-2xl font-extrabold text-slate-900">{project.name}</h3>
+              <p className="mt-2 text-slate-500">{project.description || "ยังไม่มีรายละเอียดเพิ่มเติม"}</p>
             </div>
 
             <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
@@ -65,8 +65,8 @@ export default async function SiteDetailsPage({ params }: { params: Promise<{ pr
         </section>
 
         <aside className="space-y-6">
-          <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
-            <h4 className="font-bold text-gray-900 mb-4">ทีมรับผิดชอบ</h4>
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h4 className="font-bold text-slate-900 mb-4">ทีมรับผิดชอบ</h4>
             <div className="space-y-3">
               <PersonRow label="ผู้จัดการโครงการ (PM)" value={project.pm_name || "-"} />
               <PersonRow label="วิศวกรสนาม (SE)" value={project.se_name || "-"} />
@@ -74,8 +74,8 @@ export default async function SiteDetailsPage({ params }: { params: Promise<{ pr
             </div>
           </section>
 
-          <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
-            <h4 className="font-bold text-gray-900 mb-4">ระบบข้อมูลของไซต์</h4>
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h4 className="font-bold text-slate-900 mb-4">ระบบข้อมูลของไซต์</h4>
             <div className="space-y-3">
               <SystemRow icon={Server} label={siteWorkspaceLabel} value={siteWorkspaceValue || "-"} />
               <SystemRow icon={FolderOpen} label="Google Drive Folder ID" value={project.drive_folder_id || "-"} />
@@ -84,15 +84,15 @@ export default async function SiteDetailsPage({ params }: { params: Promise<{ pr
             </div>
           </section>
 
-          <section className="bg-white rounded-2xl border border-gray-200 shadow-sm p-5">
-            <h4 className="font-bold text-gray-900 mb-4">ลิงก์สำคัญ</h4>
+          <section className="bg-white rounded-2xl border border-slate-200 shadow-sm p-5">
+            <h4 className="font-bold text-slate-900 mb-4">ลิงก์สำคัญ</h4>
             {project.site_link ? (
               <a href={project.site_link} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 text-sm font-semibold text-orange-600 hover:text-orange-700">
                 <Link2 size={16} />
                 เปิด Google Maps
               </a>
             ) : (
-              <p className="text-sm text-gray-500">ยังไม่ได้บันทึกลิงก์แผนที่</p>
+              <p className="text-sm text-slate-500">ยังไม่ได้บันทึกลิงก์แผนที่</p>
             )}
           </section>
         </aside>
@@ -117,21 +117,21 @@ function InfoCard({
   value: string;
 }) {
   return (
-    <div className="rounded-2xl border border-gray-100 bg-gray-50 p-4">
-      <div className="flex items-center gap-2 text-sm font-semibold text-gray-500">
+    <div className="rounded-2xl border border-slate-100 bg-slate-50 p-4">
+      <div className="flex items-center gap-2 text-sm font-semibold text-slate-500">
         <Icon size={16} />
         {label}
       </div>
-      <p className="mt-2 font-bold text-gray-900 break-words">{value}</p>
+      <p className="mt-2 font-bold text-slate-900 break-words">{value}</p>
     </div>
   );
 }
 
 function PersonRow({ label, value }: { label: string; value: string }) {
   return (
-    <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-      <p className="text-sm text-gray-500">{label}</p>
-      <p className="mt-1 font-bold text-gray-900">{value}</p>
+    <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+      <p className="text-sm text-slate-500">{label}</p>
+      <p className="mt-1 font-bold text-slate-900">{value}</p>
     </div>
   );
 }
@@ -146,11 +146,11 @@ function SystemRow({
   value: string;
 }) {
   return (
-    <div className="flex items-start gap-3 rounded-xl border border-gray-100 bg-gray-50 p-3">
-      <Icon size={17} className="mt-0.5 text-gray-400 shrink-0" />
+    <div className="flex items-start gap-3 rounded-xl border border-slate-100 bg-slate-50 p-3">
+      <Icon size={17} className="mt-0.5 text-slate-400 shrink-0" />
       <div className="min-w-0">
-        <p className="text-xs font-semibold text-gray-500">{label}</p>
-        <p className="text-sm font-semibold text-gray-900 break-all">{value}</p>
+        <p className="text-xs font-semibold text-slate-500">{label}</p>
+        <p className="text-sm font-semibold text-slate-900 break-all">{value}</p>
       </div>
     </div>
   );

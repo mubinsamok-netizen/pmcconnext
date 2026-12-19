@@ -25,12 +25,12 @@ export default async function NewReportPage() {
   return (
     <div className="max-w-3xl mx-auto space-y-6">
       <div className="flex items-center gap-4">
-        <Link href="/dashboard/reports" className="p-2 bg-white rounded-xl border border-gray-200 text-gray-500 hover:text-gray-900 transition">
+        <Link href="/dashboard/reports" className="p-2 bg-white rounded-xl border border-slate-200 text-slate-500 hover:text-slate-900 transition">
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">สร้างรายงานประจำวัน</h2>
-          <p className="text-gray-500">บันทึกผลการปฏิบัติงาน ปัญหา และแนบรูปถ่ายหน้างาน</p>
+          <h2 className="text-2xl font-bold text-slate-900">สร้างรายงานประจำวัน</h2>
+          <p className="text-slate-500">บันทึกผลการปฏิบัติงาน ปัญหา และแนบรูปถ่ายหน้างาน</p>
         </div>
       </div>
 

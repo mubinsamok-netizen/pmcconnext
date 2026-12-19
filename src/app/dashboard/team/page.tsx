@@ -120,7 +120,7 @@ export default function TeamPage() {
 
   if (sessionStatus === "loading" || !isAdmin) {
     return (
-      <div className="mx-auto max-w-3xl rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500">
+      <div className="mx-auto max-w-3xl rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
         กำลังตรวจสอบสิทธิ์...
       </div>
     );
@@ -128,29 +128,29 @@ export default function TeamPage() {
 
   return (
     <div className="max-w-6xl mx-auto space-y-6">
-      <div className="flex items-center justify-between gap-4">
-        <div>
-          <h2 className="text-2xl font-bold text-gray-900">จัดการพนักงาน (Team)</h2>
-          <p className="text-gray-500">รายชื่อพนักงานและสิทธิ์เข้าถึงไซต์งาน เก็บใน Master Sheet</p>
+      <div className="flex items-start justify-between gap-3">
+        <div className="min-w-0">
+          <h2 className="text-xl font-bold text-slate-900 sm:text-2xl">จัดการพนักงาน (Team)</h2>
+          <p className="text-slate-500">รายชื่อพนักงานและสิทธิ์เข้าถึงไซต์งาน เก็บใน Master Sheet</p>
         </div>
         <Link
           href="/dashboard/team/new"
-          className="flex items-center gap-2 px-4 py-2 bg-orange-600 text-white rounded-xl font-medium hover:bg-orange-700 transition"
+          className="flex shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-orange-600 px-3 py-2 font-medium text-white transition hover:bg-orange-700 sm:px-4"
         >
           <Plus size={20} />
           เพิ่มพนักงาน
         </Link>
       </div>
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-col gap-3 md:flex-row md:items-center md:justify-between">
           <div className="flex items-center gap-3">
             <span className="grid h-10 w-10 place-items-center rounded-xl bg-orange-50 text-orange-600">
               <Filter size={18} />
             </span>
             <div>
-              <h3 className="font-bold text-gray-900">กรองตาม Role</h3>
-              <p className="text-sm text-gray-500">
+              <h3 className="font-bold text-slate-900">กรองตาม Role</h3>
+              <p className="text-sm text-slate-500">
                 แสดง {filteredTeam.length} จาก {team.length} คน
               </p>
             </div>
@@ -158,7 +158,7 @@ export default function TeamPage() {
           <select
             value={roleFilter}
             onChange={(event) => setRoleFilter(event.target.value)}
-            className="h-11 min-w-56 rounded-xl border border-gray-200 bg-white px-3 text-sm font-semibold text-gray-700 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
+            className="h-11 min-w-56 rounded-xl border border-slate-200 bg-white px-3 text-sm font-semibold text-slate-700 outline-none transition focus:border-orange-400 focus:ring-4 focus:ring-orange-100"
           >
             <option value="all">ทุก Role ({team.length})</option>
             {roleOptions.map((role) => (
@@ -186,11 +186,11 @@ export default function TeamPage() {
         </div>
       )}
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <div className="overflow-x-auto">
           <table className="w-full text-left border-collapse">
             <thead>
-              <tr className="bg-gray-50 text-gray-500 text-sm border-b border-gray-200">
+              <tr className="bg-slate-50 text-slate-500 text-sm border-b border-slate-200">
                 <th className="p-4 font-medium">ชื่อ-นามสกุล</th>
                 <th className="p-4 font-medium">ตำแหน่ง (Role)</th>
                 <th className="p-4 font-medium">อีเมล</th>
@@ -199,7 +199,7 @@ export default function TeamPage() {
                 <th className="w-28 min-w-[7rem] p-4 font-medium text-center">จัดการ</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-gray-100 text-sm">
+            <tbody className="divide-y divide-slate-100 text-sm">
               {filteredTeam.map((member) => {
                 const memberProjects = parseProjectIds(member.project_ids);
                 const isAdmin = getAppRole(member.role) === "Admin";
@@ -207,15 +207,15 @@ export default function TeamPage() {
                 const deleteDisabled = isDeleting || isOwnMember(member);
 
                 return (
-                  <tr key={member.member_id} className="hover:bg-gray-50 transition">
+                  <tr key={member.member_id} className="hover:bg-slate-50 transition">
                     <td className="p-4">
                       <div className="flex items-center gap-3">
                         <div className="w-10 h-10 rounded-full bg-orange-100 text-orange-600 flex items-center justify-center font-bold">
                           {member.name ? member.name.charAt(0) : <Users size={18} />}
                         </div>
                         <div>
-                          <p className="font-semibold text-gray-900">{member.name}</p>
-                          <p className="text-xs text-gray-500">ID: {member.member_id}</p>
+                          <p className="font-semibold text-slate-900">{member.name}</p>
+                          <p className="text-xs text-slate-500">ID: {member.member_id}</p>
                         </div>
                       </div>
                     </td>
@@ -225,19 +225,19 @@ export default function TeamPage() {
                         {member.role || "Staff"}
                       </span>
                     </td>
-                    <td className="p-4 text-gray-600">
+                    <td className="p-4 text-slate-600">
                       <div className="flex items-center gap-2">
-                        <Mail size={14} className="text-gray-400" />
+                        <Mail size={14} className="text-slate-400" />
                         {member.email || "-"}
                       </div>
                     </td>
-                    <td className="p-4 text-gray-600">
+                    <td className="p-4 text-slate-600">
                       <div className="flex items-center gap-2">
-                        <Phone size={14} className="text-gray-400" />
+                        <Phone size={14} className="text-slate-400" />
                         {member.phone || "-"}
                       </div>
                     </td>
-                    <td className="p-4 text-gray-600">
+                    <td className="p-4 text-slate-600">
                       <div className="flex flex-wrap gap-1.5">
                         {isAdmin ? (
                           <span className="inline-flex items-center gap-1 rounded-full bg-emerald-50 px-2 py-1 text-xs font-medium text-emerald-700">
@@ -249,14 +249,14 @@ export default function TeamPage() {
                             <MapPin size={12} />
                             {projectMap.get(projectId) || projectId}
                           </span>
-                        )) : <span className="text-gray-400">ยังไม่กำหนดไซต์</span>}
+                        )) : <span className="text-slate-400">ยังไม่กำหนดไซต์</span>}
                       </div>
                     </td>
                     <td className="w-28 min-w-[7rem] p-4">
                       <div className="flex min-w-[5rem] flex-nowrap justify-center gap-2">
                         <Link
                           href={`/dashboard/team/${member.member_id}/edit`}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-gray-400 hover:bg-orange-50 hover:text-orange-600"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-slate-400 hover:bg-orange-50 hover:text-orange-600"
                           title="แก้ไขพนักงาน"
                         >
                           <Edit3 size={16} />
@@ -265,7 +265,7 @@ export default function TeamPage() {
                           type="button"
                           onClick={() => handleDeleteMember(member)}
                           disabled={deleteDisabled}
-                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-gray-400"
+                          className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-lg text-red-500 transition hover:bg-red-50 hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-slate-400"
                           title={isOwnMember(member) ? "ไม่สามารถลบบัญชีตัวเอง" : "ลบพนักงาน"}
                           aria-label={`ลบพนักงาน ${member.name}`}
                         >
@@ -278,7 +278,7 @@ export default function TeamPage() {
               })}
               {isLoading && (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-gray-500">
+                  <td colSpan={6} className="p-8 text-center text-slate-500">
                     <div className="flex items-center justify-center gap-2">
                       <div className="animate-spin text-xl">↻</div>
                       กำลังโหลดข้อมูลจาก Master Sheet...
@@ -288,7 +288,7 @@ export default function TeamPage() {
               )}
               {filteredTeam.length === 0 && !isLoading && !error && (
                 <tr>
-                  <td colSpan={6} className="p-8 text-center text-gray-500">
+                  <td colSpan={6} className="p-8 text-center text-slate-500">
                     {team.length === 0 ? "ยังไม่มีข้อมูลพนักงานใน Master Sheet" : "ไม่มีพนักงานใน Role ที่เลือก"}
                   </td>
                 </tr>

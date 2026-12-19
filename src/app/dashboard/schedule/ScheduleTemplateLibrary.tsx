@@ -15,8 +15,8 @@ const standard: SavedScheduleTemplate = {
   items: SCHEDULE_TEMPLATE_TASKS.map((task) => ({ id: task.templateId, name: task.name,
     notes: task.notes, parentId: task.parentTemplateId, type: task.taskType })),
 };
-const button = "inline-flex items-center justify-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-sm font-semibold text-gray-700 hover:bg-gray-50 disabled:opacity-50";
-const input = "min-w-0 rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900";
+const button = "inline-flex items-center justify-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 disabled:opacity-50";
+const input = "min-w-0 rounded-lg border border-slate-300 bg-white px-3 py-2 text-sm text-slate-900";
 
 async function loadLibrary(url: string) {
   const response = await fetch(url);
@@ -93,12 +93,12 @@ export default function ScheduleTemplateLibrary({ projectName, projectTasks, imp
   return (
     <dialog ref={dialogRef} onCancel={(event) => { event.preventDefault(); close(); }}
       aria-labelledby="template-library-title"
-      className={`schedule-screen-only m-auto w-[calc(100%_-_1rem)] max-h-[94dvh] rounded-xl bg-white p-0 text-gray-900 shadow-2xl backdrop:bg-black/40 ${draft ? "max-w-[1440px] h-[94dvh]" : "max-w-4xl"}`}>
+      className={`schedule-screen-only m-auto w-[calc(100%_-_1rem)] max-h-[94dvh] rounded-xl bg-white p-0 text-slate-900 shadow-2xl backdrop:bg-black/40 ${draft ? "max-w-[1440px] h-[94dvh]" : "max-w-4xl"}`}>
       <div className={`flex max-h-[94dvh] flex-col ${draft ? "h-full" : ""}`}>
-        <header inert={Boolean(discardAction)} className="flex shrink-0 items-start justify-between gap-3 border-b border-gray-100 p-5">
+        <header inert={Boolean(discardAction)} className="flex shrink-0 items-start justify-between gap-3 border-b border-slate-100 p-5">
           <div>
             <h3 id="template-library-title" className="text-lg font-bold">{draft ? "ปรับแต่งแม่แบบแผนงาน" : "แม่แบบแผนงาน"}</h3>
-            <p className="mt-1 text-sm text-gray-500">{draft ? "เปิดรายการเดิมมาแก้เฉพาะที่ต้องการ แล้วบันทึกเป็นแม่แบบใหม่ไว้ใช้กับทุกโครงการ" : `เลือกแม่แบบสำหรับ ${projectName}`}</p>
+            <p className="mt-1 text-sm text-slate-500">{draft ? "เปิดรายการเดิมมาแก้เฉพาะที่ต้องการ แล้วบันทึกเป็นแม่แบบใหม่ไว้ใช้กับทุกโครงการ" : `เลือกแม่แบบสำหรับ ${projectName}`}</p>
           </div>
           <button type="button" onClick={close} disabled={busy} aria-label="ปิดคลังแม่แบบ" className={button}><X size={18} /></button>
         </header>
@@ -128,12 +128,12 @@ export default function ScheduleTemplateLibrary({ projectName, projectTasks, imp
               <div className="mb-3 flex flex-wrap items-center gap-2">
                 <button type="button" disabled={busy} className={button} onClick={() => setSelectedCategories(structure.categories.map((category) => category.id))}>เลือกทั้งหมด</button>
                 <button type="button" disabled={busy} className={button} onClick={() => setSelectedCategories([])}>ล้างที่เลือก</button>
-                <span className="text-sm text-gray-500">{selectedCategories.length} หมวด · {selectedCount} รายการ</span>
+                <span className="text-sm text-slate-500">{selectedCategories.length} หมวด · {selectedCount} รายการ</span>
               </div>
               <div className="grid gap-2 sm:grid-cols-2">
-                {structure.categories.map((category) => <label key={category.id} className={`flex items-start gap-3 rounded-xl border p-3 ${selectedCategories.includes(category.id) ? "border-orange-300 bg-orange-50" : "border-gray-200"}`}>
+                {structure.categories.map((category) => <label key={category.id} className={`flex items-start gap-3 rounded-xl border p-3 ${selectedCategories.includes(category.id) ? "border-orange-300 bg-orange-50" : "border-slate-200"}`}>
                   <input type="checkbox" disabled={busy} checked={selectedCategories.includes(category.id)} className="mt-1" onChange={() => setSelectedCategories((current) => current.includes(category.id) ? current.filter((id) => id !== category.id) : [...current, category.id])} />
-                  <span className="min-w-0 text-sm"><strong className="block">{category.wbs} {category.name}</strong><span className="text-gray-500">{category.taskCount} รายการ</span></span>
+                  <span className="min-w-0 text-sm"><strong className="block">{category.wbs} {category.name}</strong><span className="text-slate-500">{category.taskCount} รายการ</span></span>
                 </label>)}
               </div>
             </>
@@ -149,7 +149,7 @@ export default function ScheduleTemplateLibrary({ projectName, projectTasks, imp
             </>
           )}
         </div>
-        <footer inert={Boolean(discardAction)} className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-gray-100 p-4">
+        <footer inert={Boolean(discardAction)} className="flex shrink-0 flex-wrap justify-end gap-2 border-t border-slate-100 p-4">
           {draft ? <>
             <button type="button" disabled={busy} onClick={() => setDiscardAction("cancel")} className={button}>กลับไปเลือกแม่แบบ</button>
             <button type="button" disabled={busy || !name.trim() || !draft.length} onClick={save} className={`${button} border-orange-600 bg-orange-600 !text-white hover:bg-orange-700`}>
@@ -166,7 +166,7 @@ export default function ScheduleTemplateLibrary({ projectName, projectTasks, imp
         {discardAction && <div className="absolute inset-0 z-10 grid place-items-center bg-black/40 p-4">
           <div role="alertdialog" aria-modal="true" aria-labelledby="template-confirm-title" className="w-full max-w-sm rounded-xl bg-white p-5 shadow-xl">
             <h4 id="template-confirm-title" className="font-bold">ออกโดยไม่บันทึก?</h4>
-            <p className="my-3 text-sm text-gray-600">การปรับแต่งร่างแม่แบบนี้จะไม่ถูกบันทึก</p>
+            <p className="my-3 text-sm text-slate-600">การปรับแต่งร่างแม่แบบนี้จะไม่ถูกบันทึก</p>
             <div className="flex justify-end gap-2">
               <button autoFocus type="button" className={button} onClick={() => { setDiscardAction(null); }}>ยกเลิก</button>
               <button type="button" className={`${button} bg-red-600 !text-white hover:bg-red-700`} onClick={() => {

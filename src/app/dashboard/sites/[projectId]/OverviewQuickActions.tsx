@@ -21,7 +21,7 @@ export default function OverviewQuickActions({ projectId, isForeman }: { project
             className={`flex flex-col items-center gap-1.5 rounded-2xl border p-2.5 text-center text-xs font-bold transition sm:flex-row sm:gap-2 sm:px-4 sm:py-2.5 sm:text-sm ${
               primary
                 ? "border-orange-600 bg-orange-600 text-white hover:bg-orange-700"
-                : "border-gray-200 bg-white text-gray-800 hover:border-orange-200 hover:text-orange-700"
+                : "border-line bg-surface text-ink hover:border-orange-200 hover:text-orange-700"
             }`}
           >
             <Icon size={20} className="shrink-0" />

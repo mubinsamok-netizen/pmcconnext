@@ -179,10 +179,10 @@ function statusClass(status?: string | number) {
 
 function StatCard({ label, value, detail, tone }: { label: string; value: string | number; detail: string; tone: string }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <p className="text-xs font-extrabold uppercase tracking-wide text-gray-500">{label}</p>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <p className="text-xs font-extrabold uppercase tracking-wide text-slate-500">{label}</p>
       <p className={`mt-2 text-2xl font-extrabold ${tone}`}>{value}</p>
-      <p className="mt-1 text-xs font-medium text-gray-500">{detail}</p>
+      <p className="mt-1 text-xs font-medium text-slate-500">{detail}</p>
     </div>
   );
 }
@@ -194,7 +194,7 @@ function TabButton({ tab, active, onClick }: { tab: (typeof tabs)[number]; activ
       type="button"
       onClick={onClick}
       className={`inline-flex items-center gap-2 rounded-xl border px-3.5 py-2 text-sm font-extrabold transition ${
-        active ? "border-orange-200 bg-orange-50 text-orange-700" : "border-gray-200 bg-white text-gray-600 hover:bg-gray-50"
+        active ? "border-orange-200 bg-orange-50 text-orange-700" : "border-slate-200 bg-white text-slate-600 hover:bg-slate-50"
       }`}
     >
       <Icon size={16} />
@@ -231,39 +231,39 @@ function PreviewFileList({ files, onRemove, emptyLabel = "ยังไม่ไ�
   }, [previewFiles]);
 
   return (
-    <div className={files.length > 0 ? "space-y-2" : "rounded-xl border border-dashed border-gray-200 bg-gray-50 px-3 py-4 text-center text-xs font-bold text-gray-400"}>
+    <div className={files.length > 0 ? "space-y-2" : "rounded-xl border border-dashed border-slate-200 bg-slate-50 px-3 py-4 text-center text-xs font-bold text-slate-400"}>
       {files.length === 0 ? emptyLabel : null}
       {previewFiles.map(({ file, url, key }, index) => {
         const isImage = file.type.startsWith("image/");
         const isPdf = file.type === "application/pdf";
 
         return (
-          <div key={key} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-gray-200 bg-gray-50 p-2 text-xs font-semibold text-gray-600">
-            <div className="grid h-16 w-16 place-items-center overflow-hidden rounded-lg border border-gray-200 bg-white">
+          <div key={key} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-slate-200 bg-slate-50 p-2 text-xs font-semibold text-slate-600">
+            <div className="grid h-16 w-16 place-items-center overflow-hidden rounded-lg border border-slate-200 bg-white">
               {isImage && url ? (
                 // eslint-disable-next-line @next/next/no-img-element -- Local object URLs are client-only file previews.
                 <img src={url} alt={file.name} className="h-full w-full object-cover" />
               ) : (
-                <FileText size={24} className={isPdf ? "text-red-500" : "text-gray-400"} />
+                <FileText size={24} className={isPdf ? "text-red-500" : "text-slate-400"} />
               )}
             </div>
             <div className="min-w-0">
-              <span className="block truncate font-extrabold text-gray-800">{file.name}</span>
-              <span className="mt-0.5 block text-[11px] text-gray-400">
+              <span className="block truncate font-extrabold text-slate-800">{file.name}</span>
+              <span className="mt-0.5 block text-[11px] text-slate-400">
                 {formatBytes(file.size)}{isCompressibleImage(file) ? " · จะย่อรูปก่อนอัปโหลด" : ""}
               </span>
-              <span className="mt-1 inline-flex rounded-full bg-white px-2 py-0.5 text-[11px] font-extrabold text-gray-500 ring-1 ring-gray-200">
+              <span className="mt-1 inline-flex rounded-full bg-white px-2 py-0.5 text-[11px] font-extrabold text-slate-500 ring-1 ring-slate-200">
                 {isImage ? "รูปภาพ" : isPdf ? "PDF" : file.type || "ไฟล์"}
               </span>
             </div>
             <div className="flex shrink-0 items-center gap-1">
               {url ? (
-                <a href={url} target="_blank" rel="noreferrer" aria-label={`Preview ${file.name}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-gray-200 bg-white px-2 text-[11px] font-extrabold text-gray-700 hover:text-orange-600" title="Preview file">
+                <a href={url} target="_blank" rel="noreferrer" aria-label={`Preview ${file.name}`} className="inline-flex h-8 items-center gap-1 rounded-lg border border-slate-200 bg-white px-2 text-[11px] font-extrabold text-slate-700 hover:text-orange-600" title="Preview file">
                   Preview
                   <ExternalLink size={12} />
                 </a>
               ) : null}
-              <button type="button" onClick={() => onRemove(index)} className="grid h-8 w-8 place-items-center rounded-lg bg-white text-gray-400 ring-1 ring-gray-200 hover:text-red-600" title="Remove file" aria-label={`Remove ${file.name}`}>
+              <button type="button" onClick={() => onRemove(index)} className="grid h-8 w-8 place-items-center rounded-lg bg-white text-slate-400 ring-1 ring-slate-200 hover:text-red-600" title="Remove file" aria-label={`Remove ${file.name}`}>
                 <X size={14} />
               </button>
             </div>
@@ -288,17 +288,17 @@ function ExistingAttachmentList({ attachments }: { attachments: MemoAttachment[]
           : String(attachment.file_url || "");
 
         return (
-          <div key={attachment.file_id || `${attachment.file_name}-${index}`} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-2 text-xs font-semibold text-gray-600">
+          <div key={attachment.file_id || `${attachment.file_name}-${index}`} className="grid grid-cols-[64px_minmax(0,1fr)_auto] items-center gap-3 rounded-xl border border-emerald-200 bg-emerald-50/60 p-2 text-xs font-semibold text-slate-600">
             <div className="grid h-16 w-16 place-items-center overflow-hidden rounded-lg border border-emerald-100 bg-white">
               {isImage && fileUrl ? (
                 // eslint-disable-next-line @next/next/no-img-element -- Existing Drive files are served through the authenticated file route.
                 <img src={fileUrl} alt={attachment.file_name || "ไฟล์แนบเดิม"} loading="lazy" className="h-full w-full object-cover" />
               ) : (
-                <FileText size={24} className={isPdf ? "text-red-500" : "text-gray-400"} />
+                <FileText size={24} className={isPdf ? "text-red-500" : "text-slate-400"} />
               )}
             </div>
             <div className="min-w-0">
-              <span className="block truncate font-extrabold text-gray-800">{attachment.file_name || `ไฟล์แนบ ${index + 1}`}</span>
+              <span className="block truncate font-extrabold text-slate-800">{attachment.file_name || `ไฟล์แนบ ${index + 1}`}</span>
               <span className="mt-1 inline-flex rounded-full bg-white px-2 py-0.5 text-[11px] font-extrabold text-emerald-700 ring-1 ring-emerald-200">
                 ไฟล์เดิม · {isImage ? "รูปภาพ" : isPdf ? "PDF" : mimeType || "ไฟล์"}
               </span>
@@ -649,14 +649,14 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
         <StatCard label="วันเพิ่ม" value={`${stats.extensionDays} วัน`} detail={`อนุมัติแล้ว ${stats.approvedDays} วัน`} tone="text-orange-700" />
       </div>
 
-      <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="flex flex-col gap-3 lg:flex-row lg:items-center lg:justify-between">
           <div className="pmc-tab-scroll">
             {tabs.map((tab) => (
               <TabButton key={tab.key} tab={tab} active={activeTab === tab.key} onClick={() => setActiveTab(tab.key)} />
             ))}
           </div>
-          <div className="flex items-center gap-2 text-xs font-bold text-gray-500">
+          <div className="flex items-center gap-2 text-xs font-bold text-slate-500">
             {isLoading ? <DataSkeleton rows={1} /> : <><Clock3 size={16} />{`แสดง ${filteredMemos.length} จาก ${memos.length} รายการ`}</>}
           </div>
         </div>
@@ -674,7 +674,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
       ) : null}
 
       {upload && (
-        <section data-no-global-loading="true" aria-label="สถานะอัปโหลดไฟล์ Memo" className="space-y-2 rounded-2xl border border-gray-200 bg-white p-4">
+        <section data-no-global-loading="true" aria-label="สถานะอัปโหลดไฟล์ Memo" className="space-y-2 rounded-2xl border border-slate-200 bg-white p-4">
           {upload.files.map(({ file, percent, status }, index) => (
             <div key={`${index}-${file.name}`} className="text-sm">
               <div className="flex flex-wrap justify-between gap-2"><span>{index + 1}. {file.name}</span><span>{status} · {percent}%</span></div>
@@ -684,7 +684,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
           {!uploadRunning && (
             <div className="flex gap-3">
               <button type="button" className="text-sm font-bold text-orange-700" onClick={() => uploadMemoFiles(upload)}>ลองอัปโหลดหรือยืนยันอีกครั้ง</button>
-              <button type="button" className="text-sm text-gray-600" onClick={() => setUpload(null)}>ปิดคิวไฟล์</button>
+              <button type="button" className="text-sm text-slate-600" onClick={() => setUpload(null)}>ปิดคิวไฟล์</button>
             </div>
           )}
         </section>
@@ -701,14 +701,14 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
 
       {activeTab === "create" && (
         <section className="grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-5 flex flex-wrap items-center gap-2">
               <FileSignature className="text-orange-600" size={20} />
-              <h3 className="text-lg font-extrabold text-gray-900">สร้างบันทึกข้อความ</h3>
+              <h3 className="text-lg font-extrabold text-slate-900">สร้างบันทึกข้อความ</h3>
               {editingMemoId ? (
                 <>
                   <span className="rounded-full border border-orange-200 bg-orange-50 px-2.5 py-1 text-xs font-extrabold text-orange-700">โหมดแก้ไข</span>
-                  <button type="button" onClick={resetMemoEditor} className="ml-auto inline-flex items-center gap-2 rounded-lg border border-gray-200 px-3 py-2 text-xs font-extrabold text-gray-600 hover:bg-gray-50">
+                  <button type="button" onClick={resetMemoEditor} className="ml-auto inline-flex items-center gap-2 rounded-lg border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-600 hover:bg-slate-50">
                     <X size={14} />
                     ยกเลิกแก้ไข
                   </button>
@@ -717,49 +717,49 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
             </div>
             <div className="grid gap-3 md:grid-cols-2">
               <label className="space-y-1.5">
-                <span className="text-xs font-bold text-gray-500">ประเภท Memo</span>
-                <select value={memoForm.memo_type} onChange={(event) => setMemoForm({ ...memoForm, memo_type: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400">
+                <span className="text-xs font-bold text-slate-500">ประเภท Memo</span>
+                <select value={memoForm.memo_type} onChange={(event) => setMemoForm({ ...memoForm, memo_type: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400">
                   {memoTypeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </select>
               </label>
               <label className="space-y-1.5">
-                <span className="text-xs font-bold text-gray-500">เกี่ยวข้องกับ</span>
-                <select value={memoForm.related_module} onChange={(event) => setMemoForm({ ...memoForm, related_module: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400">
+                <span className="text-xs font-bold text-slate-500">เกี่ยวข้องกับ</span>
+                <select value={memoForm.related_module} onChange={(event) => setMemoForm({ ...memoForm, related_module: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400">
                   {relatedOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
                 </select>
               </label>
               <label className="space-y-1.5 md:col-span-2">
-                <span className="text-xs font-bold text-gray-500">เรื่อง</span>
-                <input value={memoForm.title} onChange={(event) => setMemoForm({ ...memoForm, title: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" placeholder="เช่น แจ้งผลกระทบจากฝนตกต่อแผนงานเทคอนกรีต" />
+                <span className="text-xs font-bold text-slate-500">เรื่อง</span>
+                <input value={memoForm.title} onChange={(event) => setMemoForm({ ...memoForm, title: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" placeholder="เช่น แจ้งผลกระทบจากฝนตกต่อแผนงานเทคอนกรีต" />
               </label>
               <label className="space-y-1.5">
-                <span className="text-xs font-bold text-gray-500">วันที่เกิดเหตุ</span>
-                <input type="date" value={memoForm.event_date} onChange={(event) => setMemoForm({ ...memoForm, event_date: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+                <span className="text-xs font-bold text-slate-500">วันที่เกิดเหตุ</span>
+                <input type="date" value={memoForm.event_date} onChange={(event) => setMemoForm({ ...memoForm, event_date: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
               </label>
               <label className="space-y-1.5">
-                <span className="text-xs font-bold text-gray-500">วันที่ออก Memo</span>
-                <input type="date" value={memoForm.issue_date} onChange={(event) => setMemoForm({ ...memoForm, issue_date: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+                <span className="text-xs font-bold text-slate-500">วันที่ออก Memo</span>
+                <input type="date" value={memoForm.issue_date} onChange={(event) => setMemoForm({ ...memoForm, issue_date: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
               </label>
               <label className="space-y-1.5">
-                <span className="text-xs font-bold text-gray-500">เลขอ้างอิงที่เกี่ยวข้อง</span>
-                <input value={memoForm.related_ref} onChange={(event) => setMemoForm({ ...memoForm, related_ref: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" placeholder="เช่น Task ID / Defect No. / VO No." />
+                <span className="text-xs font-bold text-slate-500">เลขอ้างอิงที่เกี่ยวข้อง</span>
+                <input value={memoForm.related_ref} onChange={(event) => setMemoForm({ ...memoForm, related_ref: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" placeholder="เช่น Task ID / Defect No. / VO No." />
               </label>
               <label className="space-y-1.5">
-                <span className="text-xs font-bold text-gray-500">ลูกค้า / ผู้รับทราบ</span>
-                <input value={memoForm.customer_name} onChange={(event) => setMemoForm({ ...memoForm, customer_name: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+                <span className="text-xs font-bold text-slate-500">ลูกค้า / ผู้รับทราบ</span>
+                <input value={memoForm.customer_name} onChange={(event) => setMemoForm({ ...memoForm, customer_name: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
               </label>
               <label className="space-y-1.5 md:col-span-2">
-                <span className="text-xs font-bold text-gray-500">รายละเอียดเหตุการณ์</span>
-                <textarea value={memoForm.detail} onChange={(event) => setMemoForm({ ...memoForm, detail: event.target.value })} className="min-h-32 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="ระบุเหตุการณ์ ผลกระทบ และสิ่งที่ต้องแจ้งให้ลูกค้ารับทราบ" />
+                <span className="text-xs font-bold text-slate-500">รายละเอียดเหตุการณ์</span>
+                <textarea value={memoForm.detail} onChange={(event) => setMemoForm({ ...memoForm, detail: event.target.value })} className="min-h-32 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="ระบุเหตุการณ์ ผลกระทบ และสิ่งที่ต้องแจ้งให้ลูกค้ารับทราบ" />
               </label>
-              <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
-                <label className="flex items-center gap-2 text-sm font-bold text-gray-700">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <label className="flex items-center gap-2 text-sm font-bold text-slate-700">
                   <input type="checkbox" checked={memoForm.requires_customer_ack} onChange={(event) => setMemoForm({ ...memoForm, requires_customer_ack: event.target.checked })} />
                   ต้องให้ลูกค้ารับทราบ
                 </label>
               </div>
-              <div className="rounded-xl border border-gray-200 bg-gray-50 p-3">
-                <label className="flex items-center gap-2 text-sm font-bold text-gray-700">
+              <div className="rounded-xl border border-slate-200 bg-slate-50 p-3">
+                <label className="flex items-center gap-2 text-sm font-bold text-slate-700">
                   <input type="checkbox" checked={memoForm.has_time_impact} onChange={(event) => setMemoForm({ ...memoForm, has_time_impact: event.target.checked })} />
                   มีผลต่อระยะเวลา
                 </label>
@@ -767,12 +767,12 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
               {memoForm.has_time_impact && (
                 <>
                   <label className="space-y-1.5">
-                    <span className="text-xs font-bold text-gray-500">จำนวนวันที่ขอเพิ่ม</span>
-                    <input type="number" min="0" value={memoForm.extension_days} onChange={(event) => setMemoForm({ ...memoForm, extension_days: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+                    <span className="text-xs font-bold text-slate-500">จำนวนวันที่ขอเพิ่ม</span>
+                    <input type="number" min="0" value={memoForm.extension_days} onChange={(event) => setMemoForm({ ...memoForm, extension_days: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
                   </label>
                   <label className="space-y-1.5">
-                    <span className="text-xs font-bold text-gray-500">เหตุผลการเพิ่มเวลา</span>
-                    <input value={memoForm.extension_reason} onChange={(event) => setMemoForm({ ...memoForm, extension_reason: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+                    <span className="text-xs font-bold text-slate-500">เหตุผลการเพิ่มเวลา</span>
+                    <input value={memoForm.extension_reason} onChange={(event) => setMemoForm({ ...memoForm, extension_reason: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
                   </label>
                 </>
               )}
@@ -780,10 +780,10 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
           </div>
 
           <aside className="space-y-4">
-            <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+            <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
               <div className="mb-4 flex items-center gap-2">
-                <Paperclip className="text-gray-500" size={18} />
-                <h3 className="font-extrabold text-gray-900">ไฟล์ประกอบ</h3>
+                <Paperclip className="text-slate-500" size={18} />
+                <h3 className="font-extrabold text-slate-900">ไฟล์ประกอบ</h3>
               </div>
               <input
                 type="file"
@@ -793,9 +793,9 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                   addAttachmentFiles(event.target.files);
                   event.target.value = "";
                 }}
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
               />
-              <p className="mt-2 text-xs font-semibold text-gray-500">รูปภาพจะถูกย่ออัตโนมัติก่อนอัปโหลด เพื่อให้แนบหลักฐานและออก PDF ได้ง่ายขึ้น</p>
+              <p className="mt-2 text-xs font-semibold text-slate-500">รูปภาพจะถูกย่ออัตโนมัติก่อนอัปโหลด เพื่อให้แนบหลักฐานและออก PDF ได้ง่ายขึ้น</p>
               {editingMemoId && existingAttachments.length > 0 ? (
                 <div className="mt-4">
                   <div className="mb-2 flex items-center justify-between gap-3">
@@ -803,11 +803,11 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                     <span className="rounded-full bg-emerald-100 px-2 py-0.5 text-[11px] font-extrabold text-emerald-700">{existingAttachments.length} ไฟล์</span>
                   </div>
                   <ExistingAttachmentList attachments={existingAttachments} />
-                  <p className="mt-2 text-[11px] font-semibold text-gray-500">ไฟล์เดิมจะยังคงอยู่หลังบันทึก สามารถเลือกไฟล์ด้านบนเพื่อแนบเพิ่มได้</p>
+                  <p className="mt-2 text-[11px] font-semibold text-slate-500">ไฟล์เดิมจะยังคงอยู่หลังบันทึก สามารถเลือกไฟล์ด้านบนเพื่อแนบเพิ่มได้</p>
                 </div>
               ) : null}
               <div className="mt-3">
-                {editingMemoId ? <p className="mb-2 text-xs font-extrabold text-gray-600">ไฟล์ที่จะเพิ่มใหม่</p> : null}
+                {editingMemoId ? <p className="mb-2 text-xs font-extrabold text-slate-600">ไฟล์ที่จะเพิ่มใหม่</p> : null}
                 <FileList
                   files={attachmentFiles}
                   onRemove={(index) => setAttachmentFiles(attachmentFiles.filter((_file, fileIndex) => fileIndex !== index))}
@@ -816,10 +816,10 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
               </div>
             </div>
             <div className="rounded-2xl border border-orange-100 bg-orange-50 p-5">
-              <h3 className="font-extrabold text-gray-950">ขั้นตอนเอกสาร</h3>
-              <p className="mt-1 text-sm text-gray-600">บันทึกร่างไว้ก่อน หรือออก PDF ทางการพร้อมโลโก้เพื่อส่งให้ลูกค้าได้ทันที</p>
+              <h3 className="font-extrabold text-slate-950">ขั้นตอนเอกสาร</h3>
+              <p className="mt-1 text-sm text-slate-600">บันทึกร่างไว้ก่อน หรือออก PDF ทางการพร้อมโลโก้เพื่อส่งให้ลูกค้าได้ทันที</p>
               <div className="mt-4 grid gap-2">
-                <button type="button" disabled={busy || !canCreate} onClick={() => createMemo(false)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm font-extrabold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
+                <button type="button" disabled={busy || !canCreate} onClick={() => createMemo(false)} className="inline-flex items-center justify-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-extrabold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
                   {loadingAction === "create_memo" || loadingAction === "update_memo" ? <Loader2 className="animate-spin" size={16} /> : <FileText size={16} />}
                   {editingMemoId ? "บันทึกการแก้ไข" : "บันทึกร่าง"}
                 </button>
@@ -835,30 +835,30 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
 
       {activeTab === "acknowledge" && (
         <section className="grid gap-4 xl:grid-cols-[390px_1fr]">
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
             <div className="mb-4 flex items-center gap-2">
               <Upload className="text-emerald-600" size={19} />
-              <h3 className="font-extrabold text-gray-900">แนบหลักฐานลูกค้ารับทราบ</h3>
+              <h3 className="font-extrabold text-slate-900">แนบหลักฐานลูกค้ารับทราบ</h3>
             </div>
             <div className="space-y-3">
-              <select value={selectedMemo?.memo_id || ""} onChange={(event) => setSelectedMemoId(event.target.value)} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm font-semibold outline-none focus:border-orange-400">
+              <select value={selectedMemo?.memo_id || ""} onChange={(event) => setSelectedMemoId(event.target.value)} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm font-semibold outline-none focus:border-orange-400">
                 {memos.filter((memo) => memo.pdf_url).map((memo) => (
                   <option key={memo.memo_id} value={memo.memo_id}>{memo.document_no || memo.memo_id} - {memo.title}</option>
                 ))}
               </select>
-              <input value={ackForm.acknowledged_by} onChange={(event) => setAckForm({ ...ackForm, acknowledged_by: event.target.value })} className="h-10 w-full rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" placeholder="ผู้รับทราบ" />
+              <input value={ackForm.acknowledged_by} onChange={(event) => setAckForm({ ...ackForm, acknowledged_by: event.target.value })} className="h-10 w-full rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" placeholder="ผู้รับทราบ" />
               <div className="grid grid-cols-2 gap-2">
-                <select value={ackForm.channel} onChange={(event) => setAckForm({ ...ackForm, channel: event.target.value })} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400">
+                <select value={ackForm.channel} onChange={(event) => setAckForm({ ...ackForm, channel: event.target.value })} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400">
                   <option value="LINE">LINE</option>
                   <option value="Email">Email</option>
                   <option value="Signed PDF">เซ็นเอกสาร</option>
                   <option value="Meeting">ประชุม</option>
                   <option value="Other">อื่น ๆ</option>
                 </select>
-                <input type="date" value={ackForm.acknowledged_date} onChange={(event) => setAckForm({ ...ackForm, acknowledged_date: event.target.value })} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+                <input type="date" value={ackForm.acknowledged_date} onChange={(event) => setAckForm({ ...ackForm, acknowledged_date: event.target.value })} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
               </div>
-              <textarea value={ackForm.notes} onChange={(event) => setAckForm({ ...ackForm, notes: event.target.value })} className="min-h-20 w-full rounded-lg border border-gray-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="หมายเหตุ เช่น ลูกค้ารับทราบทาง LINE แล้ว" />
-              <label className="flex items-center gap-2 rounded-lg border border-gray-200 bg-gray-50 px-3 py-2 text-sm font-bold text-gray-700">
+              <textarea value={ackForm.notes} onChange={(event) => setAckForm({ ...ackForm, notes: event.target.value })} className="min-h-20 w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:border-orange-400" placeholder="หมายเหตุ เช่น ลูกค้ารับทราบทาง LINE แล้ว" />
+              <label className="flex items-center gap-2 rounded-lg border border-slate-200 bg-slate-50 px-3 py-2 text-sm font-bold text-slate-700">
                 <input type="checkbox" checked={ackForm.extension_approved} onChange={(event) => setAckForm({ ...ackForm, extension_approved: event.target.checked })} />
                 อนุมัติจำนวนวันที่ขอเพิ่มแล้ว
               </label>
@@ -870,9 +870,9 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                   addEvidenceFiles(event.target.files);
                   event.target.value = "";
                 }}
-                className="w-full rounded-lg border border-gray-200 px-3 py-2 text-sm"
+                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm"
               />
-              <p className="text-xs font-semibold text-gray-500">หลักฐานรูปภาพจะถูกย่อก่อนบันทึก เหมาะกับแคปหน้าจอ LINE และภาพหน้างาน</p>
+              <p className="text-xs font-semibold text-slate-500">หลักฐานรูปภาพจะถูกย่อก่อนบันทึก เหมาะกับแคปหน้าจอ LINE และภาพหน้างาน</p>
               <FileList files={evidenceFiles} onRemove={(index) => setEvidenceFiles(evidenceFiles.filter((_file, fileIndex) => fileIndex !== index))} />
               <button type="button" disabled={busy || !canAcknowledge || !selectedMemo?.pdf_url || evidenceFiles.length === 0} onClick={acknowledgeMemo} className="inline-flex w-full items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2.5 text-sm font-extrabold text-white hover:bg-slate-800 disabled:opacity-60">
                 {loadingAction === "acknowledge" ? <Loader2 className="animate-spin" size={16} /> : <CheckCircle2 size={16} />}
@@ -881,15 +881,15 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
             </div>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-5 shadow-sm">
-            <h3 className="font-extrabold text-gray-900">Memo ที่เลือก</h3>
+          <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
+            <h3 className="font-extrabold text-slate-900">Memo ที่เลือก</h3>
             {selectedMemo ? (
               <div className="mt-4 space-y-4">
                 <div className="flex flex-wrap items-center gap-2">
                   <span className={`rounded-full border px-2.5 py-1 text-xs font-extrabold ${statusClass(selectedMemo.status)}`}>
                     {MEMO_STATUS_LABELS[String(selectedMemo.status || "")] || selectedMemo.status || "-"}
                   </span>
-                  <span className="text-sm font-bold text-gray-900">{selectedMemo.document_no || selectedMemo.memo_id}</span>
+                  <span className="text-sm font-bold text-slate-900">{selectedMemo.document_no || selectedMemo.memo_id}</span>
                   <div className="flex flex-wrap items-center gap-2">
                     <button type="button" disabled={busy || !canCreate} onClick={() => startEditMemo(selectedMemo)} className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-3 py-1.5 text-xs font-extrabold text-orange-700 hover:bg-orange-100 disabled:opacity-60">
                       <SquarePen size={13} /> แก้ไข Memo
@@ -897,7 +897,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                     {renderVoAction(selectedMemo)}
                     {selectedMemo.pdf_url ? <a href={String(selectedMemo.pdf_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-sm font-bold text-orange-600">เปิด PDF <ExternalLink size={14} /></a> : null}
                     {selectedMemo.pdf_url ? (
-                      <button type="button" disabled={busy || !canIssue} onClick={() => issueMemoPdf(selectedMemo.memo_id)} className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-extrabold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
+                      <button type="button" disabled={busy || !canIssue} onClick={() => issueMemoPdf(selectedMemo.memo_id)} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
                         <Printer size={13} /> ออก PDF ใหม่
                       </button>
                     ) : null}
@@ -907,39 +907,39 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                       </button>
                     ) : null}
                     {selectedMemo.acknowledgement_url ? (
-                      <a href={String(selectedMemo.acknowledgement_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-1.5 text-xs font-extrabold text-gray-700 hover:bg-gray-50">
+                      <a href={String(selectedMemo.acknowledgement_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-1.5 text-xs font-extrabold text-slate-700 hover:bg-slate-50">
                         ลิงก์รับทราบ <ExternalLink size={13} />
                       </a>
                     ) : null}
                   </div>
                 </div>
                 <div>
-                  <h4 className="text-lg font-extrabold text-gray-950">{selectedMemo.title}</h4>
-                  <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-gray-600">{selectedMemo.detail}</p>
+                  <h4 className="text-lg font-extrabold text-slate-950">{selectedMemo.title}</h4>
+                  <p className="mt-1 whitespace-pre-wrap text-sm leading-7 text-slate-600">{selectedMemo.detail}</p>
                 </div>
                 <div className="grid gap-3 md:grid-cols-3">
                   <StatCard label="ประเภท" value={MEMO_TYPE_LABELS[String(selectedMemo.memo_type || "")] || "-"} detail={formatDate(selectedMemo.issue_date)} tone="text-slate-900" />
                   <StatCard label="เกี่ยวข้องกับ" value={MEMO_RELATED_LABELS[String(selectedMemo.related_module || "")] || "-"} detail={String(selectedMemo.related_ref || "-")} tone="text-blue-700" />
                   <StatCard label="วันเพิ่ม" value={`${numberValue(selectedMemo.extension_days)} วัน`} detail={isTrueText(selectedMemo.has_time_impact) ? "มีผลต่อเวลา" : "ไม่มีผลต่อเวลา"} tone="text-orange-700" />
                 </div>
-                <div className="rounded-xl border border-gray-200 bg-gray-50 p-4">
-                  <h4 className="font-extrabold text-gray-900">หลักฐานที่แนบแล้ว</h4>
+                <div className="rounded-xl border border-slate-200 bg-slate-50 p-4">
+                  <h4 className="font-extrabold text-slate-900">หลักฐานที่แนบแล้ว</h4>
                   {selectedEvidence.length > 0 ? (
                     <div className="mt-3 grid gap-2">
                       {selectedEvidence.map((item) => (
-                        <a key={item.evidence_id} href={String(item.file_url || "#")} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-gray-700 hover:text-orange-600">
+                        <a key={item.evidence_id} href={String(item.file_url || "#")} target="_blank" rel="noreferrer" className="flex items-center justify-between gap-3 rounded-lg bg-white px-3 py-2 text-sm font-semibold text-slate-700 hover:text-orange-600">
                           <span className="truncate">{item.file_name || item.channel || "Evidence"}</span>
                           <ExternalLink size={14} />
                         </a>
                       ))}
                     </div>
                   ) : (
-                    <p className="mt-2 text-sm text-gray-500">ยังไม่มีหลักฐานรับทราบสำหรับ Memo นี้</p>
+                    <p className="mt-2 text-sm text-slate-500">ยังไม่มีหลักฐานรับทราบสำหรับ Memo นี้</p>
                   )}
                 </div>
               </div>
             ) : (
-              <p className="mt-4 text-sm text-gray-500">ยังไม่มี Memo ที่ออก PDF แล้ว</p>
+              <p className="mt-4 text-sm text-slate-500">ยังไม่มี Memo ที่ออก PDF แล้ว</p>
             )}
           </div>
         </section>
@@ -947,33 +947,33 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
 
       {activeTab === "details" && (
         <section className="space-y-4">
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
               <Filter className="text-orange-600" size={18} />
-              <h3 className="font-extrabold text-gray-900">Filter Memo</h3>
+              <h3 className="font-extrabold text-slate-900">Filter Memo</h3>
             </div>
             <div className="grid gap-3 md:grid-cols-5">
-              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400">
+              <select value={statusFilter} onChange={(event) => setStatusFilter(event.target.value)} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400">
                 <option value="all">ทุกสถานะ</option>
                 {statusOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
-              <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400">
+              <select value={typeFilter} onChange={(event) => setTypeFilter(event.target.value)} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400">
                 <option value="all">ทุกประเภท</option>
                 {memoTypeOptions.map(([value, label]) => <option key={value} value={value}>{label}</option>)}
               </select>
-              <select value={creatorFilter} onChange={(event) => setCreatorFilter(event.target.value)} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400">
+              <select value={creatorFilter} onChange={(event) => setCreatorFilter(event.target.value)} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400">
                 <option value="all">ผู้สร้างทั้งหมด</option>
                 {creatorOptions.map((creator) => <option key={creator} value={creator}>{creator}</option>)}
               </select>
-              <input type="date" value={dateFrom} onChange={(event) => setDateFrom(event.target.value)} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
-              <input type="date" value={dateTo} onChange={(event) => setDateTo(event.target.value)} className="h-10 rounded-lg border border-gray-200 px-3 text-sm outline-none focus:border-orange-400" />
+              <input type="date" value={dateFrom} onChange={(event) => setDateFrom(event.target.value)} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
+              <input type="date" value={dateTo} onChange={(event) => setDateTo(event.target.value)} className="h-10 rounded-lg border border-slate-200 px-3 text-sm outline-none focus:border-orange-400" />
             </div>
           </div>
 
-          <div className="overflow-hidden rounded-2xl border border-gray-200 bg-white shadow-sm">
+          <div className="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div className="overflow-x-auto">
-              <table className="min-w-full divide-y divide-gray-100 text-sm">
-                <thead className="bg-gray-50 text-left text-xs font-extrabold uppercase text-gray-500">
+              <table className="min-w-full divide-y divide-slate-100 text-sm">
+                <thead className="bg-slate-50 text-left text-xs font-extrabold uppercase text-slate-500">
                   <tr>
                     <th className="px-4 py-3">Memo</th>
                     <th className="px-4 py-3">สถานะ</th>
@@ -983,23 +983,23 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                     <th className="px-4 py-3 text-right">Action</th>
                   </tr>
                 </thead>
-                <tbody className="divide-y divide-gray-100">
+                <tbody className="divide-y divide-slate-100">
                   {filteredMemos.map((memo) => (
-                    <tr key={memo.memo_id} className="align-top hover:bg-gray-50">
+                    <tr key={memo.memo_id} className="align-top hover:bg-slate-50">
                       <td className="px-4 py-4">
-                        <p className="font-extrabold text-gray-950">{memo.title}</p>
-                        <p className="mt-1 text-xs text-gray-500">{memo.document_no || memo.memo_id} · {formatDate(memo.issue_date || memo.created_at)}</p>
+                        <p className="font-extrabold text-slate-950">{memo.title}</p>
+                        <p className="mt-1 text-xs text-slate-500">{memo.document_no || memo.memo_id} · {formatDate(memo.issue_date || memo.created_at)}</p>
                       </td>
                       <td className="px-4 py-4">
                         <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-extrabold ${statusClass(memo.status)}`}>{MEMO_STATUS_LABELS[String(memo.status || "")] || memo.status || "-"}</span>
-                        <p className="mt-2 text-xs text-gray-500">{MEMO_TYPE_LABELS[String(memo.memo_type || "")] || "-"}</p>
+                        <p className="mt-2 text-xs text-slate-500">{MEMO_TYPE_LABELS[String(memo.memo_type || "")] || "-"}</p>
                       </td>
-                      <td className="px-4 py-4 text-gray-600">
+                      <td className="px-4 py-4 text-slate-600">
                         {MEMO_RELATED_LABELS[String(memo.related_module || "")] || "-"}
-                        {memo.related_ref ? <p className="mt-1 text-xs text-gray-500">{memo.related_ref}</p> : null}
+                        {memo.related_ref ? <p className="mt-1 text-xs text-slate-500">{memo.related_ref}</p> : null}
                       </td>
                       <td className="px-4 py-4 font-extrabold text-orange-700">{isTrueText(memo.has_time_impact) ? `${numberValue(memo.extension_days)} วัน` : "-"}</td>
-                      <td className="px-4 py-4 text-gray-600">{memo.prepared_by_name || memo.prepared_by_email || "-"}</td>
+                      <td className="px-4 py-4 text-slate-600">{memo.prepared_by_name || memo.prepared_by_email || "-"}</td>
                       <td className="px-4 py-4">
                         <div className="flex flex-wrap justify-end gap-2">
                           <button type="button" disabled={busy || !canCreate} onClick={() => startEditMemo(memo)} className="inline-flex items-center gap-1 rounded-lg border border-orange-200 bg-orange-50 px-3 py-2 text-xs font-extrabold text-orange-700 hover:bg-orange-100 disabled:opacity-60">
@@ -1011,7 +1011,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                               <a href={String(memo.pdf_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg bg-slate-950 px-3 py-2 text-xs font-extrabold text-white hover:bg-slate-800">
                                 PDF <ExternalLink size={13} />
                               </a>
-                              <button type="button" disabled={busy || !canIssue} onClick={() => issueMemoPdf(memo.memo_id)} className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-extrabold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
+                              <button type="button" disabled={busy || !canIssue} onClick={() => issueMemoPdf(memo.memo_id)} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
                                 <Printer size={13} /> ออกใหม่
                               </button>
                             </>
@@ -1026,12 +1026,12 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                             </button>
                           ) : null}
                           {memo.acknowledgement_url ? (
-                            <a href={String(memo.acknowledgement_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-extrabold text-gray-700 hover:bg-gray-50">
+                            <a href={String(memo.acknowledgement_url)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-700 hover:bg-slate-50">
                               Link <ExternalLink size={13} />
                             </a>
                           ) : null}
                           {["acknowledged", "extension_approved"].includes(String(memo.status || "")) ? (
-                            <button type="button" disabled={busy || !canAcknowledge} onClick={() => updateStatus(memo.memo_id, "closed")} className="inline-flex items-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-extrabold text-gray-700 hover:bg-gray-50 disabled:opacity-60">
+                            <button type="button" disabled={busy || !canAcknowledge} onClick={() => updateStatus(memo.memo_id, "closed")} className="inline-flex items-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-extrabold text-slate-700 hover:bg-slate-50 disabled:opacity-60">
                               <CheckCircle2 size={13} /> ปิด
                             </button>
                           ) : null}
@@ -1042,7 +1042,7 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                   {isLoading && <tr><td colSpan={6}><DataSkeleton /></td></tr>}
                   {!isLoading && filteredMemos.length === 0 && (
                     <tr>
-                      <td colSpan={6} className="px-4 py-10 text-center text-sm font-semibold text-gray-500">ยังไม่มี Memo ตาม filter ที่เลือก</td>
+                      <td colSpan={6} className="px-4 py-10 text-center text-sm font-semibold text-slate-500">ยังไม่มี Memo ตาม filter ที่เลือก</td>
                     </tr>
                   )}
                 </tbody>
@@ -1050,15 +1050,15 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
             </div>
           </div>
 
-          <div className="rounded-2xl border border-gray-200 bg-white p-4 shadow-sm">
+          <div className="rounded-2xl border border-slate-200 bg-white p-4 shadow-sm">
             <div className="mb-3 flex items-center gap-2">
-              <History className="text-gray-500" size={18} />
-              <h3 className="font-extrabold text-gray-900">ประวัติการทำรายการ</h3>
+              <History className="text-slate-500" size={18} />
+              <h3 className="font-extrabold text-slate-900">ประวัติการทำรายการ</h3>
               <button
                 type="button"
                 aria-expanded={auditOpen}
                 onClick={() => setAuditOpen(!auditOpen)}
-                className="ml-auto rounded-lg border border-gray-200 px-3 py-2 text-xs font-bold text-gray-700 hover:bg-gray-50"
+                className="ml-auto rounded-lg border border-slate-200 px-3 py-2 text-xs font-bold text-slate-700 hover:bg-slate-50"
               >
                 {auditOpen ? "ซ่อนประวัติ" : "ดูประวัติ"}
               </button>
@@ -1072,16 +1072,16 @@ export default function MemosWorkspace({ project, userRole }: { project: Project
                 <DataSkeleton rows={2} />
               ) : null}
               {auditLogs.map((log) => (
-                <div key={String(log.log_id || `${log.timestamp}-${log.action}`)} className="rounded-xl border border-gray-100 bg-gray-50 px-3 py-2 text-sm">
+                <div key={String(log.log_id || `${log.timestamp}-${log.action}`)} className="rounded-xl border border-slate-100 bg-slate-50 px-3 py-2 text-sm">
                   <div className="flex flex-col gap-1 sm:flex-row sm:items-center sm:justify-between">
-                    <span className="font-bold text-gray-800">{log.summary || log.action}</span>
-                    <span className="text-xs text-gray-500">{formatDate(log.timestamp)}</span>
+                    <span className="font-bold text-slate-800">{log.summary || log.action}</span>
+                    <span className="text-xs text-slate-500">{formatDate(log.timestamp)}</span>
                   </div>
-                  <p className="mt-1 text-xs text-gray-500">{log.actor_name || log.actor_email || "-"} · {log.action}</p>
+                  <p className="mt-1 text-xs text-slate-500">{log.actor_name || log.actor_email || "-"} · {log.action}</p>
                 </div>
               ))}
               {auditData && !auditError && auditLogs.length === 0 ? (
-                <p className="text-sm text-gray-500">ยังไม่มีประวัติการทำรายการ</p>
+                <p className="text-sm text-slate-500">ยังไม่มีประวัติการทำรายการ</p>
               ) : null}
             </div>}
           </div>

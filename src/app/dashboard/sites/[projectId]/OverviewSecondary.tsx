@@ -111,11 +111,11 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
         </Panel>
       </div>
 
-      <section className="order-3 rounded-3xl border border-gray-200 bg-white p-5 shadow-sm">
+      <section className="order-3 rounded-3xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-4 flex flex-col gap-2 sm:flex-row sm:items-center sm:justify-between">
           <div>
-            <h3 className="text-lg font-extrabold text-gray-950">ทางลัดและแหล่งข้อมูลไซต์</h3>
-            <p className="text-sm font-semibold text-gray-500">เก็บลิงก์ที่ใช้บ่อยไว้ท้ายหน้า ไม่ให้รบกวน dashboard หลัก</p>
+            <h3 className="text-lg font-extrabold text-slate-950">ทางลัดและแหล่งข้อมูลไซต์</h3>
+            <p className="text-sm font-semibold text-slate-500">เก็บลิงก์ที่ใช้บ่อยไว้ท้ายหน้า ไม่ให้รบกวน dashboard หลัก</p>
           </div>
           <div className="flex flex-wrap gap-2">
             <QuickLink href={`/dashboard/sites/${project.project_id}/reports`} label="รายงาน" icon={ClipboardList} />

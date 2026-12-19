@@ -73,27 +73,27 @@ export default function MobileBottomNav({ role, onMenuClick }: { role?: string |
   }
 
   const linkClass = (active: boolean) =>
-    `flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-orange-600" : "text-gray-500"}`;
+    `flex flex-1 flex-col items-center justify-center gap-0.5 text-xs font-medium ${active ? "text-orange-600" : "text-ink-muted"}`;
 
   return (
     <>
       {createOpen && (
         <div className="fixed inset-0 z-40 md:hidden print:hidden">
-          <button type="button" aria-label="ปิด" onClick={() => setCreateOpen(false)} className="absolute inset-0 bg-gray-950/40" />
-          <div role="dialog" aria-modal="true" aria-label="สร้างรายการใหม่" className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-white p-4 pb-[calc(env(safe-area-inset-bottom)+5.5rem)] shadow-2xl">
+          <button type="button" aria-label="ปิด" onClick={() => setCreateOpen(false)} className="absolute inset-0 bg-slate-950/40" />
+          <div role="dialog" aria-modal="true" aria-label="สร้างรายการใหม่" className="absolute inset-x-0 bottom-0 rounded-t-3xl bg-surface p-4 pb-[calc(env(safe-area-inset-bottom)+5.5rem)] shadow-2xl">
             <div className="mb-3 flex items-center justify-between">
-              <p className="text-base font-bold text-gray-950">สร้างรายการใหม่</p>
-              <button type="button" onClick={() => setCreateOpen(false)} aria-label="ปิด" className="grid h-9 w-9 place-items-center rounded-xl text-gray-500 hover:bg-gray-100">
+              <p className="text-base font-bold text-ink">สร้างรายการใหม่</p>
+              <button type="button" onClick={() => setCreateOpen(false)} aria-label="ปิด" className="grid h-9 w-9 place-items-center rounded-xl text-ink-muted hover:bg-surface-muted">
                 <X size={18} />
               </button>
             </div>
             <div className="space-y-1">
               {createItems.map((item) => (
-                <Link key={item.label} href={item.href} onClick={() => setCreateOpen(false)} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-gray-50">
+                <Link key={item.label} href={item.href} onClick={() => setCreateOpen(false)} className="flex items-center gap-3 rounded-2xl p-3 hover:bg-surface-muted">
                   <span className="grid h-11 w-11 shrink-0 place-items-center rounded-xl bg-orange-50 text-orange-600"><item.icon size={20} /></span>
                   <span className="min-w-0">
-                    <span className="block text-sm font-bold text-gray-950">{item.label}</span>
-                    <span className="block truncate text-xs text-gray-500">{item.detail}</span>
+                    <span className="block text-sm font-bold text-ink">{item.label}</span>
+                    <span className="block truncate text-xs text-ink-muted">{item.detail}</span>
                   </span>
                 </Link>
               ))}
@@ -102,7 +102,7 @@ export default function MobileBottomNav({ role, onMenuClick }: { role?: string |
         </div>
       )}
 
-      <nav aria-label="เมนูหลัก" className="fixed inset-x-0 bottom-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] items-stretch border-t border-gray-200 bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden">
+      <nav aria-label="เมนูหลัก" className="fixed inset-x-0 bottom-0 z-40 flex h-[calc(4rem+env(safe-area-inset-bottom))] items-stretch border-t border-line bg-white/95 px-1 pb-[env(safe-area-inset-bottom)] backdrop-blur md:hidden print:hidden">
         {items.slice(0, 2).map((item) => (
           <Link key={item.label} href={item.href} aria-current={item.active ? "page" : undefined} className={linkClass(item.active)}>
             <item.icon size={22} />

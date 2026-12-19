@@ -25,6 +25,7 @@ import useSWR from "swr";
 import CustomerContactHistory from "./CustomerContactHistory";
 import ConfirmDialog from "@/components/ConfirmDialog";
 import { fetcher } from "@/lib/fetcher";
+import ModalFrame from "@/components/ui/ModalFrame";
 
 type LeadStatus = "new" | "scheduled" | "waiting" | "deposited" | "not_interested";
 type InterestLevel = "low" | "medium" | "high";
@@ -460,13 +461,13 @@ export default function SalesCrmWorkspace() {
             <ClipboardList size={16} />
             Master Workspace
           </div>
-          <h2 className="mt-1 text-2xl font-bold text-gray-900">Sales CRM</h2>
-          <p className="text-gray-500">Sales Follow-up ตามเอกสารฝ่ายขาย พร้อมส่งต่อลูกค้าที่วางมัดจำแล้วไปสร้างไซต์งาน</p>
+          <h2 className="mt-1 text-2xl font-bold text-slate-900">Sales CRM</h2>
+          <p className="text-slate-500">Sales Follow-up ตามเอกสารฝ่ายขาย พร้อมส่งต่อลูกค้าที่วางมัดจำแล้วไปสร้างไซต์งาน</p>
         </div>
         <button
           type="button"
           onClick={() => mutate()}
-          className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 font-semibold text-gray-700 transition hover:bg-gray-50"
+          className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 font-semibold text-slate-700 transition hover:bg-slate-50"
         >
           <RefreshCw size={17} />
           โหลดใหม่
@@ -495,8 +496,8 @@ export default function SalesCrmWorkspace() {
               <PhoneCall size={21} />
             </span>
             <div>
-              <h3 className="font-extrabold text-gray-950">ต้องโทรติดตาม</h3>
-              <p className="mt-1 text-sm font-medium text-gray-600">
+              <h3 className="font-extrabold text-slate-950">ต้องโทรติดตาม</h3>
+              <p className="mt-1 text-sm font-medium text-slate-600">
                 วันนี้ {todayFollowUpCount} รายการ · เลยกำหนด {overdueFollowUpCount} รายการ · รวมสัปดาห์นี้ {followUpItems.length} รายการ
               </p>
             </div>
@@ -504,7 +505,7 @@ export default function SalesCrmWorkspace() {
           <button
             type="button"
             onClick={() => setActiveTab("table")}
-            className="inline-flex items-center justify-center gap-2 rounded-xl bg-gray-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-gray-800"
+            className="inline-flex items-center justify-center gap-2 rounded-xl bg-slate-950 px-4 py-2 text-sm font-bold text-white transition hover:bg-slate-800"
           >
             <ListChecks size={16} />
             เปิดตาราง Follow-up
@@ -513,7 +514,7 @@ export default function SalesCrmWorkspace() {
 
         <div className="mt-4 grid grid-cols-1 gap-3 lg:grid-cols-3">
           {followUpItems.length === 0 ? (
-            <div className="rounded-xl border border-dashed border-orange-200 bg-white/80 px-4 py-5 text-sm font-semibold text-gray-500 lg:col-span-3">
+            <div className="rounded-xl border border-dashed border-orange-200 bg-white/80 px-4 py-5 text-sm font-semibold text-slate-500 lg:col-span-3">
               ยังไม่มีลูกค้าที่ต้องโทรติดตามในสัปดาห์นี้
             </div>
           ) : (
@@ -521,15 +522,15 @@ export default function SalesCrmWorkspace() {
               <div key={`follow-up-${customer.id}`} className="rounded-xl border border-orange-100 bg-white p-3 shadow-sm">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <div className="truncate font-extrabold text-gray-950">{customer.full_name}</div>
-                    <div className="mt-1 flex items-center gap-1 text-sm font-semibold text-gray-500">
+                    <div className="truncate font-extrabold text-slate-950">{customer.full_name}</div>
+                    <div className="mt-1 flex items-center gap-1 text-sm font-semibold text-slate-500">
                       <PhoneCall size={14} />
                       {customer.phone}
                     </div>
                   </div>
                   <FollowUpBadge followUp={followUp} />
                 </div>
-                <div className="mt-2 line-clamp-2 text-sm text-gray-600">{customer.requirements || customer.notes || "ไม่มีรายละเอียดเพิ่มเติม"}</div>
+                <div className="mt-2 line-clamp-2 text-sm text-slate-600">{customer.requirements || customer.notes || "ไม่มีรายละเอียดเพิ่มเติม"}</div>
                 <button
                   type="button"
                   disabled={loading}
@@ -545,12 +546,12 @@ export default function SalesCrmWorkspace() {
         </div>
       </section>
 
-      <div className="rounded-xl border border-gray-200 bg-white p-3 shadow-sm">
-        <div className="grid grid-cols-2 gap-2 rounded-lg bg-gray-100 p-1">
+      <div className="rounded-xl border border-slate-200 bg-white p-3 shadow-sm">
+        <div className="grid grid-cols-2 gap-2 rounded-lg bg-slate-100 p-1">
           <button
             type="button"
             onClick={() => setActiveTab("form")}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition ${activeTab === "form" ? "bg-white text-orange-600 shadow-sm" : "text-gray-500 hover:text-gray-900"}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition ${activeTab === "form" ? "bg-white text-orange-600 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             <UserPlus size={17} />
             กรอก Lead
@@ -558,7 +559,7 @@ export default function SalesCrmWorkspace() {
           <button
             type="button"
             onClick={() => setActiveTab("table")}
-            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition ${activeTab === "table" ? "bg-white text-orange-600 shadow-sm" : "text-gray-500 hover:text-gray-900"}`}
+            className={`inline-flex items-center justify-center gap-2 rounded-lg px-4 py-3 text-sm font-bold transition ${activeTab === "table" ? "bg-white text-orange-600 shadow-sm" : "text-slate-500 hover:text-slate-900"}`}
           >
             <ListChecks size={17} />
             ตาราง Sales Follow-up
@@ -567,14 +568,14 @@ export default function SalesCrmWorkspace() {
       </div>
 
       {activeTab === "form" && (
-      <form onSubmit={createLead} className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+      <form onSubmit={createLead} className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
         <div className="mb-5 flex items-center gap-3">
           <div className="flex h-11 w-11 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
             <UserPlus size={22} />
           </div>
           <div>
-            <h3 className="font-bold text-gray-900">เพิ่ม Lead ใหม่</h3>
-            <p className="text-sm text-gray-500">ข้อมูลตามตาราง Sales Follow-up: ชื่อ/เบอร์, ความต้องการ, ระดับความสนใจ และสถานะ</p>
+            <h3 className="font-bold text-slate-900">เพิ่ม Lead ใหม่</h3>
+            <p className="text-sm text-slate-500">ข้อมูลตามตาราง Sales Follow-up: ชื่อ/เบอร์, ความต้องการ, ระดับความสนใจ และสถานะ</p>
           </div>
         </div>
 
@@ -648,10 +649,10 @@ export default function SalesCrmWorkspace() {
 
       {activeTab === "table" && (
       <>
-      <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
+      <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
         <div className="grid grid-cols-1 gap-3 lg:grid-cols-[1fr_240px]">
-          <div className="flex items-center gap-2 rounded-xl border border-gray-200 px-3 py-2">
-            <Search size={18} className="text-gray-400" />
+          <div className="flex items-center gap-2 rounded-xl border border-slate-200 px-3 py-2">
+            <Search size={18} className="text-slate-400" />
             <input
               value={searchTerm}
               onChange={(event) => setSearchTerm(event.target.value)}
@@ -662,7 +663,7 @@ export default function SalesCrmWorkspace() {
           <select
             value={statusFilter}
             onChange={(event) => setStatusFilter(event.target.value as LeadStatus | "all")}
-            className="rounded-xl border border-gray-200 bg-white px-3 py-2 text-sm font-semibold text-gray-700 outline-none focus:border-orange-300"
+            className="rounded-xl border border-slate-200 bg-white px-3 py-2 text-sm font-semibold text-slate-700 outline-none focus:border-orange-300"
           >
             <option value="all">ทุกสถานะ</option>
             <option value="new">ลูกค้าใหม่</option>
@@ -674,16 +675,16 @@ export default function SalesCrmWorkspace() {
         </div>
       </div>
 
-      <section className="rounded-xl border border-gray-200 bg-white shadow-sm">
-        <div className="flex items-center justify-between border-b border-gray-100 p-5">
+      <section className="rounded-xl border border-slate-200 bg-white shadow-sm">
+        <div className="flex items-center justify-between border-b border-slate-100 p-5">
           <div>
-            <h3 className="font-bold text-gray-900">Sales Follow-up</h3>
-            <p className="text-sm text-gray-500">ตารางตามเอกสารฝ่ายขาย พร้อม dropdown ระดับความสนใจและสถานะ</p>
+            <h3 className="font-bold text-slate-900">Sales Follow-up</h3>
+            <p className="text-sm text-slate-500">ตารางตามเอกสารฝ่ายขาย พร้อม dropdown ระดับความสนใจและสถานะ</p>
           </div>
           <button
             type="button"
             onClick={() => setPrintDialogOpen(true)}
-            className="inline-flex items-center gap-2 rounded-xl border border-gray-200 bg-white px-4 py-2 text-sm font-bold text-gray-700 transition hover:border-orange-200 hover:text-orange-600"
+            className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-bold text-slate-700 transition hover:border-orange-200 hover:text-orange-600"
           >
             <Printer size={17} />
             Print
@@ -692,7 +693,7 @@ export default function SalesCrmWorkspace() {
 
         <div className="overflow-x-auto">
           <table className="w-full min-w-[1060px] text-left text-sm">
-            <thead className="bg-gray-950 text-white">
+            <thead className="bg-slate-950 text-white">
               <tr>
                 <th className="w-14 px-4 py-3">ลำดับ</th>
                 <th className="w-56 px-4 py-3">ชื่อและเบอร์โทร</th>
@@ -706,7 +707,7 @@ export default function SalesCrmWorkspace() {
             <tbody>
               {isLoading ? <tr><td colSpan={7}><DataSkeleton /></td></tr> : filteredCustomers.length === 0 ? (
                 <tr>
-                  <td colSpan={7} className="px-4 py-10 text-center text-gray-500">ยังไม่มี Lead ใน Master Sheet</td>
+                  <td colSpan={7} className="px-4 py-10 text-center text-slate-500">ยังไม่มี Lead ใน Master Sheet</td>
                 </tr>
               ) : (
                 filteredCustomers.map((customer, index) => {
@@ -716,11 +717,11 @@ export default function SalesCrmWorkspace() {
                   const followUp = getFollowUpInfo(customer);
 
                   return (
-                    <tr key={customer.id} className="border-b border-gray-100 align-top hover:bg-orange-50/20">
-                      <td className="px-4 py-4 font-semibold text-gray-500">{index + 1}</td>
+                    <tr key={customer.id} className="border-b border-slate-100 align-top hover:bg-orange-50/20">
+                      <td className="px-4 py-4 font-semibold text-slate-500">{index + 1}</td>
                       <td className="px-4 py-4">
-                        <div className="font-bold text-gray-900">{customer.full_name}</div>
-                        <div className="mt-1 flex items-center gap-1 text-gray-500">
+                        <div className="font-bold text-slate-900">{customer.full_name}</div>
+                        <div className="mt-1 flex items-center gap-1 text-slate-500">
                           <PhoneCall size={14} />
                           {customer.phone}
                         </div>
@@ -729,12 +730,12 @@ export default function SalesCrmWorkspace() {
                             <FollowUpBadge followUp={followUp} />
                           </div>
                         )}
-                        {customer.nickname && <div className="mt-1 text-xs text-gray-400">ชื่อเล่น: {customer.nickname}</div>}
+                        {customer.nickname && <div className="mt-1 text-xs text-slate-400">ชื่อเล่น: {customer.nickname}</div>}
                       </td>
                       <td className="px-4 py-4">
-                        <div className="whitespace-pre-line text-gray-700">{customer.requirements || "-"}</div>
-                        {customer.notes && <div className="mt-2 text-xs text-gray-500">หมายเหตุ: {customer.notes}</div>}
-                        {customer.freebies && <div className="mt-1 text-xs text-gray-500">ของแถม: {customer.freebies}</div>}
+                        <div className="whitespace-pre-line text-slate-700">{customer.requirements || "-"}</div>
+                        {customer.notes && <div className="mt-2 text-xs text-slate-500">หมายเหตุ: {customer.notes}</div>}
+                        {customer.freebies && <div className="mt-1 text-xs text-slate-500">ของแถม: {customer.freebies}</div>}
                       </td>
                       <td className="px-4 py-4">
                         <select
@@ -771,7 +772,7 @@ export default function SalesCrmWorkspace() {
                             type="button"
                             disabled={loading}
                             onClick={() => openContactDialog(customer)}
-                            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-gray-950 px-3 py-2.5 text-sm font-bold text-white transition hover:bg-gray-800 disabled:opacity-70"
+                            className="inline-flex w-full items-center justify-center gap-2 rounded-lg bg-slate-950 px-3 py-2.5 text-sm font-bold text-white transition hover:bg-slate-800 disabled:opacity-70"
                           >
                             <PhoneCall size={15} />
                             บันทึกติดต่อ
@@ -781,7 +782,7 @@ export default function SalesCrmWorkspace() {
                               type="button"
                               disabled={loading}
                               onClick={() => openEditLead(customer)}
-                              className="inline-flex items-center justify-center gap-1 rounded-lg border border-gray-200 px-3 py-2 text-xs font-semibold text-gray-700 transition hover:bg-gray-50 disabled:opacity-50"
+                              className="inline-flex items-center justify-center gap-1 rounded-lg border border-slate-200 px-3 py-2 text-xs font-semibold text-slate-700 transition hover:bg-slate-50 disabled:opacity-50"
                             >
                               <Pencil size={14} />
                               แก้ไข
@@ -798,7 +799,7 @@ export default function SalesCrmWorkspace() {
                             <Link
                               href={buildProjectLink(customer)}
                               prefetch={false}
-                              className={`inline-flex items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold text-white transition ${canCreateProject ? "bg-orange-600 hover:bg-orange-700" : "pointer-events-none bg-gray-300"}`}
+                              className={`inline-flex items-center justify-center rounded-lg px-3 py-2 text-xs font-semibold text-white transition ${canCreateProject ? "bg-orange-600 hover:bg-orange-700" : "pointer-events-none bg-slate-300"}`}
                             >
                               รายละเอียด
                             </Link>
@@ -834,15 +835,15 @@ export default function SalesCrmWorkspace() {
         >
           <div className="space-y-2">
             {depositedCustomers.length === 0 ? (
-              <div className="text-sm text-gray-400">ยังไม่มีลูกค้าวางมัดจำ</div>
+              <div className="text-sm text-slate-400">ยังไม่มีลูกค้าวางมัดจำ</div>
             ) : (
               depositedCustomers.slice(0, 4).map((customer) => (
                 <Link
                   key={customer.id}
                   href={buildProjectLink(customer)}
-                  className="flex items-center justify-between rounded-lg border border-gray-200 px-3 py-2 text-sm hover:border-orange-200 hover:bg-orange-50"
+                  className="flex items-center justify-between rounded-lg border border-slate-200 px-3 py-2 text-sm hover:border-orange-200 hover:bg-orange-50"
                 >
-                  <span className="font-semibold text-gray-800">{customer.full_name}</span>
+                  <span className="font-semibold text-slate-800">{customer.full_name}</span>
                   <span className="text-orange-600">ดูรายละเอียด</span>
                 </Link>
               ))
@@ -857,7 +858,7 @@ export default function SalesCrmWorkspace() {
         >
           <div className="flex flex-wrap gap-2">
             {projectStatusPlan.map((status) => (
-              <span key={status} className="rounded-lg bg-gray-100 px-2 py-1 text-xs font-semibold text-gray-600">{status}</span>
+              <span key={status} className="rounded-lg bg-slate-100 px-2 py-1 text-xs font-semibold text-slate-600">{status}</span>
             ))}
           </div>
         </InfoPanel>
@@ -867,9 +868,9 @@ export default function SalesCrmWorkspace() {
           title="เอกสารและประกันผลงาน"
           description="เตรียมต่อยอดเป็นพื้นที่อัปโหลด PDF หลายไฟล์ และแจ้งเตือนประกันโครงสร้าง 20 ปี หลังคา 5 ปี งานสถาปัตย์ 1 ปี"
         >
-          <div className="grid grid-cols-1 gap-2 text-sm text-gray-600">
-            <span className="rounded-lg bg-gray-50 px-3 py-2">สัญญา / ใบอนุญาต / แบบบ้าน / แบบก่อสร้าง</span>
-            <span className="rounded-lg bg-gray-50 px-3 py-2">วันส่งมอบบ้านและวันหมดประกัน</span>
+          <div className="grid grid-cols-1 gap-2 text-sm text-slate-600">
+            <span className="rounded-lg bg-slate-50 px-3 py-2">สัญญา / ใบอนุญาต / แบบบ้าน / แบบก่อสร้าง</span>
+            <span className="rounded-lg bg-slate-50 px-3 py-2">วันส่งมอบบ้านและวันหมดประกัน</span>
           </div>
         </InfoPanel>
       </section>
@@ -878,16 +879,16 @@ export default function SalesCrmWorkspace() {
       {printDialogOpen && (
         <div className="sales-crm-print-dialog fixed inset-0 z-50 overflow-y-auto bg-black/50 p-4">
           <div className="mx-auto max-w-6xl rounded-2xl bg-white shadow-2xl">
-            <div className="sales-crm-print-controls flex items-center justify-between border-b border-gray-100 p-5">
+            <div className="sales-crm-print-controls flex items-center justify-between border-b border-slate-100 p-5">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">Print Preview</h3>
-                <p className="text-sm text-gray-500">ตัวอย่างเอกสาร Sales Follow-up ก่อนพิมพ์</p>
+                <h3 className="text-xl font-bold text-slate-900">Print Preview</h3>
+                <p className="text-sm text-slate-500">ตัวอย่างเอกสาร Sales Follow-up ก่อนพิมพ์</p>
               </div>
               <div className="flex gap-2">
                 <button
                   type="button"
                   onClick={() => setPrintDialogOpen(false)}
-                  className="rounded-xl border border-gray-200 px-4 py-2 font-semibold text-gray-700 transition hover:bg-gray-50"
+                  className="rounded-xl border border-slate-200 px-4 py-2 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   ปิด
                 </button>
@@ -916,48 +917,47 @@ export default function SalesCrmWorkspace() {
                 โหลดข้อมูลรายงานไม่สำเร็จ ลองอีกครั้ง
               </button>
             ) : (
-              <p role="status" className="p-5 text-gray-500">กำลังเตรียมรายงาน</p>
+              <p role="status" className="p-5 text-slate-500">กำลังเตรียมรายงาน</p>
             )}
           </div>
         </div>
       )}
 
       {contactDialogCustomer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="w-full max-w-xl overflow-hidden rounded-2xl bg-white shadow-xl">
-            <div className="flex items-start justify-between gap-4 border-b border-gray-100 p-5">
+        <ModalFrame label="บันทึกการติดต่อ" width="max-w-xl">
+            <div className="flex items-start justify-between gap-4 border-b border-slate-100 p-5">
               <div>
                 <div className="inline-flex items-center gap-2 rounded-full bg-orange-50 px-3 py-1 text-xs font-bold text-orange-600">
                   <PhoneCall size={14} />
                   บันทึกติดต่อ
                 </div>
-                <h3 className="mt-3 text-xl font-bold text-gray-900">บันทึกการติดต่อ</h3>
-                <p className="mt-1 text-sm text-gray-500">
+                <h3 className="mt-3 text-xl font-bold text-slate-900">บันทึกการติดต่อ</h3>
+                <p className="mt-1 text-sm text-slate-500">
                   {contactDialogCustomer.full_name} · {contactDialogCustomer.phone}
                 </p>
               </div>
               <button
                 type="button"
                 onClick={() => setContactDialogCustomer(null)}
-                className="rounded-xl border border-gray-200 p-2 text-gray-500 transition hover:text-gray-900"
+                className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:text-slate-900"
               >
                 <X size={18} />
               </button>
             </div>
 
             <form onSubmit={addContactLog} className="space-y-5 p-5">
-              <div className="rounded-xl border border-gray-100 bg-gray-50 p-4">
-                <div className="text-xs font-bold uppercase text-gray-400">รายละเอียดลูกค้า</div>
-                <div className="mt-2 grid grid-cols-1 gap-3 text-sm text-gray-600 sm:grid-cols-2">
+              <div className="rounded-xl border border-slate-100 bg-slate-50 p-4">
+                <div className="text-xs font-bold uppercase text-slate-400">รายละเอียดลูกค้า</div>
+                <div className="mt-2 grid grid-cols-1 gap-3 text-sm text-slate-600 sm:grid-cols-2">
                   <div>
-                    <div className="font-semibold text-gray-900">{contactDialogCustomer.requirements || "-"}</div>
-                    <div className="mt-1 text-xs text-gray-400">ความต้องการ</div>
+                    <div className="font-semibold text-slate-900">{contactDialogCustomer.requirements || "-"}</div>
+                    <div className="mt-1 text-xs text-slate-400">ความต้องการ</div>
                   </div>
                   <div>
-                    <div className="font-semibold text-gray-900">
+                    <div className="font-semibold text-slate-900">
                       {contactDialogCustomer.contact_count ?? 0} ครั้ง
                     </div>
-                    <div className="mt-1 text-xs text-gray-400">ประวัติการติดต่อเดิม</div>
+                    <div className="mt-1 text-xs text-slate-400">ประวัติการติดต่อเดิม</div>
                   </div>
                 </div>
               </div>
@@ -993,11 +993,11 @@ export default function SalesCrmWorkspace() {
                 />
               </Field>
 
-              <div className="flex justify-end gap-3 border-t border-gray-100 pt-5">
+              <div className="flex justify-end gap-3 border-t border-slate-100 pt-5">
                 <button
                   type="button"
                   onClick={() => setContactDialogCustomer(null)}
-                  className="rounded-xl border border-gray-200 bg-white px-5 py-2 font-semibold text-gray-700 transition hover:bg-gray-50"
+                  className="rounded-xl border border-slate-200 bg-white px-5 py-2 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   ยกเลิก
                 </button>
@@ -1010,22 +1010,20 @@ export default function SalesCrmWorkspace() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+          </ModalFrame>
       )}
 
       {editingCustomer && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 p-4">
-          <div className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-2xl bg-white shadow-xl">
-            <div className="flex items-center justify-between border-b border-gray-100 p-5">
+        <ModalFrame label="แก้ไข Lead" width="max-w-3xl">
+            <div className="flex items-center justify-between border-b border-slate-100 p-5">
               <div>
-                <h3 className="text-xl font-bold text-gray-900">แก้ไข Lead</h3>
-                <p className="text-sm text-gray-500">อัปเดตข้อมูลลูกค้า ความต้องการ สถานะ และของแถม</p>
+                <h3 className="text-xl font-bold text-slate-900">แก้ไข Lead</h3>
+                <p className="text-sm text-slate-500">อัปเดตข้อมูลลูกค้า ความต้องการ สถานะ และของแถม</p>
               </div>
               <button
                 type="button"
                 onClick={() => setEditingCustomer(null)}
-                className="rounded-xl border border-gray-200 p-2 text-gray-500 transition hover:text-gray-900"
+                className="rounded-xl border border-slate-200 p-2 text-slate-500 transition hover:text-slate-900"
               >
                 <X size={18} />
               </button>
@@ -1124,11 +1122,11 @@ export default function SalesCrmWorkspace() {
                 </Field>
               </div>
 
-              <div className="flex justify-end gap-3 border-t border-gray-100 pt-5">
+              <div className="flex justify-end gap-3 border-t border-slate-100 pt-5">
                 <button
                   type="button"
                   onClick={() => setEditingCustomer(null)}
-                  className="rounded-xl border border-gray-200 bg-white px-5 py-2 font-semibold text-gray-700 transition hover:bg-gray-50"
+                  className="rounded-xl border border-slate-200 bg-white px-5 py-2 font-semibold text-slate-700 transition hover:bg-slate-50"
                 >
                   ยกเลิก
                 </button>
@@ -1141,8 +1139,7 @@ export default function SalesCrmWorkspace() {
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+          </ModalFrame>
       )}
 
       <ConfirmDialog
@@ -1163,9 +1160,9 @@ export default function SalesCrmWorkspace() {
 
 function SummaryCard({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-4 shadow-sm">
-      <div className="text-2xl font-bold text-gray-900">{value}</div>
-      <div className="text-xs text-gray-500">{label}</div>
+    <div className="rounded-xl border border-slate-200 bg-white p-4 shadow-sm">
+      <div className="text-2xl font-bold text-slate-900">{value}</div>
+      <div className="text-xs text-slate-500">{label}</div>
     </div>
   );
 }
@@ -1203,17 +1200,17 @@ function CrmPrintDocument({
   const filterLabel = statusFilter === "all" ? "ทุกสถานะ" : statusLabels[statusFilter];
 
   return (
-    <div className="sales-crm-print-document bg-white p-8 text-gray-950">
-      <div className="mb-6 flex items-center gap-5 border-b-2 border-gray-950 pb-5">
+    <div className="sales-crm-print-document bg-white p-8 text-slate-950">
+      <div className="mb-6 flex items-center gap-5 border-b-2 border-slate-950 pb-5">
         <Image src="/logo.png" alt="Pichayamongkol Construction" width={180} height={56} className="h-14 w-auto object-contain" />
         <div className="min-w-0">
-          <h1 className="text-2xl font-black leading-tight text-gray-950">Sales Follow-up Report</h1>
-          <p className="mt-1 text-sm text-gray-600">Pichayamongkol Construction Co., Ltd.</p>
-          <p className="text-sm text-gray-600">รายงานติดตามลูกค้าฝ่ายขาย | พิมพ์วันที่ {printedAt}</p>
+          <h1 className="text-2xl font-black leading-tight text-slate-950">Sales Follow-up Report</h1>
+          <p className="mt-1 text-sm text-slate-600">Pichayamongkol Construction Co., Ltd.</p>
+          <p className="text-sm text-slate-600">รายงานติดตามลูกค้าฝ่ายขาย | พิมพ์วันที่ {printedAt}</p>
         </div>
-        <div className="ml-auto rounded-xl border border-gray-200 px-4 py-3 text-right">
-          <div className="text-xs font-semibold text-gray-500">ตัวกรอง</div>
-          <div className="font-bold text-gray-950">{filterLabel}</div>
+        <div className="ml-auto rounded-xl border border-slate-200 px-4 py-3 text-right">
+          <div className="text-xs font-semibold text-slate-500">ตัวกรอง</div>
+          <div className="font-bold text-slate-950">{filterLabel}</div>
         </div>
       </div>
 
@@ -1228,19 +1225,19 @@ function CrmPrintDocument({
 
       <table className="w-full border-collapse text-[11px]">
         <thead>
-          <tr className="bg-gray-950 text-white">
-            <th className="w-10 border border-gray-300 px-2 py-2 text-left">#</th>
-            <th className="w-44 border border-gray-300 px-2 py-2 text-left">ลูกค้า</th>
-            <th className="w-56 border border-gray-300 px-2 py-2 text-left">ความต้องการ</th>
-            <th className="w-24 border border-gray-300 px-2 py-2 text-left">ความสนใจ</th>
-            <th className="w-28 border border-gray-300 px-2 py-2 text-left">สถานะ</th>
-            <th className="border border-gray-300 px-2 py-2 text-left">ประวัติการติดต่อล่าสุด</th>
+          <tr className="bg-slate-950 text-white">
+            <th className="w-10 border border-slate-300 px-2 py-2 text-left">#</th>
+            <th className="w-44 border border-slate-300 px-2 py-2 text-left">ลูกค้า</th>
+            <th className="w-56 border border-slate-300 px-2 py-2 text-left">ความต้องการ</th>
+            <th className="w-24 border border-slate-300 px-2 py-2 text-left">ความสนใจ</th>
+            <th className="w-28 border border-slate-300 px-2 py-2 text-left">สถานะ</th>
+            <th className="border border-slate-300 px-2 py-2 text-left">ประวัติการติดต่อล่าสุด</th>
           </tr>
         </thead>
         <tbody>
           {customers.length === 0 ? (
             <tr>
-              <td colSpan={6} className="border border-gray-300 px-3 py-8 text-center text-gray-500">ไม่มีข้อมูลตามตัวกรองนี้</td>
+              <td colSpan={6} className="border border-slate-300 px-3 py-8 text-center text-slate-500">ไม่มีข้อมูลตามตัวกรองนี้</td>
             </tr>
           ) : (
             customers.map((customer, index) => {
@@ -1251,23 +1248,23 @@ function CrmPrintDocument({
 
               return (
                 <tr key={customer.id} className="break-inside-avoid">
-                  <td className="border border-gray-300 px-2 py-2 align-top font-bold">{index + 1}</td>
-                  <td className="border border-gray-300 px-2 py-2 align-top">
-                    <div className="font-bold text-gray-950">{customer.full_name}</div>
-                    <div className="text-gray-600">{customer.phone}</div>
-                    {customer.nickname && <div className="text-gray-500">ชื่อเล่น: {customer.nickname}</div>}
+                  <td className="border border-slate-300 px-2 py-2 align-top font-bold">{index + 1}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top">
+                    <div className="font-bold text-slate-950">{customer.full_name}</div>
+                    <div className="text-slate-600">{customer.phone}</div>
+                    {customer.nickname && <div className="text-slate-500">ชื่อเล่น: {customer.nickname}</div>}
                   </td>
-                  <td className="whitespace-pre-line border border-gray-300 px-2 py-2 align-top">
+                  <td className="whitespace-pre-line border border-slate-300 px-2 py-2 align-top">
                     {customer.requirements || "-"}
-                    {customer.notes && <div className="mt-1 text-gray-500">หมายเหตุ: {customer.notes}</div>}
-                    {customer.freebies && <div className="mt-1 text-gray-500">ของแถม: {customer.freebies}</div>}
+                    {customer.notes && <div className="mt-1 text-slate-500">หมายเหตุ: {customer.notes}</div>}
+                    {customer.freebies && <div className="mt-1 text-slate-500">ของแถม: {customer.freebies}</div>}
                   </td>
-                  <td className="border border-gray-300 px-2 py-2 align-top font-bold">{interestLabels[interest]}</td>
-                  <td className="border border-gray-300 px-2 py-2 align-top font-bold">{statusLabels[status]}</td>
-                  <td className="border border-gray-300 px-2 py-2 align-top">
+                  <td className="border border-slate-300 px-2 py-2 align-top font-bold">{interestLabels[interest]}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top font-bold">{statusLabels[status]}</td>
+                  <td className="border border-slate-300 px-2 py-2 align-top">
                     {latestLogs.length > 0 ? (
                       <div className="space-y-1">
-                        <div className="font-semibold text-gray-500">รวม {logs.length} ครั้ง</div>
+                        <div className="font-semibold text-slate-500">รวม {logs.length} ครั้ง</div>
                         {latestLogs.map((log) => (
                           <div key={`${customer.id}-print-${log.round}-${log.created_at}`}>
                             <span className="font-bold">ครั้งที่ {log.round}</span> · {log.date} · {log.note}
@@ -1275,7 +1272,7 @@ function CrmPrintDocument({
                         ))}
                       </div>
                     ) : (
-                      <span className="text-gray-400">ยังไม่มีประวัติ</span>
+                      <span className="text-slate-400">ยังไม่มีประวัติ</span>
                     )}
                   </td>
                 </tr>
@@ -1285,17 +1282,17 @@ function CrmPrintDocument({
         </tbody>
       </table>
 
-      <div className="mt-8 grid grid-cols-3 gap-8 text-center text-xs text-gray-600">
+      <div className="mt-8 grid grid-cols-3 gap-8 text-center text-xs text-slate-600">
         <div>
-          <div className="mb-8 border-b border-gray-400" />
+          <div className="mb-8 border-b border-slate-400" />
           ผู้จัดทำ
         </div>
         <div>
-          <div className="mb-8 border-b border-gray-400" />
+          <div className="mb-8 border-b border-slate-400" />
           ผู้ตรวจสอบ
         </div>
         <div>
-          <div className="mb-8 border-b border-gray-400" />
+          <div className="mb-8 border-b border-slate-400" />
           ผู้อนุมัติ
         </div>
       </div>
@@ -1305,9 +1302,9 @@ function CrmPrintDocument({
 
 function PrintMetric({ label, value }: { label: string; value: number }) {
   return (
-    <div className="rounded-lg border border-gray-200 bg-gray-50 px-3 py-2">
-      <div className="text-lg font-black text-gray-950">{value}</div>
-      <div className="text-[10px] font-semibold text-gray-500">{label}</div>
+    <div className="rounded-lg border border-slate-200 bg-slate-50 px-3 py-2">
+      <div className="text-lg font-black text-slate-950">{value}</div>
+      <div className="text-[10px] font-semibold text-slate-500">{label}</div>
     </div>
   );
 }
@@ -1315,7 +1312,7 @@ function PrintMetric({ label, value }: { label: string; value: number }) {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
     </label>
   );
@@ -1333,14 +1330,14 @@ function InfoPanel({
   children: React.ReactNode;
 }) {
   return (
-    <div className="rounded-xl border border-gray-200 bg-white p-5 shadow-sm">
+    <div className="rounded-xl border border-slate-200 bg-white p-5 shadow-sm">
       <div className="mb-4 flex items-start gap-3">
         <div className="flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
           <Icon size={20} />
         </div>
         <div>
-          <h3 className="font-bold text-gray-900">{title}</h3>
-          <p className="mt-1 text-sm text-gray-500">{description}</p>
+          <h3 className="font-bold text-slate-900">{title}</h3>
+          <p className="mt-1 text-sm text-slate-500">{description}</p>
         </div>
       </div>
       {children}

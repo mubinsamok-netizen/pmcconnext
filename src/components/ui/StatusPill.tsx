@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 export type StatusTone = "gray" | "info" | "ok" | "warn" | "danger" | "brand";
 
 const TONES: Record<StatusTone, string> = {
-  gray: "bg-slate-100 text-slate-600",
+  gray: "bg-surface-muted text-ink-muted",
   info: "bg-blue-50 text-blue-700",
   ok: "bg-emerald-50 text-emerald-700",
   warn: "bg-amber-50 text-amber-800",

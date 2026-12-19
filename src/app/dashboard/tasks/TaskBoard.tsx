@@ -3,11 +3,12 @@
 import { useState, useEffect, useCallback } from "react";
 import { Plus, MoreHorizontal, CalendarDays } from "lucide-react";
 import { notify } from "@/lib/uiDialogs";
+import ModalFrame from "@/components/ui/ModalFrame";
 
 const COLUMNS = ["To Do", "In Progress", "Review", "Done"];
 
 const STATUS_COLORS: Record<string, string> = {
-  "To Do": "bg-gray-100 text-gray-700",
+  "To Do": "bg-slate-100 text-slate-700",
   "In Progress": "bg-blue-100 text-blue-700",
   "Review": "bg-orange-100 text-orange-700",
   "Done": "bg-green-100 text-green-700"
@@ -149,13 +150,13 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
 
   return (
     <div className="flex flex-col flex-1 h-full overflow-hidden">
-      <div className="flex items-center justify-between mb-6 bg-white p-4 rounded-2xl border border-gray-200 shadow-sm shrink-0">
+      <div className="flex items-center justify-between mb-6 bg-white p-4 rounded-2xl border border-slate-200 shadow-sm shrink-0">
         <div className="flex items-center gap-4">
-          <label className="font-medium text-gray-700">โครงการ:</label>
+          <label className="font-medium text-slate-700">โครงการ:</label>
           <select 
             value={selectedProject}
             onChange={(e) => setSelectedProject(e.target.value)}
-            className="px-4 py-2 bg-gray-50 border border-gray-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-200 min-w-[250px]"
+            className="px-4 py-2 bg-slate-50 border border-slate-200 rounded-lg outline-none focus:ring-2 focus:ring-orange-200 min-w-[250px]"
           >
             {projects.map(p => (
               <option key={p.project_id} value={p.project_id}>{p.project_id} - {p.name}</option>
@@ -165,7 +166,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
         
         <button 
           onClick={() => setShowNewTask(true)}
-          className="flex items-center gap-2 px-4 py-2 bg-gray-900 text-white rounded-lg hover:bg-gray-800 transition text-sm font-medium"
+          className="flex items-center gap-2 px-4 py-2 bg-slate-900 text-white rounded-lg hover:bg-slate-800 transition text-sm font-medium"
         >
           <Plus size={16} />
           เพิ่มงานใหม่
@@ -173,7 +174,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
       </div>
 
       {loading && tasks.length === 0 ? (
-        <div className="flex-1 flex items-center justify-center text-gray-400">
+        <div className="flex-1 flex items-center justify-center text-slate-400">
           <div className="animate-spin text-2xl mr-3">↻</div>
           กำลังโหลด...
         </div>
@@ -184,16 +185,16 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
             return (
               <div 
                 key={col} 
-                className="flex-shrink-0 w-80 flex flex-col bg-gray-50 rounded-2xl border border-gray-200 overflow-hidden"
+                className="flex-shrink-0 w-80 flex flex-col bg-slate-50 rounded-2xl border border-slate-200 overflow-hidden"
                 onDragOver={handleDragOver}
                 onDrop={(e) => handleDrop(e, col)}
               >
-                <div className="p-4 border-b border-gray-200 flex items-center justify-between bg-white">
+                <div className="p-4 border-b border-slate-200 flex items-center justify-between bg-white">
                   <div className="flex items-center gap-2">
                     <span className={`w-2.5 h-2.5 rounded-full ${STATUS_COLORS[col].split(' ')[0].replace('100', '500')}`}></span>
-                    <h3 className="font-semibold text-gray-800">{col}</h3>
+                    <h3 className="font-semibold text-slate-800">{col}</h3>
                   </div>
-                  <span className="text-xs font-medium bg-gray-100 text-gray-600 px-2 py-1 rounded-full">
+                  <span className="text-xs font-medium bg-slate-100 text-slate-600 px-2 py-1 rounded-full">
                     {columnTasks.length}
                   </span>
                 </div>
@@ -204,25 +205,25 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                       key={task.task_id}
                       draggable
                       onDragStart={(e) => handleDragStart(e, task)}
-                      className="bg-white p-4 rounded-xl shadow-sm border border-gray-200 cursor-grab active:cursor-grabbing hover:border-orange-300 transition-colors group"
+                      className="bg-white p-4 rounded-xl shadow-sm border border-slate-200 cursor-grab active:cursor-grabbing hover:border-orange-300 transition-colors group"
                     >
                       <div className="flex justify-between items-start mb-2">
                         <span className={`text-xs font-bold px-2 py-0.5 rounded uppercase tracking-wider ${STATUS_COLORS[col]}`}>
                           {task.task_id}
                         </span>
-                        <button className="text-gray-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-gray-700">
+                        <button className="text-slate-400 opacity-0 group-hover:opacity-100 transition-opacity hover:text-slate-700">
                           <MoreHorizontal size={16} />
                         </button>
                       </div>
                       
-                      <h4 className="text-sm font-semibold text-gray-900 mb-3 line-clamp-2">
+                      <h4 className="text-sm font-semibold text-slate-900 mb-3 line-clamp-2">
                         {task.name}
                       </h4>
                       
-                      <div className="flex items-center justify-between text-xs text-gray-500">
+                      <div className="flex items-center justify-between text-xs text-slate-500">
                         {task.end ? (
-                          <div className="flex items-center gap-1.5 bg-gray-50 px-2 py-1 rounded-md border border-gray-100">
-                            <CalendarDays size={12} className="text-gray-400" />
+                          <div className="flex items-center gap-1.5 bg-slate-50 px-2 py-1 rounded-md border border-slate-100">
+                            <CalendarDays size={12} className="text-slate-400" />
                             {task.end}
                           </div>
                         ) : (
@@ -240,7 +241,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                     </div>
                   ))}
                   {columnTasks.length === 0 && (
-                    <div className="h-24 border-2 border-dashed border-gray-200 rounded-xl flex items-center justify-center text-gray-400 text-sm">
+                    <div className="h-24 border-2 border-dashed border-slate-200 rounded-xl flex items-center justify-center text-slate-400 text-sm">
                       ลากการ์ดมาวางที่นี่
                     </div>
                   )}
@@ -253,33 +254,32 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
 
       {/* New Task Modal */}
       {showNewTask && (
-        <div className="fixed inset-0 bg-black/40 backdrop-blur-sm z-50 flex items-center justify-center p-4">
-          <div className="bg-white rounded-2xl w-full max-w-md overflow-hidden shadow-2xl">
-            <div className="p-6 border-b border-gray-100 flex items-center justify-between">
-              <h3 className="text-lg font-bold text-gray-900">เพิ่มงานใหม่</h3>
-              <button onClick={() => setShowNewTask(false)} className="text-gray-400 hover:text-gray-700">
+        <ModalFrame label="เพิ่มงานใหม่" width="max-w-md">
+            <div className="p-6 border-b border-slate-100 flex items-center justify-between">
+              <h3 className="text-lg font-bold text-slate-900">เพิ่มงานใหม่</h3>
+              <button onClick={() => setShowNewTask(false)} className="text-slate-400 hover:text-slate-700">
                 &times;
               </button>
             </div>
             <form onSubmit={handleCreateTask} className="p-6 space-y-4">
               <div>
-                <label className="block text-sm font-medium text-gray-700 mb-1">ชื่องาน <span className="text-red-500">*</span></label>
+                <label className="block text-sm font-medium text-slate-700 mb-1">ชื่องาน <span className="text-red-500">*</span></label>
                 <input 
                   autoFocus
                   required
                   value={newTaskName}
                   onChange={e => setNewTaskName(e.target.value)}
-                  className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none transition"
+                  className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none transition"
                   placeholder="เช่น เทคอนกรีตคานชั้น 1"
                 />
               </div>
               <div className="grid grid-cols-2 gap-4">
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">ผู้รับผิดชอบ</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">ผู้รับผิดชอบ</label>
                   <select 
                     value={newTaskAssignee}
                     onChange={e => setNewTaskAssignee(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+                    className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
                   >
                     <option value="">-- ไม่ระบุ --</option>
                     {team.map(member => (
@@ -288,12 +288,12 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                   </select>
                 </div>
                 <div>
-                  <label className="block text-sm font-medium text-gray-700 mb-1">กำหนดส่ง</label>
+                  <label className="block text-sm font-medium text-slate-700 mb-1">กำหนดส่ง</label>
                   <input 
                     type="date"
                     value={newTaskEnd}
                     onChange={e => setNewTaskEnd(e.target.value)}
-                    className="w-full px-4 py-2 border border-gray-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none transition"
+                    className="w-full px-4 py-2 border border-slate-200 rounded-lg focus:ring-2 focus:ring-orange-200 outline-none transition"
                   />
                 </div>
               </div>
@@ -301,7 +301,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                 <button 
                   type="button" 
                   onClick={() => setShowNewTask(false)}
-                  className="px-4 py-2 text-gray-600 font-medium hover:bg-gray-100 rounded-lg transition"
+                  className="px-4 py-2 text-slate-600 font-medium hover:bg-slate-100 rounded-lg transition"
                 >
                   ยกเลิก
                 </button>
@@ -313,8 +313,7 @@ export default function TaskBoard({ projects, team }: { projects: Project[], tea
                 </button>
               </div>
             </form>
-          </div>
-        </div>
+          </ModalFrame>
       )}
     </div>
   );

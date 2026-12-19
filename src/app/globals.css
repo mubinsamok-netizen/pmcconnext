@@ -15,6 +15,15 @@
   --color-brand-700: #c2410c;
   --radius-control: 0.625rem;
   --radius-card: 1rem;
+
+  /* Semantic surface tokens: they follow :root / .dark automatically, so components using them need no dark overrides. */
+  --color-canvas: var(--dashboard-bg);
+  --color-surface: var(--dashboard-surface);
+  --color-surface-muted: var(--dashboard-surface-muted);
+  --color-line: var(--dashboard-border);
+  --color-ink: var(--dashboard-text);
+  --color-ink-muted: var(--dashboard-text-muted);
+  --color-ink-soft: var(--dashboard-text-soft);
 }
 
 :root {
@@ -257,6 +266,7 @@ body {
 .dark .dashboard-shell .bg-red-50,
 .dark .dashboard-shell .bg-gray-100,
 .dark .dashboard-shell .bg-slate-100,
+.dark .dashboard-shell .bg-slate-50\/70,
 .dark .dashboard-shell .bg-gray-50\/70,
 .dark .dashboard-shell .bg-slate-50\/60,
 .dark .dashboard-shell .bg-orange-50\/40,
@@ -264,7 +274,9 @@ body {
   background-color: var(--dashboard-surface-muted) !important;
 }
 
+.dark .dashboard-shell .hover\:bg-slate-50:hover,
 .dark .dashboard-shell .hover\:bg-gray-50:hover,
+.dark .dashboard-shell .hover\:bg-slate-100:hover,
 .dark .dashboard-shell .hover\:bg-gray-100:hover,
 .dark .dashboard-shell .hover\:bg-orange-50:hover,
 .dark .dashboard-shell .hover\:bg-red-50:hover,
@@ -274,6 +286,7 @@ body {
 
 .dark .dashboard-shell .border-gray-100,
 .dark .dashboard-shell .border-gray-200,
+.dark .dashboard-shell .border-slate-300,
 .dark .dashboard-shell .border-gray-300,
 .dark .dashboard-shell .border-slate-100,
 .dark .dashboard-shell .border-slate-200,

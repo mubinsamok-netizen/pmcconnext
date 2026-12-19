@@ -296,7 +296,7 @@ export default function EditProjectPage() {
           <ArrowLeft size={16} />
           กลับไปหน้าไซต์งาน
         </Link>
-        <div className="rounded-2xl border border-gray-200 bg-white p-8 text-center text-gray-500">
+        <div className="rounded-2xl border border-slate-200 bg-white p-8 text-center text-slate-500">
           ไม่พบไซต์งานนี้ใน Master Sheet
         </div>
       </div>
@@ -310,16 +310,16 @@ export default function EditProjectPage() {
   return (
     <div className="mx-auto max-w-4xl space-y-6">
       <div className="flex items-center gap-4">
-        <Link href="/dashboard/projects" className="rounded-xl border border-gray-200 bg-white p-2 text-gray-500 transition hover:text-gray-900">
+        <Link href="/dashboard/projects" className="rounded-xl border border-slate-200 bg-white p-2 text-slate-500 transition hover:text-slate-900">
           <ArrowLeft size={20} />
         </Link>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">แก้ไขไซต์งาน</h2>
-          <p className="text-gray-500">อัปเดตข้อมูลโครงการใน Master Sheet และผูกแหล่งข้อมูล/Drive ของไซต์</p>
+          <h2 className="text-2xl font-bold text-slate-900">แก้ไขไซต์งาน</h2>
+          <p className="text-slate-500">อัปเดตข้อมูลโครงการใน Master Sheet และผูกแหล่งข้อมูล/Drive ของไซต์</p>
         </div>
       </div>
 
-      <form data-no-global-loading={coverFile ? "true" : undefined} onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-gray-200 bg-white p-6 shadow-sm">
+      <form data-no-global-loading={coverFile ? "true" : undefined} onSubmit={handleSubmit} className="space-y-6 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
         {error && (
           <div className="rounded-xl border border-red-100 bg-red-50 p-4 text-red-600">
             {error}
@@ -327,7 +327,7 @@ export default function EditProjectPage() {
         )}
 
         <Field label="ภาพปกโครงการ">
-          <label className="relative flex h-48 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-gray-200 bg-gray-50 transition hover:border-orange-300 hover:bg-orange-50/40">
+          <label className="relative flex h-48 cursor-pointer items-center justify-center overflow-hidden rounded-2xl border-2 border-dashed border-slate-200 bg-slate-50 transition hover:border-orange-300 hover:bg-orange-50/40">
             <input type="file" accept="image/*" className="sr-only" onChange={handleCoverChange} />
             {coverPreview ? (
               <>
@@ -345,7 +345,7 @@ export default function EditProjectPage() {
                     event.preventDefault();
                     clearCover();
                   }}
-                  className="absolute right-3 top-3 rounded-lg bg-white/90 p-2 text-gray-500 hover:text-red-600"
+                  className="absolute right-3 top-3 rounded-lg bg-white/90 p-2 text-slate-500 hover:text-red-600"
                   aria-label="ลบรูปปก"
                   title="ลบรูปปก"
                 >
@@ -358,14 +358,14 @@ export default function EditProjectPage() {
               </>
             ) : (
               <div className="space-y-3 text-center">
-                <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-gray-200 bg-white text-gray-400">
+                <div className="mx-auto mb-3 flex h-14 w-14 items-center justify-center rounded-2xl border border-slate-200 bg-white text-slate-400">
                   <ImagePlus size={24} />
                 </div>
                 <span className="attach-file-button">
                   <ImagePlus />
                   แนบรูป
                 </span>
-                <p className="text-sm text-gray-400">ใช้ Drive Folder ID ด้านล่างสำหรับอัปโหลด</p>
+                <p className="text-sm text-slate-400">ใช้ Drive Folder ID ด้านล่างสำหรับอัปโหลด</p>
               </div>
             )}
           </label>
@@ -373,7 +373,7 @@ export default function EditProjectPage() {
 
         <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
           <Field label="รหัสโครงการ">
-            <input value={form.project_id} readOnly className="form-input bg-gray-50 text-gray-500" />
+            <input value={form.project_id} readOnly className="form-input bg-slate-50 text-slate-500" />
           </Field>
           <Field label="ชื่อโครงการ">
             <input value={form.name} onChange={(event) => update("name", event.target.value)} required className="form-input" />
@@ -459,30 +459,30 @@ export default function EditProjectPage() {
           </Field>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5">
-          <div className="mb-4 font-bold text-gray-900">แหล่งข้อมูลและไฟล์ของไซต์</div>
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5">
+          <div className="mb-4 font-bold text-slate-900">แหล่งข้อมูลและไฟล์ของไซต์</div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <Field label={siteWorkspaceLabel}>
               <input
                 value={siteWorkspaceValue}
                 readOnly={usesSupabaseSchema}
                 onChange={(event) => update("site_sheet_id", event.target.value)}
-                className={`form-input ${usesSupabaseSchema ? "bg-gray-100 text-gray-500" : "bg-white"}`}
+                className={`form-input ${usesSupabaseSchema ? "bg-slate-100 text-slate-500" : "bg-white"}`}
               />
             </Field>
             <Field label="Google Drive Folder ID">
               <input value={form.drive_folder_id} onChange={(event) => update("drive_folder_id", event.target.value)} className="form-input bg-white" />
             </Field>
           </div>
-          <p className="mt-3 text-xs text-gray-500">
+          <p className="mt-3 text-xs text-slate-500">
             {usesSupabaseSchema
               ? "ข้อมูลไซต์อ่าน/เขียนจาก Supabase schema นี้ ส่วน Google Drive ยังใช้เก็บไฟล์ของไซต์ และระบบยังเก็บ Google Sheet ID เดิมไว้เผื่อย้อนกลับ"
               : "ข้อมูลไซต์อ่าน/เขียนจาก Google Sheet ID นี้ ส่วน Google Drive ใช้เก็บไฟล์ของไซต์"}
           </p>
         </div>
 
-        <div className="rounded-2xl border border-dashed border-gray-200 bg-gray-50 p-5">
-          <div className="mb-4 font-bold text-gray-900">LINE รายงานไซต์งาน</div>
+        <div className="rounded-2xl border border-dashed border-slate-200 bg-slate-50 p-5">
+          <div className="mb-4 font-bold text-slate-900">LINE รายงานไซต์งาน</div>
           <div className="grid grid-cols-1 gap-5 md:grid-cols-2">
             <Field label="LINE Group ID">
               <input value={form.line_group_id} onChange={(event) => update("line_group_id", event.target.value)} className="form-input bg-white" placeholder="ใช้ค่า .env หากเว้นว่าง" />
@@ -500,8 +500,8 @@ export default function EditProjectPage() {
         </div>
 
         {loading && coverFile && <CoverUploadProgress percent={coverPercent} />}
-        <div className="flex justify-end gap-3 border-t border-gray-100 pt-6">
-          <Link href="/dashboard/projects" className="rounded-xl border border-gray-200 bg-white px-5 py-2 font-semibold text-gray-700 hover:bg-gray-50">
+        <div className="flex justify-end gap-3 border-t border-slate-100 pt-6">
+          <Link href="/dashboard/projects" className="rounded-xl border border-slate-200 bg-white px-5 py-2 font-semibold text-slate-700 hover:bg-slate-50">
             ยกเลิก
           </Link>
           <button
@@ -521,7 +521,7 @@ export default function EditProjectPage() {
 function Field({ label, children }: { label: string; children: React.ReactNode }) {
   return (
     <label className="block space-y-2">
-      <span className="text-sm font-semibold text-gray-700">{label}</span>
+      <span className="text-sm font-semibold text-slate-700">{label}</span>
       {children}
     </label>
   );

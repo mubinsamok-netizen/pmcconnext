@@ -65,7 +65,7 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
   };
 
   return (
-    <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6">
+    <div className="bg-white rounded-2xl border border-slate-200 shadow-sm p-6">
       <form onSubmit={handleSubmit} className="space-y-6">
         {error && (
           <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100">
@@ -75,11 +75,11 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
 
         <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
           <div className="space-y-2 col-span-1 md:col-span-2">
-            <label className="text-sm font-semibold text-gray-700">เลือกโครงการ</label>
+            <label className="text-sm font-semibold text-slate-700">เลือกโครงการ</label>
             <select 
               name="project_id"
               required
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
             >
               <option value="">-- เลือกโครงการ --</option>
               {projects.map((p, i) => (
@@ -91,21 +91,21 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700">วันที่รายงาน</label>
+            <label className="text-sm font-semibold text-slate-700">วันที่รายงาน</label>
             <input 
               name="date"
               type="date"
               required
               defaultValue={new Date().toISOString().split("T")[0]}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition"
             />
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700">สภาพอากาศ</label>
+            <label className="text-sm font-semibold text-slate-700">สภาพอากาศ</label>
             <select 
               name="weather"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition bg-white"
             >
               <option value="แจ่มใส">แจ่มใส (Sunny)</option>
               <option value="มีเมฆมาก">มีเมฆมาก (Cloudy)</option>
@@ -115,7 +115,7 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
           </div>
 
           <div className="space-y-2">
-            <label className="text-sm font-semibold text-gray-700">จำนวนคนงาน (รวม)</label>
+            <label className="text-sm font-semibold text-slate-700">จำนวนคนงาน (รวม)</label>
             <input 
               name="workers"
               type="number"
@@ -123,35 +123,35 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
               min="0"
               step="any"
               inputMode="decimal"
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition"
               placeholder="จำนวนคน"
             />
           </div>
 
           <div className="space-y-2 col-span-1 md:col-span-2">
-            <label className="text-sm font-semibold text-gray-700">รายละเอียดงานที่ทำวันนี้</label>
+            <label className="text-sm font-semibold text-slate-700">รายละเอียดงานที่ทำวันนี้</label>
             <textarea 
               name="work_done"
               required
               rows={4}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition resize-none"
               placeholder="1. งานเทคอนกรีตฐานราก&#10;2. งานผูกเหล็กเสา..."
             />
           </div>
 
           <div className="space-y-2 col-span-1 md:col-span-2">
-            <label className="text-sm font-semibold text-gray-700">ปัญหา / อุปสรรค (ถ้ามี)</label>
+            <label className="text-sm font-semibold text-slate-700">ปัญหา / อุปสรรค (ถ้ามี)</label>
             <textarea 
               name="issues"
               rows={2}
-              className="w-full px-4 py-3 rounded-xl border border-gray-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition resize-none"
+              className="w-full px-4 py-3 rounded-xl border border-slate-200 focus:border-orange-500 focus:ring-2 focus:ring-orange-200 outline-none transition resize-none"
               placeholder="ฝนตกหนักช่วงบ่าย ทำให้งานเทคอนกรีตล่าช้า"
             />
           </div>
 
           <div className="space-y-2 col-span-1 md:col-span-2">
-            <label className="text-sm font-semibold text-gray-700">แนบรูปถ่ายหน้างาน</label>
-            <label className="relative block cursor-pointer rounded-xl border-2 border-dashed border-gray-300 p-6 text-center transition hover:bg-gray-50">
+            <label className="text-sm font-semibold text-slate-700">แนบรูปถ่ายหน้างาน</label>
+            <label className="relative block cursor-pointer rounded-xl border-2 border-dashed border-slate-300 p-6 text-center transition hover:bg-slate-50">
               <input 
                 type="file" 
                 multiple 
@@ -159,7 +159,7 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
                 onChange={handleFileChange}
                 className="sr-only"
               />
-              <div className="flex flex-col items-center gap-2 text-gray-500">
+              <div className="flex flex-col items-center gap-2 text-slate-500">
                 <span className="attach-file-button">
                   <UploadCloud />
                   แนบรูป
@@ -171,12 +171,12 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
             {files.length > 0 && (
               <div className="grid grid-cols-2 md:grid-cols-4 gap-3 mt-4">
                 {files.map((file, i) => (
-                  <div key={i} className="relative bg-gray-100 rounded-lg p-2 text-xs text-gray-600 flex items-center justify-between border border-gray-200">
+                  <div key={i} className="relative bg-slate-100 rounded-lg p-2 text-xs text-slate-600 flex items-center justify-between border border-slate-200">
                     <span className="truncate max-w-[80%]">{file.name}</span>
                     <button 
                       type="button" 
                       onClick={() => removeFile(i)}
-                      className="text-gray-400 hover:text-red-500"
+                      className="text-slate-400 hover:text-red-500"
                     >
                       <X size={14} />
                     </button>
@@ -187,7 +187,7 @@ export default function ReportForm({ projects }: { projects: ProjectOption[] }) 
           </div>
         </div>
 
-        <div className="pt-6 border-t border-gray-100 flex justify-end">
+        <div className="pt-6 border-t border-slate-100 flex justify-end">
           <button 
             disabled={loading}
             type="submit"

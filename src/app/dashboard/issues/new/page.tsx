@@ -68,17 +68,17 @@ export default function NewIssuePage() {
       <div className="flex items-center gap-4">
         <Link 
           href="/dashboard/issues"
-          className="p-2 text-gray-400 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition"
+          className="p-2 text-slate-400 hover:text-slate-900 hover:bg-slate-100 rounded-lg transition"
         >
           <ArrowLeft size={24} />
         </Link>
         <div>
-          <h2 className="text-2xl font-bold text-gray-900">แจ้งปัญหาใหม่</h2>
-          <p className="text-gray-500">บันทึกรายละเอียดปัญหา หรือ RFI ที่ต้องการติดตาม</p>
+          <h2 className="text-2xl font-bold text-slate-900">แจ้งปัญหาใหม่</h2>
+          <p className="text-slate-500">บันทึกรายละเอียดปัญหา หรือ RFI ที่ต้องการติดตาม</p>
         </div>
       </div>
 
-      <div className="bg-white rounded-2xl border border-gray-200 shadow-sm overflow-hidden">
+      <div className="bg-white rounded-2xl border border-slate-200 shadow-sm overflow-hidden">
         <form onSubmit={handleSubmit} className="p-6 space-y-6">
           {error && (
             <div className="p-4 bg-red-50 text-red-600 rounded-xl border border-red-100 text-sm">
@@ -87,26 +87,26 @@ export default function NewIssuePage() {
           )}
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               หัวข้อปัญหา / RFI <span className="text-red-500">*</span>
             </label>
             <input 
               name="title"
               required
               placeholder="เช่น รอยร้าวที่ผนังชั้น 2, ขอสเปคสีกระเบื้อง"
-              className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
             />
           </div>
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 โครงการ <span className="text-red-500">*</span>
               </label>
               <select 
                 name="project_id"
                 required
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
               >
                 <option value="">-- เลือกโครงการ --</option>
                 {projects.map((p) => (
@@ -116,14 +116,14 @@ export default function NewIssuePage() {
             </div>
             
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 ความสำคัญ <span className="text-red-500">*</span>
               </label>
               <select 
                 name="priority"
                 required
                 defaultValue="Medium"
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
               >
                 <option value="High">ด่วนมาก (High)</option>
                 <option value="Medium">ปานกลาง (Medium)</option>
@@ -134,14 +134,14 @@ export default function NewIssuePage() {
 
           <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 สถานะ <span className="text-red-500">*</span>
               </label>
               <select 
                 name="status"
                 required
                 defaultValue="Open"
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
               >
                 <option value="Open">เปิด (Open)</option>
                 <option value="In Progress">กำลังดำเนินการ (In Progress)</option>
@@ -150,12 +150,12 @@ export default function NewIssuePage() {
             </div>
 
             <div>
-              <label className="block text-sm font-medium text-gray-700 mb-2">
+              <label className="block text-sm font-medium text-slate-700 mb-2">
                 ผู้รับผิดชอบ
               </label>
               <select 
                 name="owner"
-                className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
+                className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
               >
                 <option value="">-- ไม่ระบุ --</option>
                 {team.map((t) => (
@@ -166,20 +166,20 @@ export default function NewIssuePage() {
           </div>
 
           <div>
-            <label className="block text-sm font-medium text-gray-700 mb-2">
+            <label className="block text-sm font-medium text-slate-700 mb-2">
               กำหนดเสร็จ
             </label>
             <input 
               type="date"
               name="due_date"
-              className="w-full px-4 py-3 bg-gray-50 border border-gray-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
+              className="w-full px-4 py-3 bg-slate-50 border border-slate-200 rounded-xl focus:ring-2 focus:ring-red-200 focus:border-red-400 outline-none transition"
             />
           </div>
 
-          <div className="pt-6 border-t border-gray-100 flex justify-end gap-3">
+          <div className="pt-6 border-t border-slate-100 flex justify-end gap-3">
             <Link 
               href="/dashboard/issues"
-              className="px-6 py-3 text-gray-600 font-medium hover:bg-gray-100 rounded-xl transition"
+              className="px-6 py-3 text-slate-600 font-medium hover:bg-slate-100 rounded-xl transition"
             >
               ยกเลิก
             </Link>

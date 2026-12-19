@@ -386,7 +386,7 @@ function OverviewView({
           <section className="grid gap-5 xl:grid-cols-[minmax(0,1.2fr)_minmax(320px,0.8fr)]">
             <Panel title="อัปเดตล่าสุด" action={data.latestUpdate.pdfUrl ? { label: "เปิด PDF", href: data.latestUpdate.pdfUrl } : undefined}>
               <div className="space-y-4">
-                <div className="grid gap-3 sm:grid-cols-3">
+                <div className="grid grid-cols-3 gap-2 sm:gap-3">
                   <InfoBlock label="วันที่รายงาน" value={formatDate(data.latestUpdate.date)} />
                   <InfoBlock label="สภาพอากาศ" value={data.latestUpdate.weather || "-"} />
                   <InfoBlock label="คนงาน" value={data.latestUpdate.workers ? `${data.latestUpdate.workers} คน` : "-"} />

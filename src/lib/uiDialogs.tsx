@@ -49,7 +49,7 @@ export function notify(message: string, tone: "error" | "info" = "error") {
   toast.setAttribute("role", tone === "error" ? "alert" : "status");
   toast.className = [
     "fixed inset-x-4 bottom-24 z-[90] mx-auto max-w-md rounded-2xl px-4 py-3 text-sm font-semibold shadow-lg md:bottom-6",
-    tone === "error" ? "bg-red-600 text-white" : "bg-gray-900 text-white",
+    tone === "error" ? "bg-red-600 text-white" : "bg-slate-900 text-white",
   ].join(" ");
   toast.textContent = message;
   document.body.appendChild(toast);

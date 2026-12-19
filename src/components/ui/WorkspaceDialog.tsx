@@ -31,9 +31,9 @@ export default function WorkspaceDialog({ open, title, onClose, children }: {
   }, [open]);
   if (!open || typeof document === "undefined") return null;
   return createPortal(
-    <div className="dashboard-shell fixed inset-0 z-[85] grid place-items-center bg-gray-950/50 p-3" onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
-      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={id} className="max-h-[85dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-gray-200 bg-white p-4 shadow-xl outline-none">
-        <div className="mb-4 flex items-center justify-between gap-3"><h2 id={id} className="text-lg font-bold text-gray-950">{title}</h2><button type="button" onClick={onClose} aria-label="ปิดหน้าต่าง" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-gray-200 text-gray-700"><X size={20} /></button></div>
+    <div className="dashboard-shell fixed inset-0 z-[85] grid place-items-center bg-slate-950/50 p-3" onClick={event => { if (event.target === event.currentTarget) onClose(); }}>
+      <div ref={ref} tabIndex={-1} role="dialog" aria-modal="true" aria-labelledby={id} className="max-h-[85dvh] w-full max-w-xl overflow-y-auto rounded-2xl border border-line bg-surface p-4 shadow-xl outline-none">
+        <div className="mb-4 flex items-center justify-between gap-3"><h2 id={id} className="text-lg font-bold text-ink">{title}</h2><button type="button" onClick={onClose} aria-label="ปิดหน้าต่าง" className="grid h-11 w-11 shrink-0 place-items-center rounded-xl border border-line text-slate-700"><X size={20} /></button></div>
         {children}
       </div>
     </div>, document.body);
