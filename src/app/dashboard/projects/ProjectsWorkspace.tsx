@@ -429,11 +429,11 @@ export default function ProjectsWorkspace({ initialData, snapshot }: { initialDa
           <Link
             href="/dashboard/projects/new"
             aria-label="สร้างไซต์งาน"
-            className="flex h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-orange-600 px-3 font-medium text-white transition hover:bg-orange-700 sm:px-4"
+            // Phones use the + in the bottom navigation, so this header button only shows from md up.
+            className="hidden h-10 shrink-0 items-center gap-2 whitespace-nowrap rounded-xl bg-orange-600 px-4 font-medium text-white transition hover:bg-orange-700 md:flex"
           >
             <Plus size={20} />
-            <span className="hidden sm:inline">สร้างไซต์งาน</span>
-            <span className="sm:hidden">สร้าง</span>
+            สร้างไซต์งาน
           </Link>
         )}
       </div>

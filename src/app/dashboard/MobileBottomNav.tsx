@@ -11,6 +11,7 @@ import {
   FolderKanban,
   LayoutDashboard,
   MapPinned,
+  Presentation,
   Menu,
   NotebookPen,
   Plus,
@@ -18,6 +19,7 @@ import {
   X,
 } from "lucide-react";
 import type { ComponentType } from "react";
+import { getAppRole } from "@/lib/roles";
 import { canAccessSiteSegment, isForemanRole } from "@/lib/siteAccess";
 import { parseSitePath, siteHref } from "@/lib/siteNavigation";
 
@@ -69,6 +71,10 @@ export default function MobileBottomNav({ role, onMenuClick }: { role?: string |
     items = [
       { label: "ไซต์งาน", href: "/dashboard/projects", icon: FolderKanban, active: pathname.startsWith("/dashboard/projects") },
       { label: "แผนที่", href: "/dashboard/site-map", icon: MapPinned, active: pathname.startsWith("/dashboard/site-map") },
+      // Sales CRM sits right of the + so the create button stays centred (admin only, same rule as the sidebar).
+      ...(getAppRole(role) === "Admin"
+        ? [{ label: "Sales CRM", href: "/dashboard/sales-crm", icon: Presentation, active: pathname.startsWith("/dashboard/sales-crm") }]
+        : []),
     ];
   }
 
@@ -122,7 +128,9 @@ export default function MobileBottomNav({ role, onMenuClick }: { role?: string |
             </button>
           </div>
         ) : !site && !isForeman ? (
-          <Link href="/dashboard/projects/new" aria-label="สร้างไซต์งาน" className="-mt-3 mx-2 grid h-14 w-14 shrink-0 place-items-center rounded-2xl bg-orange-600 text-white shadow-lg"><Plus size={26} /></Link>
+          <div className="flex flex-1 items-start justify-center">
+            <Link href="/dashboard/projects/new" aria-label="สร้างไซต์งาน" className="-mt-4 grid h-14 w-14 place-items-center rounded-2xl bg-orange-600 text-white shadow-lg shadow-orange-600/30 transition active:scale-95"><Plus size={26} /></Link>
+          </div>
         ) : null}
         {items.slice(2).map((item) => (
           <Link key={item.label} href={item.href} aria-current={item.active ? "page" : undefined} className={linkClass(item.active)}>

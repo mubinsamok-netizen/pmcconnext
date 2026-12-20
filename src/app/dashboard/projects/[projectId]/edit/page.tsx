@@ -14,6 +14,7 @@ import useSWR from "swr";
 import { fetcher } from "@/lib/fetcher";
 import { getProjectCoverSources } from "@/lib/projectCover";
 import { isForemanRole } from "@/lib/siteAccess";
+import AppSelect from "@/components/ui/AppSelect";
 
 type Project = {
   project_id: string;
@@ -382,13 +383,7 @@ export default function EditProjectPage() {
             <input value={form.client} onChange={(event) => update("client", event.target.value)} className="form-input" />
           </Field>
           <Field label="ประเภทโครงการ">
-            <select value={form.project_type} onChange={(event) => update("project_type", event.target.value)} className="form-input bg-white">
-              <option value="">เลือกประเภท</option>
-              <option value="residential">ที่อยู่อาศัย</option>
-              <option value="commercial">อาคารพาณิชย์</option>
-              <option value="industrial">โรงงาน / คลังสินค้า</option>
-              <option value="renovation">ปรับปรุง / ต่อเติม</option>
-            </select>
+            <AppSelect label="ประเภทโครงการ" value={form.project_type} onChange={(value) => update("project_type", value)} options={[{ value: "", label: "เลือกประเภท" }, { value: "residential", label: "ที่อยู่อาศัย" }, { value: "commercial", label: "อาคารพาณิชย์" }, { value: "industrial", label: "โรงงาน / คลังสินค้า" }, { value: "renovation", label: "ปรับปรุง / ต่อเติม" }]} />
           </Field>
         </div>
 
@@ -442,20 +437,10 @@ export default function EditProjectPage() {
             <input value={form.architect_name} onChange={(event) => update("architect_name", event.target.value)} className="form-input" />
           </Field>
           <Field label="สถานะโครงการ">
-            <select value={form.status} onChange={(event) => update("status", event.target.value)} className="form-input bg-white">
-              <option value="Planning">Planning</option>
-              <option value="In Progress">In Progress</option>
-              <option value="On Hold">On Hold</option>
-              <option value="Completed">Completed</option>
-              <option value="Cancelled">Cancelled</option>
-            </select>
+            <AppSelect label="สถานะโครงการ" value={form.status} onChange={(value) => update("status", value)} options={[{ value: "Planning", label: "Planning" }, { value: "In Progress", label: "In Progress" }, { value: "On Hold", label: "On Hold" }, { value: "Completed", label: "Completed" }, { value: "Cancelled", label: "Cancelled" }]} />
           </Field>
           <Field label="สถานะจาก Sales CRM">
-            <select value={form.deposit_status} onChange={(event) => update("deposit_status", event.target.value)} className="form-input bg-white">
-              <option value="">ยังไม่ระบุ</option>
-              <option value="deposit_paid">วางมัดจำแล้ว</option>
-              <option value="manual">สร้างโดย Admin</option>
-            </select>
+            <AppSelect label="สถานะจาก Sales CRM" value={form.deposit_status} onChange={(value) => update("deposit_status", value)} options={[{ value: "", label: "ยังไม่ระบุ" }, { value: "deposit_paid", label: "วางมัดจำแล้ว" }, { value: "manual", label: "สร้างโดย Admin" }]} />
           </Field>
         </div>
 
@@ -491,10 +476,7 @@ export default function EditProjectPage() {
               <input value={form.line_group_name} onChange={(event) => update("line_group_name", event.target.value)} className="form-input bg-white" />
             </Field>
             <Field label="ส่งรายงานเข้า LINE อัตโนมัติ">
-              <select value={form.line_notify_enabled} onChange={(event) => update("line_notify_enabled", event.target.value)} className="form-input bg-white">
-                <option value="TRUE">เปิดใช้งาน</option>
-                <option value="FALSE">ปิดใช้งาน</option>
-              </select>
+              <AppSelect label="ส่งรายงานเข้า LINE อัตโนมัติ" value={form.line_notify_enabled} onChange={(value) => update("line_notify_enabled", value)} options={[{ value: "TRUE", label: "เปิดใช้งาน" }, { value: "FALSE", label: "ปิดใช้งาน" }]} />
             </Field>
           </div>
         </div>

@@ -22,6 +22,7 @@ import {
   X,
 } from "lucide-react";
 import { isForemanRole } from "@/lib/siteAccess";
+import AppSelect from "@/components/ui/AppSelect";
 
 type ProjectForm = {
   project_id: string;
@@ -290,13 +291,7 @@ export default function CreateProjectPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <Field label="ประเภทโครงการ">
-                    <select value={form.project_type} onChange={(event) => update("project_type", event.target.value)} className="form-input bg-white">
-                      <option value="">เลือกประเภท</option>
-                      <option value="residential">ที่อยู่อาศัย</option>
-                      <option value="commercial">อาคารพาณิชย์</option>
-                      <option value="industrial">โรงงาน / คลังสินค้า</option>
-                      <option value="renovation">ปรับปรุง / ต่อเติม</option>
-                    </select>
+                    <AppSelect label="ประเภทโครงการ" value={form.project_type} onChange={(value) => update("project_type", value)} options={[{ value: "", label: "เลือกประเภท" }, { value: "residential", label: "ที่อยู่อาศัย" }, { value: "commercial", label: "อาคารพาณิชย์" }, { value: "industrial", label: "โรงงาน / คลังสินค้า" }, { value: "renovation", label: "ปรับปรุง / ต่อเติม" }]} />
                   </Field>
                   <Field label="รหัสโครงการ *">
                     <input value={form.project_id} onChange={(event) => update("project_id", event.target.value)} required className="form-input" placeholder="เช่น PMC-2026-001" />
@@ -374,16 +369,10 @@ export default function CreateProjectPage() {
 
                 <div className="grid grid-cols-1 md:grid-cols-2 gap-5">
                   <Field label="สถานะโครงการเริ่มต้น">
-                    <select value={form.status} onChange={(event) => update("status", event.target.value)} className="form-input bg-white">
-                      <option value="Planning">กำลังวางแผน (Planning)</option>
-                      <option value="In Progress">กำลังดำเนินงาน</option>
-                    </select>
+                    <AppSelect label="สถานะโครงการเริ่มต้น" value={form.status} onChange={(value) => update("status", value)} options={[{ value: "Planning", label: "กำลังวางแผน (Planning)" }, { value: "In Progress", label: "กำลังดำเนินงาน" }]} />
                   </Field>
                   <Field label="สถานะจาก Sales CRM">
-                    <select value={form.deposit_status} onChange={(event) => update("deposit_status", event.target.value)} className="form-input bg-white">
-                      <option value="deposit_paid">วางมัดจำแล้ว</option>
-                      <option value="manual">สร้างโดย Admin</option>
-                    </select>
+                    <AppSelect label="สถานะจาก Sales CRM" value={form.deposit_status} onChange={(value) => update("deposit_status", value)} options={[{ value: "deposit_paid", label: "วางมัดจำแล้ว" }, { value: "manual", label: "สร้างโดย Admin" }]} />
                   </Field>
                 </div>
 

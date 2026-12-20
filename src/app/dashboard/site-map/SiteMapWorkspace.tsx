@@ -12,9 +12,10 @@ import {
   PanelLeftOpen,
   Route,
   Search,
+  X,
 } from "lucide-react";
 import Link from "next/link";
-import { useMemo, useState, type ReactNode } from "react";
+import { useEffect, useMemo, useState, type ReactNode } from "react";
 import useSWR from "swr";
 import LeafletMapCanvas from "./LeafletMapCanvas";
 import { fetchMapProjects, useSiteMapHealth } from "./useSiteMapHealth";
@@ -40,6 +41,17 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
   const activeProjectId = baseProjects.some((project) => project.project_id === selectedProjectId) ? selectedProjectId : newestProject?.project_id || "";
   const [panelOpen, setPanelOpen] = useState(true);
   const [detailOpen, setDetailOpen] = useState(true);
+  const [filtersOpen, setFiltersOpen] = useState(false);
+
+  // Phones open on the full map with pins only; summary panel, filters and details wait until asked for.
+  useEffect(() => {
+    if (!window.matchMedia("(max-width: 767px)").matches) return;
+    const frame = window.requestAnimationFrame(() => {
+      setPanelOpen(false);
+      setDetailOpen(false);
+    });
+    return () => window.cancelAnimationFrame(frame);
+  }, []);
   const { projects, healthLoading, healthError, retryHealth } = useSiteMapHealth(baseProjects, activeProjectId);
 
   const engineerOptions = useMemo(() => [ALL, ...uniqueValues(projects, "se_name")], [projects]);
@@ -99,8 +111,8 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
   const inProgressCount = filteredProjects.filter((project) => getStatus(project) === "In Progress").length;
 
   return (
-    <div className="-m-3 flex h-[calc(100vh-4rem)] min-h-[640px] flex-col overflow-hidden bg-slate-100 sm:-m-5 xl:-m-6">
-      <div className="relative z-20 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur lg:px-6">
+    <div className="-mx-3 -mt-3 -mb-24 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-slate-100 sm:-mx-5 sm:-mt-5 md:-mb-5 md:h-[calc(100vh-4rem)] md:min-h-[640px] xl:-mx-6 xl:-mt-6 xl:-mb-6">
+      <div className={`relative z-20 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur lg:px-6 ${filtersOpen ? "" : "hidden md:block"}`}>
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="min-w-0">
             <div className="text-xs font-black uppercase tracking-wide text-orange-600">Site Map</div>
@@ -129,12 +141,22 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
       </div>
 
       <div className="relative min-h-0 flex-1">
+        <button
+          type="button"
+          onClick={() => setFiltersOpen((open) => !open)}
+          aria-expanded={filtersOpen}
+          className="absolute left-3 top-3 z-[900] inline-flex h-11 items-center gap-2 rounded-2xl border border-white/70 bg-white/95 px-4 text-sm font-bold text-slate-700 shadow-lg backdrop-blur md:hidden"
+        >
+          {filtersOpen ? <X size={18} /> : <Search size={18} />}
+          {filtersOpen ? "ซ่อนตัวกรอง" : "ค้นหา / ตัวกรอง"}
+          {!filtersOpen && (query || effectiveSelectedEngineer !== ALL || selectedRisk !== ALL) ? <span className="h-2 w-2 rounded-full bg-orange-500" /> : null}
+        </button>
         <LeafletMapCanvas tileUrl={tileUrl} points={sitePoints} activePoint={activePoint} isLoading={isLoading} isResolving={isResolving} hasError={Boolean(error) || coordinatesError} onSelect={handleSelectProject} markerHtml={markerHtml} renderPopup={renderPopup} />
 
         <button
           type="button"
           onClick={() => setPanelOpen((open) => !open)}
-          className="absolute bottom-5 left-5 z-[900] grid h-12 w-12 place-items-center rounded-2xl border border-white/70 bg-white/95 text-slate-700 shadow-lg backdrop-blur transition hover:text-orange-600"
+          className="absolute bottom-24 left-3 z-[900] grid h-12 w-12 md:bottom-5 md:left-5 place-items-center rounded-2xl border border-white/70 bg-white/95 text-slate-700 shadow-lg backdrop-blur transition hover:text-orange-600"
           title={panelOpen ? "ซ่อน panel" : "แสดง panel"}
           aria-label={panelOpen ? "ซ่อน panel" : "แสดง panel"}
         >
@@ -142,7 +164,7 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
         </button>
 
         {panelOpen && (
-          <aside className="absolute bottom-4 left-4 top-20 z-[850] flex w-[min(390px,calc(100vw-2rem))] flex-col rounded-[28px] border border-white/70 bg-white/95 p-4 shadow-2xl backdrop-blur">
+          <aside className="absolute bottom-24 left-3 top-16 z-[850] md:bottom-4 md:left-4 md:top-20 flex w-[min(390px,calc(100vw-2rem))] flex-col rounded-[28px] border border-white/70 bg-white/95 p-4 shadow-2xl backdrop-blur">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-xs font-black uppercase tracking-wide text-orange-600">Overview</div>
@@ -259,13 +281,13 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
         )}
 
         {detailPoint && detailOpen && (
-          <div className="absolute bottom-4 right-4 z-[850] w-[min(440px,calc(100vw-2rem))]">
+          <div className="absolute bottom-24 right-3 z-[850] w-[min(440px,calc(100vw-1.5rem))] md:bottom-4 md:right-4">
             <SiteDetailCard point={detailPoint} coordinatesPending={isResolving} isLoading={healthLoading} hasError={healthError} onRetry={retryHealth} onMinimize={() => setDetailOpen(false)} />
           </div>
         )}
 
         {detailPoint && !detailOpen && (
-          <div className="absolute bottom-4 right-4 z-[850] w-[min(360px,calc(100vw-2rem))]">
+          <div className="absolute bottom-24 right-3 z-[850] w-[min(360px,calc(100vw-6rem))] md:bottom-4 md:right-4">
             <button
               type="button"
               onClick={() => setDetailOpen(true)}
