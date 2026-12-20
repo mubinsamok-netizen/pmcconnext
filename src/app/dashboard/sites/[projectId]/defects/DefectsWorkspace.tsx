@@ -478,22 +478,22 @@ export function DefectsWorkspace({
 
   return (
     <div className="space-y-5">
-      <div className="pmc-stat-scroll grid gap-3 md:grid-cols-4">
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
+      <div className="grid grid-cols-2 gap-2 sm:gap-3 md:grid-cols-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
           <div className="text-xs font-semibold text-slate-500">รอบตรวจทั้งหมด</div>
-          <div className="mt-2 text-2xl font-bold text-slate-900">{rounds.length}</div>
+          <div className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-slate-900">{rounds.length}</div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
           <div className="text-xs font-semibold text-slate-500">รายการในรอบนี้</div>
-          <div className="mt-2 text-2xl font-bold text-slate-900">{roundItems.length}</div>
+          <div className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-slate-900">{roundItems.length}</div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
           <div className="text-xs font-semibold text-slate-500">คงค้าง</div>
-          <div className="mt-2 text-2xl font-bold text-red-600">{openItems.length}</div>
+          <div className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-red-600">{openItems.length}</div>
         </div>
-        <div className="rounded-lg border border-slate-200 bg-white p-4">
+        <div className="rounded-lg border border-slate-200 bg-white p-3 sm:p-4">
           <div className="text-xs font-semibold text-slate-500">หลักฐานรับทราบ</div>
-          <div className="mt-2 text-2xl font-bold text-emerald-700">{roundEvidence.length}</div>
+          <div className="mt-1 text-xl font-bold sm:mt-2 sm:text-2xl text-emerald-700">{roundEvidence.length}</div>
         </div>
       </div>
 
@@ -547,7 +547,7 @@ export function DefectsWorkspace({
                 type="button"
                 disabled={state === "locked" && tab.key !== "rounds"}
                 onClick={() => setActiveTab(tab.key)}
-                className={`flex items-center gap-3 rounded-lg px-3 py-3 text-left transition ${
+                className={`flex items-center gap-2 rounded-lg px-2.5 py-2 text-left transition sm:gap-3 sm:px-3 sm:py-3 ${
                   active
                     ? "bg-white text-orange-700 shadow-sm ring-1 ring-orange-200"
                     : state === "locked"
@@ -566,16 +566,16 @@ export function DefectsWorkspace({
                 </span>
                 <span className="min-w-0">
                   <span className="block text-sm font-bold">{tab.label}</span>
-                  <span className="block truncate text-xs opacity-75">{tab.description}</span>
+                  <span className="hidden truncate text-xs opacity-75 sm:block">{tab.description}</span>
                 </span>
               </button>
             );
           })}
         </div>
 
-        <div className="p-4 lg:p-5">
+        <div className="p-3 sm:p-4 lg:p-5">
           {activeTab === "rounds" && (
-            <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
+            <div className="grid gap-5 [&>*]:min-w-0 xl:grid-cols-[420px_minmax(0,1fr)]">
               <form action={(formData) => run(createRound, formData)} className="rounded-lg border border-slate-200 p-4">
                 <SectionHeader icon={Plus} title="สร้างรอบตรวจส่งมอบ" description="เริ่มรอบใหม่เมื่อตรวจบ้านกับลูกค้า หรือเมื่อลูกค้าแจ้งเพิ่มหลังรับทราบรอบก่อนหน้า" />
                 <div className="mt-4 space-y-3">
@@ -624,7 +624,7 @@ export function DefectsWorkspace({
           )}
 
           {activeTab === "items" && (
-            <div className="grid gap-5 xl:grid-cols-[460px_minmax(0,1fr)]">
+            <div className="grid gap-5 [&>*]:min-w-0 xl:grid-cols-[460px_minmax(0,1fr)]">
               {selectedRound && !locked ? (
                 <form onSubmit={(event) => void saveWithPhotos(event, "before")} data-no-global-loading="true" className="rounded-lg border border-slate-200 p-4">
                   <SectionHeader icon={Camera} title="เพิ่มจุดที่ลูกค้าชี้" description="กรอกหนึ่งรายการต่อหนึ่งจุด พร้อมรูปก่อนแก้เพื่อใช้ในรายงาน PDF" />
@@ -665,7 +665,7 @@ export function DefectsWorkspace({
           )}
 
           {activeTab === "document" && (
-            <div className="grid gap-5 xl:grid-cols-[420px_minmax(0,1fr)]">
+            <div className="grid gap-5 [&>*]:min-w-0 xl:grid-cols-[420px_minmax(0,1fr)]">
               <div className="rounded-lg border border-slate-200 p-4">
                 <SectionHeader icon={Printer} title="ออกเอกสารให้ลูกค้า" description="ระบบจะสร้าง PDF ทางการพร้อมโลโก้บริษัท และเปิด print dialog ให้ทันที" />
                 <div className="mt-4 space-y-3 text-sm text-slate-600">
@@ -697,7 +697,7 @@ export function DefectsWorkspace({
           )}
 
           {activeTab === "acknowledgement" && (
-            <div className="grid gap-5 xl:grid-cols-[460px_minmax(0,1fr)]">
+            <div className="grid gap-5 [&>*]:min-w-0 xl:grid-cols-[460px_minmax(0,1fr)]">
               {selectedRound?.pdf_url && !locked ? (
                 <div className="space-y-4">
                   <div className="rounded-lg border border-orange-200 bg-orange-50 p-4">
@@ -837,7 +837,22 @@ function DefectList({ items, compact = false }: { items: DefectItem[]; compact?:
           รายการ defect ในรอบนี้
         </div>
       </div>
-      <div className="overflow-x-auto">
+      <ul className="divide-y divide-slate-100 md:hidden">
+        {items.map((item) => (
+          <li key={item.item_id} className="p-4">
+            <div className="flex items-start justify-between gap-3">
+              <div className="min-w-0 font-bold text-slate-900"><span className="mr-1.5 text-slate-400">#{item.item_no}</span>{item.zone || "-"}</div>
+              <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold ${statusClass(item.status)}`}>{statusLabel(item.status)}</span>
+            </div>
+            <p className="mt-1 break-words text-sm text-slate-700">{item.description || "-"}</p>
+            {!compact && item.cause ? <p className="mt-1 text-xs text-slate-500">สาเหตุ: {item.cause}</p> : null}
+            {!compact && item.remarks ? <p className="mt-1 text-xs text-slate-500">หมายเหตุ: {item.remarks}</p> : null}
+            <p className="mt-2 text-xs text-slate-500">{item.discipline || "-"} · ก่อนแก้ {parsePhotoCount(item.before_photos_json)} รูป · หลังแก้ {parsePhotoCount(item.after_photos_json)} รูป</p>
+          </li>
+        ))}
+        {items.length === 0 ? <li className="p-4"><EmptyState title="ยังไม่มีรายการ defect" description="เพิ่มรายการจากฟอร์มในแท็บรายการ Defect" /></li> : null}
+      </ul>
+      <div className="hidden overflow-x-auto md:block">
         <table className="w-full min-w-[720px] text-left text-sm">
           <thead className="bg-slate-50 text-xs text-slate-500">
             <tr>
@@ -922,62 +937,60 @@ function TrackingList({
       <div className="border-b border-slate-100 p-4">
         <SectionHeader icon={CheckCircle2} title="ติดตามการแก้ไข" description="อัปเดตสถานะ ผู้รับผิดชอบ และแนบรูปหลังแก้เป็นหลักฐานปิดงาน" />
       </div>
-      <div className="overflow-x-auto">
-        <table className="w-full min-w-[980px] text-left text-sm">
-          <thead className="bg-slate-50 text-xs text-slate-500">
-            <tr>
-              <th className="px-4 py-3 font-semibold">รายการ</th>
-              <th className="px-4 py-3 font-semibold">สถานะปัจจุบัน</th>
-              <th className="px-4 py-3 font-semibold">อัปเดตงานแก้ไข</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {items.map((item) => (
-              <tr key={item.item_id} className="align-top">
-                <td className="px-4 py-4">
-                  <div className="text-xs font-semibold text-slate-400">#{item.item_no} · {item.zone || "-"}</div>
-                  <div className="mt-1 font-bold text-slate-900">{item.description || "-"}</div>
-                  <div className="mt-1 text-xs text-slate-500">ผู้แก้ไข: {item.owner || "-"} · รูปหลังแก้ {parsePhotoCount(item.after_photos_json)} รูป</div>
-                </td>
-                <td className="px-4 py-4">
-                  <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${statusClass(item.status)}`}>
-                    {statusLabel(item.status)}
-                  </span>
-                </td>
-                <td className="px-4 py-4">
-                  <form onSubmit={onSubmit} data-no-global-loading="true" className="grid min-w-[360px] gap-2">
-                    <input type="hidden" name="item_id" value={item.item_id} />
-                    <div className="grid grid-cols-2 gap-2">
-                      <select name="status" defaultValue={String(item.status || "open")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200">
-                        {Object.entries(ITEM_STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
-                      </select>
-                      <input name="due_date" type="date" defaultValue={String(item.due_date || "")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" />
-                    </div>
-                    <input name="owner" defaultValue={String(item.owner || "")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" placeholder="ผู้แก้ไข" />
-                    <input name="repair_note" defaultValue={String(item.repair_note || "")} className="rounded-lg border border-slate-200 px-2 py-1.5 text-xs outline-none focus:ring-2 focus:ring-orange-200" placeholder="บันทึกการแก้ไข" />
-                    <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 px-2 py-1.5 text-xs font-semibold text-slate-600 hover:bg-slate-50">
-                      <Upload size={14} />
-                      รูปหลังแก้
-                      <input name="after_photos" type="file" accept="image/*" multiple disabled={isPending} className="sr-only" onChange={onFilesChange} />
-                    </label>
-                    {photoTarget === item.item_id && <DefectPhotoProgress files={photoProgress} />}
-                    <button disabled={isPending} className="inline-flex items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 py-1.5 text-xs font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60">
-                      <CheckCircle2 size={14} />
-                      บันทึก
-                    </button>
-                  </form>
-                </td>
-              </tr>
-            ))}
-            {items.length === 0 ? (
-              <tr>
-                <td colSpan={3} className="px-4 py-10">
-                  <EmptyState title="ยังไม่มีรายการให้ติดตาม" description="เพิ่ม defect ก่อน แล้วกลับมาปรับสถานะหลังเริ่มแก้ไข" />
-                </td>
-              </tr>
-            ) : null}
-          </tbody>
-        </table>
+      {/* One row per item: stacked card on phones, three columns (item / status / update) from lg. */}
+      <div className="hidden grid-cols-[minmax(0,1fr)_150px_400px] gap-4 bg-slate-50 px-4 py-3 text-xs font-semibold text-slate-500 lg:grid">
+        <div>รายการ</div>
+        <div>สถานะปัจจุบัน</div>
+        <div>อัปเดตงานแก้ไข</div>
+      </div>
+      <div className="divide-y divide-slate-100">
+        {items.map((item) => (
+          <div key={item.item_id} className="grid gap-3 p-4 lg:grid-cols-[minmax(0,1fr)_150px_400px] lg:gap-4">
+            <div className="flex min-w-0 items-start justify-between gap-3 lg:block">
+              <div className="min-w-0">
+                <div className="text-xs font-semibold text-slate-400">#{item.item_no} · {item.zone || "-"}</div>
+                <div className="mt-1 break-words font-bold text-slate-900">{item.description || "-"}</div>
+                <div className="mt-1 text-xs text-slate-500">ผู้แก้ไข: {item.owner || "-"} · รูปหลังแก้ {parsePhotoCount(item.after_photos_json)} รูป</div>
+              </div>
+              <span className={`shrink-0 rounded-full border px-2.5 py-1 text-xs font-semibold lg:hidden ${statusClass(item.status)}`}>
+                {statusLabel(item.status)}
+              </span>
+            </div>
+            <div className="hidden lg:block">
+              <span className={`inline-flex rounded-full border px-2.5 py-1 text-xs font-semibold ${statusClass(item.status)}`}>
+                {statusLabel(item.status)}
+              </span>
+            </div>
+            <form onSubmit={onSubmit} data-no-global-loading="true" className="grid min-w-0 gap-2 rounded-lg bg-slate-50 p-3 lg:bg-transparent lg:p-0">
+              <input type="hidden" name="item_id" value={item.item_id} />
+              <div className="grid grid-cols-2 gap-2">
+                <select name="status" defaultValue={String(item.status || "open")} className="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:ring-2 focus:ring-orange-200 lg:h-auto lg:py-1.5 lg:text-xs">
+                  {Object.entries(ITEM_STATUS_LABELS).map(([value, label]) => <option key={value} value={value}>{label}</option>)}
+                </select>
+                <input name="due_date" type="date" defaultValue={String(item.due_date || "")} className="h-11 min-w-0 rounded-lg border border-slate-200 bg-white px-2 text-sm outline-none focus:ring-2 focus:ring-orange-200 lg:h-auto lg:py-1.5 lg:text-xs" />
+              </div>
+              <input name="owner" defaultValue={String(item.owner || "")} className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-orange-200 lg:h-auto lg:px-2 lg:py-1.5 lg:text-xs" placeholder="ผู้แก้ไข" />
+              <input name="repair_note" defaultValue={String(item.repair_note || "")} className="h-11 rounded-lg border border-slate-200 bg-white px-3 text-sm outline-none focus:ring-2 focus:ring-orange-200 lg:h-auto lg:px-2 lg:py-1.5 lg:text-xs" placeholder="บันทึกการแก้ไข" />
+              <div className="grid grid-cols-2 gap-2 lg:grid-cols-1">
+                <label className="inline-flex h-11 cursor-pointer items-center justify-center gap-2 rounded-lg border border-dashed border-slate-300 bg-white px-2 text-sm font-semibold text-slate-600 hover:bg-slate-50 lg:h-auto lg:py-1.5 lg:text-xs">
+                  <Upload size={14} />
+                  รูปหลังแก้
+                  <input name="after_photos" type="file" accept="image/*" multiple disabled={isPending} className="sr-only" onChange={onFilesChange} />
+                </label>
+                <button disabled={isPending} className="inline-flex h-11 items-center justify-center gap-2 rounded-lg bg-slate-900 px-3 text-sm font-semibold text-white transition hover:bg-slate-800 disabled:opacity-60 lg:order-last lg:h-auto lg:py-1.5 lg:text-xs">
+                  <CheckCircle2 size={14} />
+                  บันทึก
+                </button>
+              </div>
+              {photoTarget === item.item_id && <DefectPhotoProgress files={photoProgress} />}
+            </form>
+          </div>
+        ))}
+        {items.length === 0 ? (
+          <div className="px-4 py-10">
+            <EmptyState title="ยังไม่มีรายการให้ติดตาม" description="เพิ่ม defect ก่อน แล้วกลับมาปรับสถานะหลังเริ่มแก้ไข" />
+          </div>
+        ) : null}
       </div>
     </div>
   );
