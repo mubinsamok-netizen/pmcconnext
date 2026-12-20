@@ -110,8 +110,9 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
   const criticalCount = sitePoints.filter((point) => point.risk === "critical").length;
   const inProgressCount = filteredProjects.filter((project) => getStatus(project) === "In Progress").length;
 
+  // Phones: the map fills the space between the top bar and the bottom tab bar; isolate keeps Leaflet layers under the tab bar.
   return (
-    <div className="-mx-3 -mt-3 -mb-24 flex h-[calc(100dvh-4rem)] flex-col overflow-hidden bg-slate-100 sm:-mx-5 sm:-mt-5 md:-mb-5 md:h-[calc(100vh-4rem)] md:min-h-[640px] xl:-mx-6 xl:-mt-6 xl:-mb-6">
+    <div className="isolate -mx-3 -mt-3 -mb-24 flex h-[calc(100dvh-8rem-env(safe-area-inset-bottom))] flex-col overflow-hidden bg-slate-100 sm:-mx-5 sm:-mt-5 md:-mb-5 md:h-[calc(100vh-4rem)] md:min-h-[640px] xl:-mx-6 xl:-mt-6 xl:-mb-6">
       <div className={`relative z-20 border-b border-slate-200 bg-white/95 px-4 py-3 shadow-sm backdrop-blur lg:px-6 ${filtersOpen ? "" : "hidden md:block"}`}>
         <div className="flex flex-col gap-3 xl:flex-row xl:items-center xl:justify-between">
           <div className="min-w-0">
@@ -145,7 +146,7 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
           type="button"
           onClick={() => setFiltersOpen((open) => !open)}
           aria-expanded={filtersOpen}
-          className="absolute left-3 top-3 z-[900] inline-flex h-11 items-center gap-2 rounded-2xl border border-white/70 bg-white/95 px-4 text-sm font-bold text-slate-700 shadow-lg backdrop-blur md:hidden"
+          className="absolute left-14 top-3 z-[900] inline-flex h-11 items-center gap-2 rounded-2xl border border-white/70 bg-white/95 px-4 text-sm font-bold text-slate-700 shadow-lg backdrop-blur md:hidden"
         >
           {filtersOpen ? <X size={18} /> : <Search size={18} />}
           {filtersOpen ? "ซ่อนตัวกรอง" : "ค้นหา / ตัวกรอง"}
@@ -156,7 +157,7 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
         <button
           type="button"
           onClick={() => setPanelOpen((open) => !open)}
-          className="absolute bottom-24 left-3 z-[900] grid h-12 w-12 md:bottom-5 md:left-5 place-items-center rounded-2xl border border-white/70 bg-white/95 text-slate-700 shadow-lg backdrop-blur transition hover:text-orange-600"
+          className="absolute bottom-3 left-3 z-[900] grid h-12 w-12 md:bottom-5 md:left-5 place-items-center rounded-2xl border border-white/70 bg-white/95 text-slate-700 shadow-lg backdrop-blur transition hover:text-orange-600"
           title={panelOpen ? "ซ่อน panel" : "แสดง panel"}
           aria-label={panelOpen ? "ซ่อน panel" : "แสดง panel"}
         >
@@ -164,7 +165,7 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
         </button>
 
         {panelOpen && (
-          <aside className="absolute bottom-24 left-3 top-16 z-[850] md:bottom-4 md:left-4 md:top-20 flex w-[min(390px,calc(100vw-2rem))] flex-col rounded-[28px] border border-white/70 bg-white/95 p-4 shadow-2xl backdrop-blur">
+          <aside className="absolute bottom-3 left-3 top-16 z-[850] md:bottom-4 md:left-4 md:top-20 flex w-[min(390px,calc(100vw-2rem))] flex-col rounded-[28px] border border-white/70 bg-white/95 p-4 shadow-2xl backdrop-blur">
             <div className="mb-3 flex items-center justify-between gap-3">
               <div className="min-w-0">
                 <div className="text-xs font-black uppercase tracking-wide text-orange-600">Overview</div>
@@ -281,13 +282,13 @@ export default function SiteMapWorkspace({ tileUrl }: { tileUrl: string }) {
         )}
 
         {detailPoint && detailOpen && (
-          <div className="absolute bottom-24 right-3 z-[850] w-[min(440px,calc(100vw-1.5rem))] md:bottom-4 md:right-4">
+          <div className="absolute bottom-3 right-3 z-[850] w-[min(440px,calc(100vw-1.5rem))] md:bottom-4 md:right-4">
             <SiteDetailCard point={detailPoint} coordinatesPending={isResolving} isLoading={healthLoading} hasError={healthError} onRetry={retryHealth} onMinimize={() => setDetailOpen(false)} />
           </div>
         )}
 
         {detailPoint && !detailOpen && (
-          <div className="absolute bottom-24 right-3 z-[850] w-[min(360px,calc(100vw-6rem))] md:bottom-4 md:right-4">
+          <div className="absolute bottom-3 right-3 z-[850] w-[min(360px,calc(100vw-6rem))] md:bottom-4 md:right-4">
             <button
               type="button"
               onClick={() => setDetailOpen(true)}

@@ -3785,3 +3785,8 @@ textarea.form-input {
 .dark .dashboard-shell .border-red-200 {
   border-color: color-mix(in srgb, var(--dashboard-border) 70%, #f97316 30%) !important;
 }
+
+/* Phones: keep map attribution clear of the raised + button in the bottom tab bar. */
+@media (max-width: 767px) {
+  .dashboard-shell .leaflet-bottom.leaflet-right { bottom: 1.25rem; }
+}
