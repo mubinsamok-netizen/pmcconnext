@@ -87,6 +87,11 @@ function todayValue() {
   return new Intl.DateTimeFormat("en-CA", { timeZone: "Asia/Bangkok" }).format(new Date());
 }
 
+/** Printable report form (A4 layout) for one saved report. */
+function reportFormUrl(projectId: string, report: Record<string, unknown>) {
+  return `/print/daily-report/${encodeURIComponent(projectId)}/${encodeURIComponent(String(report.report_id || report.document_no || ""))}`;
+}
+
 function formatDate(value?: string | number) {
   if (!value) return "-";
   const date = new Date(`${value}T00:00:00+07:00`);
@@ -442,6 +447,10 @@ export function DailyReportsWorkspace({
                       </a>
                     )}
                     {!latestReport.pdf_url && <ReportPdfStatus report={latestReport} refresh={() => void mutate()} />}
+                    <a href={reportFormUrl(project.project_id, latestReport)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-orange-200 bg-white px-4 py-2 text-sm font-semibold text-orange-700 hover:bg-orange-50">
+                      <FileText size={16} />
+                      แบบฟอร์มรายงาน
+                    </a>
                     {latestPhotosUrl && (
                       <a href={latestPhotosUrl} target="_blank" rel="noreferrer" className="inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50">
                         <ImageIcon size={16} />
@@ -460,7 +469,7 @@ export function DailyReportsWorkspace({
                 <h3 className="font-bold text-slate-900">รายการรายงานย้อนหลัง</h3>
                 {failedCount > 0 && <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">{failedCount} รายการส่ง LINE ไม่สำเร็จ</span>}
               </div>
-              <ReportListMobile reports={reports} formatDate={formatDate} photosUrl={reportPhotosUrl} lineStatus={lineStatusText} pdfStatus={report => <ReportPdfStatus report={report} refresh={() => void mutate()} />} />
+              <ReportListMobile reports={reports} formUrl={report => reportFormUrl(project.project_id, report)} formatDate={formatDate} photosUrl={reportPhotosUrl} lineStatus={lineStatusText} pdfStatus={report => <ReportPdfStatus report={report} refresh={() => void mutate()} />} />
               <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase text-slate-500">
@@ -488,6 +497,7 @@ export function DailyReportsWorkspace({
                           </td>
                           <td className="px-4 py-3 text-right">
                             <div className="flex justify-end gap-3">
+                              <a href={reportFormUrl(project.project_id, report)} target="_blank" rel="noreferrer" className="font-semibold text-orange-600 hover:underline">แบบฟอร์ม</a>
                               {report.pdf_url ? (
                                 <a href={String(report.pdf_url)} target="_blank" rel="noreferrer" className="font-semibold text-orange-600 hover:underline">PDF</a>
                               ) : <ReportPdfStatus report={report} refresh={() => void mutate()} />}
@@ -792,7 +802,38 @@ function EditableTable({
 
   return (
     <FormSection title={title} icon={Users}>
-      <div className="overflow-x-auto rounded-xl border border-slate-200">
+      {/* Phones: one card per row with labelled fields; the table below is used from md up. Same row state. */}
+      <div className="space-y-3 md:hidden">
+        {rows.map((row, index) => (
+          <div key={index} className="rounded-2xl border border-slate-200 bg-white p-3">
+            <div className="mb-2 flex items-center justify-between">
+              <span className="text-sm font-bold text-slate-700">รายการที่ {index + 1}</span>
+              <button type="button" onClick={() => setRows((current) => current.filter((_, rowIndex) => rowIndex !== index))} className="grid h-10 w-10 place-items-center rounded-xl text-slate-400 hover:bg-red-50 hover:text-red-600" aria-label={`ลบรายการที่ ${index + 1}`}>
+                <Trash2 size={18} />
+              </button>
+            </div>
+            <div className="grid grid-cols-2 gap-2">
+              {columns.map((column) => (
+                <label key={column.key} className={`block ${column.type === "number" && columns.filter((item) => item.type === "number").length > 1 ? "col-span-1" : "col-span-2"}`}>
+                  <span className="mb-1 block text-xs font-semibold text-slate-500">{column.label}</span>
+                  <input
+                    value={row[column.key] || ""}
+                    onChange={(event) => updateRow(index, column.key, event.target.value)}
+                    type={column.type || "text"}
+                    min={column.type === "number" ? "0" : undefined}
+                    step={column.type === "number" ? "any" : undefined}
+                    inputMode={column.type === "number" ? "decimal" : undefined}
+                    enterKeyHint="next"
+                    placeholder={column.placeholder || (column.type === "number" ? "0" : undefined)}
+                    className={`form-input h-12 min-w-0 bg-white px-3 text-base ${column.type === "number" ? "text-right tabular-nums" : ""}`}
+                  />
+                </label>
+              ))}
+            </div>
+          </div>
+        ))}
+      </div>
+      <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
         <table className="w-full min-w-[760px] table-fixed text-left text-sm">
           <thead className="bg-slate-50 text-xs font-bold uppercase text-slate-500">
             <tr>
@@ -829,7 +870,7 @@ function EditableTable({
           </tbody>
         </table>
       </div>
-      <button type="button" onClick={() => setRows((current) => [...current, createEmptyRow(columns)])} className="mt-4 inline-flex items-center gap-2 rounded-xl border border-slate-200 bg-white px-4 py-2.5 text-sm font-bold text-slate-700 hover:bg-slate-50">
+      <button type="button" onClick={() => setRows((current) => [...current, createEmptyRow(columns)])} className="mt-4 inline-flex h-12 w-full items-center justify-center gap-2 rounded-xl border border-dashed border-orange-300 bg-orange-50/60 px-4 text-sm font-bold text-orange-700 hover:bg-orange-50 md:h-auto md:w-auto md:border-solid md:border-slate-200 md:bg-white md:py-2.5 md:text-slate-700 md:hover:bg-slate-50">
         <Plus size={16} />
         เพิ่มแถว
       </button>
