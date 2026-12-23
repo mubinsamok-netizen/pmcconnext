@@ -417,7 +417,7 @@ export function DailyReportsWorkspace({
           </div>
 
           <div className="grid grid-cols-1 gap-5 lg:grid-cols-[1.1fr_1.9fr]">
-            <section className="order-2 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm lg:order-none">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-bold text-slate-900">รายงานล่าสุด</h3>
                 <CloudSun size={20} className="text-orange-500" />
@@ -464,12 +464,12 @@ export function DailyReportsWorkspace({
               )}
             </section>
 
-            <section className="order-1 lg:order-none rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+            <section className="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
               <div className="mb-4 flex items-center justify-between">
                 <h3 className="font-bold text-slate-900">รายการรายงานย้อนหลัง</h3>
                 {failedCount > 0 && <span className="rounded-full bg-red-50 px-3 py-1 text-xs font-semibold text-red-600">{failedCount} รายการส่ง LINE ไม่สำเร็จ</span>}
               </div>
-              <ReportListMobile reports={reports} formUrl={report => reportFormUrl(project.project_id, report)} formatDate={formatDate} photosUrl={reportPhotosUrl} lineStatus={lineStatusText} pdfStatus={report => <ReportPdfStatus report={report} refresh={() => void mutate()} />} />
+              <ReportListMobile reports={reports} formatDate={formatDate} photosUrl={reportPhotosUrl} lineStatus={lineStatusText} pdfStatus={report => <ReportPdfStatus report={report} refresh={() => void mutate()} />} />
               <div className="hidden overflow-x-auto rounded-xl border border-slate-200 md:block">
                 <table className="w-full min-w-[640px] text-left text-sm">
                   <thead className="bg-slate-50 text-xs uppercase text-slate-500">
@@ -497,7 +497,6 @@ export function DailyReportsWorkspace({
                           </td>
                           <td className="px-4 py-3 text-right">
                             <div className="flex justify-end gap-3">
-                              <a href={reportFormUrl(project.project_id, report)} target="_blank" rel="noreferrer" className="font-semibold text-orange-600 hover:underline">แบบฟอร์ม</a>
                               {report.pdf_url ? (
                                 <a href={String(report.pdf_url)} target="_blank" rel="noreferrer" className="font-semibold text-orange-600 hover:underline">PDF</a>
                               ) : <ReportPdfStatus report={report} refresh={() => void mutate()} />}
@@ -654,12 +653,12 @@ function TabButton({ active, icon: Icon, label, onClick }: { active: boolean; ic
 
 function Metric({ icon: Icon, label, value }: { icon: React.ElementType; label: string; value: string }) {
   return (
-    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm">
-      <div className="mb-3 flex h-10 w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
-        <Icon size={20} />
+    <div className="rounded-2xl border border-slate-200 bg-white p-5 shadow-sm max-md:min-w-32 max-md:p-2.5!">
+      <div className="mb-2 flex h-8 w-8 md:mb-3 md:h-10 md:w-10 items-center justify-center rounded-xl bg-orange-50 text-orange-600">
+        <Icon className="size-4 md:size-5" />
       </div>
       <div className="text-2xl font-bold text-slate-950">{value}</div>
-      <div className="text-sm text-slate-500">{label}</div>
+      <div className="text-xs text-slate-500 md:text-sm">{label}</div>
     </div>
   );
 }
