@@ -340,8 +340,9 @@ async function handleSave(body: Record<string, unknown>, context: RouteContext) 
 
 async function handleEvidence(req: Request, body: Record<string, unknown>, context: RouteContext) {
   const qcId = text(body.qc_id);
+  const itemId = text(body.item_id);
   const getCurrent = async () => {
-    if (body.action === "confirm_evidence" && !isSupabaseBackend()) {
+    if ((itemId || body.action === "confirm_evidence") && !isSupabaseBackend()) {
       const read = () => findRowWithValidHeaders("QC_Checklists", context.siteSheetId, {
         project_id: context.project.project_id, qc_id: qcId,
       });
@@ -355,7 +356,7 @@ async function handleEvidence(req: Request, body: Record<string, unknown>, conte
     }
     const rows = await findAllBatch(["QC_Checklists"], context.siteSheetId, {
       projectId: context.project.project_id,
-      fresh: body.action === "confirm_evidence",
+      fresh: Boolean(itemId) || body.action === "confirm_evidence",
     });
     return (rows.QC_Checklists as unknown as QcChecklistRecord[]).find(
       row => row.qc_id === qcId && row.project_id === context.project.project_id
@@ -369,27 +370,36 @@ async function handleEvidence(req: Request, body: Record<string, unknown>, conte
     const name = text(body.file_name);
     const mime = text(body.mime_type);
     const size = Number(body.file_size);
-    if (!name || name.length > 240 || !/^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(mime) ||
+    if ((itemId && (!/^[a-zA-Z0-9_-]{1,100}$/.test(itemId) || mime !== "image/webp")) ||
+        !name || name.length > 240 || !/^[a-z0-9.+-]+\/[a-z0-9.+-]+$/i.test(mime) ||
         (mime.startsWith("image/") && mime !== "image/webp") || !Number.isSafeInteger(size) || size <= 0) {
       return NextResponse.json({ error: "ชื่อ ชนิด หรือขนาดไฟล์ไม่ถูกต้อง" }, { status: 400 });
     }
-    const [checked, generated] = await Promise.all([
-      getCurrent().then(async current => {
-        if (!current?._rowIndex) return { found: false, folder: null };
+    const current = await getCurrent();
+    if (!current?._rowIndex) return NextResponse.json({ error: "ไม่พบ QC Checklist" }, { status: 404 });
+    if (itemId && !parseQcItems(current.items_json).some(item => item.item_id === itemId && item.result === "fail")) {
+      return NextResponse.json({ error: "แนบรูปได้เฉพาะรายการที่ตรวจไม่ผ่าน" }, { status: 409 });
+    }
+    const [target, generated] = await Promise.all([
+      (async () => {
+        if (itemId) {
+          const siteFolder = text(context.project.drive_folder_id);
+          if (!siteFolder) return null;
+          const root = await findOrCreateFolder("QC Checklists", siteFolder);
+          return root.id ? findOrCreateFolder("ตรวจไม่ผ่าน", root.id) : null;
+        }
         const folder = await getQcFolder(context, qcId);
-        return { found: true, folder: folder ? await findOrCreateFolder("Evidence", folder) : null };
-      }),
+        return folder ? findOrCreateFolder("Evidence", folder) : null;
+      })(),
       drive.files.generateIds({ count: 1, space: "drive" }),
     ]);
-    if (!checked.found) return NextResponse.json({ error: "ไม่พบ QC Checklist" }, { status: 404 });
-    const target = checked.folder;
     if (!target) throw new Error("ยังไม่ได้ตั้งค่าโฟลเดอร์ Google Drive ของไซต์");
     const id = generated.data.ids?.[0];
     if (!target.id || !id) throw new Error("เปิดช่องทางอัปโหลดหลักฐานไม่สำเร็จ");
     const session = await createResumableUploadSession({
       fileName: safeFolderName(name), mimeType: mime, size, parentId: target.id, fileId: id,
       origin: new URL(req.url).origin,
-      appProperties: { pmcQcOwner: owner, pmcSize: String(size), pmcMime: mime },
+      appProperties: { pmcQcOwner: owner, pmcSize: String(size), pmcMime: mime, ...(itemId ? { pmcQcItemId: itemId } : {}) },
     });
     return NextResponse.json({ file_id: id, upload_url: session.uploadUrl }, { headers: { "Cache-Control": "no-store" } });
   }
@@ -413,9 +423,14 @@ async function handleEvidence(req: Request, body: Record<string, unknown>, conte
       data.appProperties.pmcSize !== data.size || data.appProperties.pmcMime !== data.mimeType) {
     return NextResponse.json({ error: "ยืนยันไฟล์หลักฐานจาก Google Drive ไม่สำเร็จ" }, { status: 400 });
   }
+  const evidenceItemId = data.appProperties.pmcQcItemId;
+  if (evidenceItemId && (data.mimeType !== "image/webp" ||
+      !parseQcItems(current.items_json).some(item => item.item_id === evidenceItemId && item.result === "fail"))) {
+    return NextResponse.json({ error: "รายการนี้ไม่ได้อยู่ในสถานะตรวจไม่ผ่าน" }, { status: 409 });
+  }
   const patch = {
     evidence_files_json: safeJsonStringify([...evidence, {
-      file_id: id, file_name: data.name || id, mime_type: data.mimeType || "",
+      file_id: id, file_name: data.name || id, ...(evidenceItemId ? { item_id: evidenceItemId } : {}), mime_type: data.mimeType || "",
       file_url: data.webViewLink || `https://drive.google.com/open?id=${id}`,
     }]),
   };

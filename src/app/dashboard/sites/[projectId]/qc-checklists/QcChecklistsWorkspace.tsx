@@ -4,6 +4,7 @@ import DataSkeleton from "@/components/DataSkeleton";
 import { prepareQcEvidence, uploadQcEvidence, type QcEvidenceUpload } from "@/lib/directDriveQcEvidenceUpload";
 import { fetchWithAttachmentLimit } from "@/lib/attachmentUpload";
 import {
+  Camera,
   CheckCircle2,
   ClipboardCheck,
   ExternalLink,
@@ -21,6 +22,7 @@ import {
   QC_APPROVAL_LABELS,
   QC_RESULT_LABELS,
   QC_STATUS_LABELS,
+  parseQcEvidence,
   type QcChecklistItem,
 } from "@/lib/qcChecklists";
 import { fetcher } from "@/lib/fetcher";
@@ -87,15 +89,7 @@ function parseItems(value?: string | number) {
   }
 }
 
-function parseEvidenceCount(value?: string | number) {
-  if (!value) return 0;
-  try {
-    const parsed = JSON.parse(String(value));
-    return Array.isArray(parsed) ? parsed.length : 0;
-  } catch {
-    return 0;
-  }
-}
+
 
 function statusClass(status?: string | number) {
   const value = String(status || "");
@@ -149,7 +143,7 @@ export default function QcChecklistsWorkspace({
   const [templateId, setTemplateId] = useState("");
   const [saving, setSaving] = useState("");
   const [message, setMessage] = useState("");
-  const [files, setFiles] = useState<File[]>([]);
+  const [files, setFiles] = useState<{ file: File; itemId?: string }[]>([]);
   const [progress, setProgress] = useState<Record<number, string>>({});
   const [uploading, setUploading] = useState(false);
   const uploadLock = useRef(false);
@@ -166,6 +160,7 @@ export default function QcChecklistsWorkspace({
     return checklists.find((item) => item.qc_id === selectedId) || checklists[0];
   }, [checklists, selectedId]);
   const selectedItems = useMemo(() => parseItems(selected?.items_json), [selected?.items_json]);
+  const evidence = useMemo(() => parseQcEvidence(selected?.evidence_files_json), [selected?.evidence_files_json]);
   const stats = itemStats(selectedItems);
   const readyForCustomer = stats.approvalItemCount > 0 && stats.issue === 0;
   const canDeleteSelected = selected
@@ -246,7 +241,11 @@ export default function QcChecklistsWorkspace({
       template_id: targetTemplate,
       inspection_date: todayInputValue(),
     }, "สร้าง QC Checklist แล้ว");
-    if (json?.data?.qc_id) setSelectedId(json.data.qc_id);
+    if (json?.data?.qc_id) {
+      preparedEvidence.current = null;
+      setFiles([]);
+      setSelectedId(json.data.qc_id);
+    }
   };
 
   const saveChecklist = async (items: QcChecklistItem[] = selectedItems, patch: Partial<QcChecklist> = {}) => {
@@ -255,7 +254,7 @@ export default function QcChecklistsWorkspace({
     setUploading(files.length > 0);
     setProgress({});
     try {
-      const first = files[0];
+      const first = files[0]?.itemId ? undefined : files[0]?.file;
       const warmed = preparedEvidence.current;
       preparedEvidence.current = null;
       const preparation = first && !sessions.current.has(first)
@@ -278,16 +277,17 @@ export default function QcChecklistsWorkspace({
         items,
       }, "บันทึก QC Checklist แล้ว");
       if (!json?.success || !files.length) return json;
-      const failed: File[] = [];
-      for (const [index, file] of files.entries()) {
+      const failed: typeof files = [];
+      for (const [index, entry] of files.entries()) {
+        const { file, itemId } = entry;
         const updateStatus = (status: string) => setProgress(current => ({ ...current, [index]: status }));
         try {
           const confirmed = await uploadQcEvidence(endpoint, selected.qc_id, file, sessions.current.get(file),
-            session => sessions.current.set(file, session), updateStatus, index === 0 ? preparation : undefined);
+            session => sessions.current.set(file, session), updateStatus, index === 0 ? preparation : undefined, itemId);
           if (confirmed?.data) await applySavedChecklist(confirmed.data);
           updateStatus("เสร็จแล้ว");
         } catch {
-          failed.push(file);
+          failed.push(entry);
           updateStatus("อัปโหลดไม่สำเร็จ");
         }
       }
@@ -350,7 +350,11 @@ export default function QcChecklistsWorkspace({
       action: "delete",
       qc_id: selected.qc_id,
     }, "ลบ QC Checklist เรียบร้อยแล้ว");
-    if (json?.success) setSelectedId("");
+    if (json?.success) {
+      preparedEvidence.current = null;
+      setFiles([]);
+      setSelectedId("");
+    }
   };
 
   return (
@@ -383,7 +387,7 @@ export default function QcChecklistsWorkspace({
             <button
               type="button"
               onClick={createChecklist}
-              disabled={Boolean(saving) || isLoading}
+              disabled={Boolean(saving) || isLoading || uploading}
               className="mt-3 inline-flex w-full items-center justify-center gap-2 rounded-lg bg-orange-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-orange-700 disabled:opacity-60"
             >
               {saving === "create" ? <Loader2 size={16} className="animate-spin" /> : <Plus size={16} />}
@@ -617,6 +621,7 @@ export default function QcChecklistsWorkspace({
                               <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">ผลตรวจ</span>
                               <select
                                 aria-label="ผลตรวจ"
+                                disabled={uploading}
                                 data-qc-item-field="result"
                                 data-qc-item-id={item.item_id}
                                 value={item.result || "pending"}
@@ -625,6 +630,39 @@ export default function QcChecklistsWorkspace({
                               >
                                 {RESULT_OPTIONS.map((result) => <option key={result} value={result}>{QC_RESULT_LABELS[result]}</option>)}
                               </select>
+                              {item.result === "fail" && (
+                                <label className="relative mt-2 flex min-h-11 cursor-pointer items-center gap-2 rounded-lg border border-orange-200 px-2 py-2 text-xs font-bold text-orange-700 focus-within:ring-2 focus-within:ring-orange-300">
+                                  <Camera size={16} className="shrink-0" />
+                                  ถ่ายรูป / เลือกรูป
+                                  <input
+                                    type="file"
+                                    accept="image/*"
+                                    multiple
+                                    disabled={uploading || Boolean(saving) || files.length >= 12}
+                                    className="sr-only"
+                                    onChange={(event) => {
+                                      const chosen = Array.from(event.currentTarget.files || []).filter((file) => file.type.startsWith("image/"));
+                                      setFiles((current) => [...current, ...chosen.map((file) => ({ file, itemId: item.item_id }))].slice(0, 12));
+                                      event.currentTarget.value = "";
+                                    }}
+                                  />
+                                </label>
+                              )}
+                              {item.result === "fail" && files.some((entry) => entry.itemId === item.item_id) && (
+                                <button
+                                  type="button"
+                                  disabled={uploading || Boolean(saving)}
+                                  onClick={() => saveChecklist(readItemsDraft(), readMetaDraft())}
+                                  className="mt-2 min-h-11 rounded-lg bg-orange-600 px-2 py-2 text-xs font-bold text-white disabled:opacity-60"
+                                >
+                                  บันทึกและอัปโหลดรูป
+                                </button>
+                              )}
+                              {evidence.filter((file) => file.item_id === item.item_id && file.file_url).map((file) => (
+                                <a key={file.file_id} href={file.file_url} target="_blank" rel="noreferrer" className="mt-2 block break-all text-xs font-semibold text-orange-700 underline">
+                                  {file.file_name}
+                                </a>
+                              ))}
                             </td>
                             <td className="block min-w-0 py-1.5 sm:table-cell sm:px-4 sm:py-3">
                               <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">หมายเหตุ</span>
@@ -650,7 +688,7 @@ export default function QcChecklistsWorkspace({
                 <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
                   <div>
                     <h3 className="font-bold text-slate-900">หลักฐานประกอบ</h3>
-                    <p className="text-sm text-slate-500">ไฟล์แนบแล้ว {parseEvidenceCount(selected.evidence_files_json)} ไฟล์</p>
+                    <p className="text-sm text-slate-500">ไฟล์แนบแล้ว {evidence.length} ไฟล์</p>
                   </div>
                   <label className="inline-flex cursor-pointer items-center justify-center gap-2 rounded-lg bg-slate-950 px-4 py-2 text-sm font-bold text-white hover:bg-slate-800">
                     <Upload size={16} />
@@ -670,7 +708,7 @@ export default function QcChecklistsWorkspace({
                             file: chosen[0], qcId: selected.qc_id, startedAt: Date.now(), result,
                           };
                         }
-                        setFiles((current) => [...current, ...chosen].slice(0, 12));
+                        setFiles((current) => [...current, ...chosen.map((file) => ({ file }))].slice(0, 12));
                         event.currentTarget.value = "";
                       }}
                     />
@@ -678,7 +716,7 @@ export default function QcChecklistsWorkspace({
                 </div>
                 {files.length > 0 ? (
                   <div className="mt-4 grid gap-2">
-                    {files.map((file, index) => (
+                    {files.map(({ file }, index) => (
                       <div key={`${file.name}-${index}`} className="flex items-center justify-between gap-3 rounded-lg border border-slate-100 bg-slate-50 px-3 py-2 text-sm">
                         <span className="truncate font-semibold text-slate-700">{file.name}</span>
                         <span aria-live="polite" className="shrink-0 text-xs text-slate-600">{progress[index] || (uploading ? "รออัปโหลด" : "")}</span>

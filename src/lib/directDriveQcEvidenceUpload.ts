@@ -9,9 +9,9 @@ async function prepareFile(original: File) {
   return { file, mime };
 }
 
-async function openSession(endpoint: string, qcId: string, file: File, mime: string): Promise<QcEvidenceUpload> {
+async function openSession(endpoint: string, qcId: string, file: File, mime: string, itemId?: string): Promise<QcEvidenceUpload> {
   return postNoteAttachmentAction(endpoint, {
-    action: "prepare_evidence", qc_id: qcId, file_name: file.name, mime_type: mime, file_size: file.size,
+    action: "prepare_evidence", qc_id: qcId, ...(itemId ? { item_id: itemId } : {}), file_name: file.name, mime_type: mime, file_size: file.size,
   });
 }
 
@@ -28,6 +28,7 @@ export async function uploadQcEvidence(
   onSession: (session: QcEvidenceUpload) => void,
   onStatus: (status: string) => void,
   preparation?: ReturnType<typeof prepareQcEvidence>,
+  itemId?: string,
 ) {
   const confirm = (session: QcEvidenceUpload) => postNoteAttachmentAction(endpoint, {
     action: "confirm_evidence", qc_id: qcId, file_id: session.file_id,
@@ -41,7 +42,7 @@ export async function uploadQcEvidence(
   const ready = preparation ? await preparation : undefined;
   const { file, mime } = ready ?? await prepareFile(original);
   onStatus("กำลังเปิดช่องทางอัปโหลด");
-  const session = pending ?? ready?.session ?? await openSession(endpoint, qcId, file, mime);
+  const session = pending ?? ready?.session ?? await openSession(endpoint, qcId, file, mime, itemId);
   onSession(session);
   try {
     await uploadDriveFile(session.upload_url, file, mime, percent => onStatus(`อัปโหลด ${percent}%`));

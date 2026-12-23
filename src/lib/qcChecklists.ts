@@ -51,6 +51,7 @@ export type QcEvidenceFile = {
   file_url: string;
   mime_type: string;
   data_url?: string;
+  item_id?: string;
 };
 
 export type QcUploadPayload = {
