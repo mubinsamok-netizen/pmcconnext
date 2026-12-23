@@ -340,61 +340,88 @@ function FilesTable({ files }: { files: FileItem[] }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm">
-      <div className="overflow-x-auto">
-        <table className="min-w-full divide-y divide-slate-100 text-sm">
-          <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-500">
-            <tr>
-              <th className="px-4 py-3">ไฟล์</th>
-              <th className="px-4 py-3">ประเภท</th>
-              <th className="px-4 py-3">ที่มา</th>
-              <th className="px-4 py-3">วันที่</th>
-              <th className="px-4 py-3 text-right">เปิด</th>
-            </tr>
-          </thead>
-          <tbody className="divide-y divide-slate-100">
-            {files.map((file) => (
-              <tr key={file.id} className="align-top hover:bg-slate-50">
-                <td className="px-4 py-4">
-                  <div className="flex items-start gap-3">
-                    <div className="mt-0.5 rounded-lg border border-slate-200 bg-white p-2 text-slate-500">
-                      {file.kind === "defect_photo" || file.kind === "drive_image" || file.kind === "acknowledgement" ? <ImageIcon size={18} /> : <FileText size={18} />}
-                    </div>
-                    <div className="min-w-0">
-                      <p className="font-bold text-slate-900">{file.title}</p>
-                      <p className="mt-1 break-all text-xs text-slate-500">{file.fileName}</p>
-                      {file.notes ? <p className="mt-1 text-xs text-slate-500">{file.notes}</p> : null}
-                    </div>
-                  </div>
-                </td>
-                <td className="px-4 py-4">
-                  <span className={`inline-flex rounded-full border px-2 py-1 text-xs font-bold ${KIND_STYLES[file.kind]}`}>
-                    {KIND_LABELS[file.kind]}
-                  </span>
-                  <p className="mt-2 text-xs text-slate-500">{formatBytes(file.size)}</p>
-                </td>
-                <td className="px-4 py-4 text-slate-600">{file.source || "-"}</td>
-                <td className="px-4 py-4 text-slate-600">{formatDate(file.date)}</td>
-                <td className="px-4 py-4 text-right">
-                  {file.url ? (
-                    <a
-                      href={file.url}
-                      target="_blank"
-                      rel="noreferrer"
-                      className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800"
-                    >
-                      เปิดไฟล์ <ExternalLink size={14} />
-                    </a>
-                  ) : (
-                    <span className="text-xs text-slate-400">ไม่มีลิงก์</span>
-                  )}
-                </td>
+    <>
+      <ul className="space-y-2 md:hidden">
+        {files.map((file) => {
+          const content = (
+            <>
+              <FileText size={20} className="shrink-0 text-slate-500" />
+              <div className="min-w-0 flex-1">
+                <p className="break-words text-sm font-bold text-slate-900">{file.title}</p>
+                <p className="truncate text-xs text-slate-500">{file.fileName}</p>
+                <p className="mt-1 text-xs text-slate-600">{KIND_LABELS[file.kind]} · {formatDate(file.date)}</p>
+              </div>
+              {file.url ? <ExternalLink size={16} className="shrink-0 text-slate-500" aria-hidden="true" /> : <span className="text-xs text-slate-500">ไม่มีลิงก์</span>}
+            </>
+          );
+          const rowClass = "flex min-h-12 items-center gap-3 rounded-xl border border-slate-200 bg-white p-3";
+          return (
+            <li key={file.id}>
+              {file.url ? (
+                <a href={file.url} target="_blank" rel="noreferrer" className={rowClass}>{content}</a>
+              ) : (
+                <div className={rowClass}>{content}</div>
+              )}
+            </li>
+          );
+        })}
+      </ul>
+      <div className="hidden overflow-hidden rounded-xl border border-slate-200 bg-white shadow-sm md:block">
+        <div className="overflow-x-auto">
+          <table className="min-w-full divide-y divide-slate-100 text-sm">
+            <thead className="bg-slate-50 text-left text-xs font-bold uppercase text-slate-500">
+              <tr>
+                <th className="px-4 py-3">ไฟล์</th>
+                <th className="px-4 py-3">ประเภท</th>
+                <th className="px-4 py-3">ที่มา</th>
+                <th className="px-4 py-3">วันที่</th>
+                <th className="px-4 py-3 text-right">เปิด</th>
               </tr>
-            ))}
-          </tbody>
-        </table>
+            </thead>
+            <tbody className="divide-y divide-slate-100">
+              {files.map((file) => (
+                <tr key={file.id} className="align-top hover:bg-slate-50">
+                  <td className="px-4 py-4">
+                    <div className="flex items-start gap-3">
+                      <div className="mt-0.5 rounded-lg border border-slate-200 bg-white p-2 text-slate-500">
+                        {file.kind === "defect_photo" || file.kind === "drive_image" || file.kind === "acknowledgement" ? <ImageIcon size={18} /> : <FileText size={18} />}
+                      </div>
+                      <div className="min-w-0">
+                        <p className="font-bold text-slate-900">{file.title}</p>
+                        <p className="mt-1 break-all text-xs text-slate-500">{file.fileName}</p>
+                        {file.notes ? <p className="mt-1 text-xs text-slate-500">{file.notes}</p> : null}
+                      </div>
+                    </div>
+                  </td>
+                  <td className="px-4 py-4">
+                    <span className={`inline-flex rounded-full border px-2 py-1 text-xs font-bold ${KIND_STYLES[file.kind]}`}>
+                      {KIND_LABELS[file.kind]}
+                    </span>
+                    <p className="mt-2 text-xs text-slate-500">{formatBytes(file.size)}</p>
+                  </td>
+                  <td className="px-4 py-4 text-slate-600">{file.source || "-"}</td>
+                  <td className="px-4 py-4 text-slate-600">{formatDate(file.date)}</td>
+                  <td className="px-4 py-4 text-right">
+                    {file.url ? (
+                      <a
+                        href={file.url}
+                        target="_blank"
+                        rel="noreferrer"
+                        className="inline-flex items-center gap-2 rounded-lg bg-slate-950 px-3 py-2 text-xs font-bold text-white hover:bg-slate-800"
+                      >
+                        เปิดไฟล์ <ExternalLink size={14} />
+                      </a>
+                    ) : (
+                      <span className="text-xs text-slate-400">ไม่มีลิงก์</span>
+                    )}
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
       </div>
-    </div>
+    </>
   );
 }
 

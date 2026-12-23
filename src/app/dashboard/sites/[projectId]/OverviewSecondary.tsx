@@ -14,7 +14,7 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
   return <>
       <SiteCalendarPanel events={visibleCalendarEvents} projectId={project.project_id} initialDate={toDateInputValue(new Date().toISOString())} initialMode="week" className="order-2" />
 
-      <div className="order-1 grid gap-4 xl:grid-cols-[1.05fr_0.95fr]">
+      <div className="order-1 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-[1.05fr_0.95fr]">
         <Panel title="สิ่งที่ควรทำตอนนี้" icon={Sparkles} href={`/dashboard/sites/${project.project_id}/schedule`} actionLabel="เปิดแผนงาน">
           <div className="space-y-3">
             {actionItems.map((action) => (
@@ -75,7 +75,7 @@ export default async function OverviewSecondary({ project, data, isForeman }: { 
         )}
       </div>
 
-      <div className="order-3 grid gap-4 xl:grid-cols-3">
+      <div className="order-3 grid min-w-0 grid-cols-1 gap-4 xl:grid-cols-3">
         <Panel title="บันทึกข้อความ / Memo" icon={FileSignature} href={`/dashboard/sites/${project.project_id}/memos`} actionLabel="เปิด Memo">
           <div className="grid grid-cols-2 gap-3">
             <SmallMetric label="Memo ทั้งหมด" value={String(dashboard.memos.totalCount)} />

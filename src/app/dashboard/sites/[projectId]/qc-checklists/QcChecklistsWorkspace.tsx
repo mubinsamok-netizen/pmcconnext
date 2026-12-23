@@ -561,9 +561,9 @@ export default function QcChecklistsWorkspace({
                 </div>
 
                 <div className="p-3 sm:p-5">
-                  <div className="max-w-full overflow-x-auto rounded-xl border border-slate-200">
-                    <table className="w-full min-w-[820px] table-fixed text-left text-sm lg:min-w-[960px] 2xl:min-w-[1120px]">
-                      <thead className="bg-slate-100 text-sm text-slate-700">
+                  <div className="max-w-full overflow-x-auto rounded-xl sm:border sm:border-slate-200">
+                    <table aria-label="รายการบันทึกผลตรวจ" className="block w-full sm:table sm:min-w-[820px] table-fixed text-left text-sm lg:min-w-[960px] 2xl:min-w-[1120px]">
+                      <thead className="hidden sm:table-header-group bg-slate-100 text-sm text-slate-700">
                         <tr>
                           <th className="px-4 py-3 font-black">หมวดตรวจ</th>
                           <th className="px-4 py-3 font-black">รายการตรวจ</th>
@@ -572,59 +572,69 @@ export default function QcChecklistsWorkspace({
                           <th className="px-4 py-3 font-black">หมายเหตุ</th>
                         </tr>
                       </thead>
-                      <tbody key={selected.qc_id} className="divide-y divide-slate-100">
+                      <tbody key={selected.qc_id} className="block space-y-3 sm:table-row-group sm:space-y-0 sm:divide-y sm:divide-slate-100">
                         {selectedItems.map((item) => (
-                          <tr key={`${selected.qc_id}-${item.item_id}`} className="align-top">
-                            <td className="px-4 py-3">
+                          <tr key={`${selected.qc_id}-${item.item_id}`} className="block align-top max-sm:rounded-xl max-sm:border max-sm:border-slate-200 max-sm:p-3 sm:table-row">
+                            <td className="block min-w-0 py-1.5 sm:table-cell sm:px-4 sm:py-3">
+                              <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">หมวดตรวจ</span>
                               <input
+                                aria-label="หมวดตรวจ"
                                 data-qc-item-field="section"
                                 data-qc-item-id={item.item_id}
                                 defaultValue={item.section}
                                 onBlur={(event) => updateItem(item.item_id, { section: event.target.value })}
-                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm font-bold text-slate-900 outline-none max-sm:text-base focus:ring-2 focus:ring-orange-200"
                                 placeholder="หมวดตรวจ"
                               />
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="block min-w-0 py-1.5 sm:table-cell sm:px-4 sm:py-3">
+                              <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">รายการตรวจ</span>
                               <textarea
+                                aria-label="รายการตรวจ"
                                 data-qc-item-field="title"
                                 data-qc-item-id={item.item_id}
                                 defaultValue={item.title}
                                 rows={2}
                                 onBlur={(event) => updateItem(item.item_id, { title: event.target.value })}
-                                className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-sm font-extrabold text-slate-950 outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-sm font-extrabold text-slate-950 outline-none max-sm:text-base focus:ring-2 focus:ring-orange-200"
                                 placeholder="รายการตรวจ"
                               />
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="block min-w-0 py-1.5 sm:table-cell sm:px-4 sm:py-3">
+                              <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">เกณฑ์ยอมรับ</span>
                               <textarea
+                                aria-label="เกณฑ์ยอมรับ"
                                 data-qc-item-field="acceptance"
                                 data-qc-item-id={item.item_id}
                                 defaultValue={item.acceptance}
                                 rows={2}
                                 onBlur={(event) => updateItem(item.item_id, { acceptance: event.target.value })}
-                                className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full resize-y rounded-lg border border-slate-200 px-3 py-2 text-sm text-slate-700 outline-none max-sm:text-base focus:ring-2 focus:ring-orange-200"
                                 placeholder="รายละเอียด/เกณฑ์ยอมรับ"
                               />
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="block min-w-0 py-1.5 sm:table-cell sm:px-4 sm:py-3">
+                              <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">ผลตรวจ</span>
                               <select
+                                aria-label="ผลตรวจ"
                                 data-qc-item-field="result"
                                 data-qc-item-id={item.item_id}
                                 value={item.result || "pending"}
                                 onChange={(event) => updateItem(item.item_id, { result: event.target.value as QcChecklistItem["result"] })}
-                                className={`rounded-lg border px-2.5 py-1.5 text-xs font-extrabold outline-none ${resultClass(item.result)}`}
+                                className={`rounded-lg border px-2.5 py-1.5 text-xs font-extrabold outline-none max-sm:min-h-11 max-sm:w-full max-sm:text-base ${resultClass(item.result)}`}
                               >
                                 {RESULT_OPTIONS.map((result) => <option key={result} value={result}>{QC_RESULT_LABELS[result]}</option>)}
                               </select>
                             </td>
-                            <td className="px-4 py-3">
+                            <td className="block min-w-0 py-1.5 sm:table-cell sm:px-4 sm:py-3">
+                              <span aria-hidden="true" className="mb-1 block text-xs font-bold text-slate-600 sm:hidden">หมายเหตุ</span>
                               <input
+                                aria-label="หมายเหตุ"
                                 data-qc-item-field="notes"
                                 data-qc-item-id={item.item_id}
                                 defaultValue={item.notes || ""}
                                 onBlur={(event) => updateItem(item.item_id, { notes: event.target.value })}
-                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none focus:ring-2 focus:ring-orange-200"
+                                className="w-full rounded-lg border border-slate-200 px-3 py-2 text-sm outline-none max-sm:text-base focus:ring-2 focus:ring-orange-200"
                                 placeholder="หมายเหตุ"
                               />
                             </td>

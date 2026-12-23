@@ -83,10 +83,10 @@ export function Panel({
   children: ReactNode;
 }) {
   return (
-    <section className="rounded-3xl border border-slate-200 bg-white p-4 shadow-sm">
-      <div className="mb-4 flex items-start justify-between gap-3">
-        <div className="flex items-center gap-2">
-          <span className="inline-flex h-9 w-9 items-center justify-center rounded-xl bg-orange-50 text-orange-700">
+    <section className="min-w-0 rounded-3xl border border-slate-200 bg-white p-3 shadow-sm sm:p-4">
+      <div className="mb-4 flex flex-wrap items-start justify-between gap-2 sm:flex-nowrap sm:gap-3">
+        <div className="flex min-w-0 items-center gap-2">
+          <span className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-xl bg-orange-50 text-orange-700">
             <Icon size={18} />
           </span>
           <h3 className="text-lg font-extrabold text-slate-950">{title}</h3>
@@ -115,7 +115,7 @@ export function ActionRow({ action }: { action: DashboardAction }) {
         <Icon size={18} />
       </span>
       <span className="min-w-0">
-        <span className="block font-extrabold text-slate-950">{action.title}</span>
+        <span className="block font-extrabold text-slate-950 max-sm:[overflow-wrap:anywhere]">{action.title}</span>
         <span className="mt-0.5 block truncate text-sm font-semibold text-slate-500">{action.detail}</span>
       </span>
     </Link>
@@ -130,7 +130,7 @@ export function RecentRow({ item }: { item: RecentItem }) {
         <Icon size={18} />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate font-extrabold text-slate-950">{item.title}</span>
+        <span className="block font-extrabold text-slate-950 [overflow-wrap:anywhere] sm:truncate">{item.title}</span>
         <span className="mt-0.5 block truncate text-xs font-semibold text-slate-500">{item.detail}</span>
       </span>
       <span className="hidden shrink-0 text-xs font-bold text-slate-400 sm:block">{formatDate(item.date) || "-"}</span>
@@ -180,7 +180,7 @@ export function InfoStrip({
       <Icon size={18} className="mt-0.5 shrink-0 text-orange-600" />
       <div className="min-w-0">
         <p className="text-xs font-extrabold text-slate-500">{label}</p>
-        <p className="mt-0.5 truncate text-sm font-bold text-slate-950">{value}</p>
+        <p className="mt-0.5 text-sm font-bold text-slate-950 [overflow-wrap:anywhere] sm:truncate">{value}</p>
       </div>
     </div>
   );
